@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!--
+  Fictional demo data for `iiqt catalog-lint`. Every name, group and person is made up.
+  Shaped like an `iiq console` export of ManagedAttribute, Bundle, Identity and
+  IdentityEntitlement objects. Planted problems are marked in each comment.
+-->
+<sailpoint>
+  <Identity name="avery.lane" inactive="false"/>
+  <Identity name="blake.ortiz" inactive="true"/>
+  <Identity name="casey.ng" inactive="false"/>
+  <Identity name="drew.patel" inactive="false"/>
+
+  <!-- Clean: humane name, real description, active owner, held. -->
+  <ManagedAttribute application="Directory" attribute="memberOf" displayName="Marketing Shared Drive" requestable="true" type="group" value="CN=MKT-SHARE-RW,OU=Groups,DC=example,DC=com">
+    <ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef>
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Read and write access to the marketing team's shared campaign drive."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="Identity" name="avery.lane"/></Owner>
+  </ManagedAttribute>
+
+  <!-- Planted: cryptic-name (raw DN, no display name). -->
+  <ManagedAttribute attribute="memberOf" requestable="true" type="group" value="CN=FIN-GL-RW,OU=Groups,DC=example,DC=com">
+    <ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef>
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Read and write access to the general ledger module of the finance system."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="Identity" name="casey.ng"/></Owner>
+  </ManagedAttribute>
+
+  <!-- Planted: missing-description, missing-owner, unclassified-privileged. -->
+  <ManagedAttribute attribute="groups" displayName="Payroll Admins" requestable="true" type="group" value="grp-payroll-admins">
+    <ApplicationRef><Reference class="Application" name="Cloud Directory"/></ApplicationRef>
+  </ManagedAttribute>
+
+  <!-- Planted: short-description. -->
+  <ManagedAttribute attribute="roles" displayName="Ledger Posting" requestable="true" value="LEDGER_POST">
+    <ApplicationRef><Reference class="Application" name="Finance ERP"/></ApplicationRef>
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Post."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="Identity" name="casey.ng"/></Owner>
+  </ManagedAttribute>
+
+  <!-- Planted: cryptic-name (GUID), inactive-owner, unused. -->
+  <ManagedAttribute attribute="groups" displayName="5f2a1c44-7b9e-4d31-9a02-1e6b5c0f9d77" requestable="true" value="5f2a1c44-7b9e-4d31-9a02-1e6b5c0f9d77">
+    <ApplicationRef><Reference class="Application" name="Cloud Directory"/></ApplicationRef>
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Members can view the shared engineering dashboards in the cloud tenant."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="Identity" name="blake.ortiz"/></Owner>
+  </ManagedAttribute>
+
+  <!-- Clean although privileged: it carries a classification. -->
+  <ManagedAttribute attribute="groups" displayName="Production Account Admins" requestable="true" value="cloud-prod-admin">
+    <ApplicationRef><Reference class="Application" name="Cloud Platform"/></ApplicationRef>
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Full administrative access to the production cloud accounts; break-glass use only."/>
+    </Map></value></entry></Map></Attributes>
+    <Classifications><ObjectClassification><ClassificationRef><Reference class="Classification" name="Privileged"/></ClassificationRef></ObjectClassification></Classifications>
+    <Owner><Reference class="Identity" name="drew.patel"/></Owner>
+  </ManagedAttribute>
+
+  <!-- Not requestable: never checked, even though it has no owner. -->
+  <ManagedAttribute attribute="memberOf" displayName="Print Operators" requestable="false" value="CN=PRINT-OPS,OU=Groups,DC=example,DC=com">
+    <ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef>
+  </ManagedAttribute>
+
+  <!-- Clean role. -->
+  <Bundle displayName="Contractor Baseline" name="Contractor Baseline Access" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access every contractor gets: email, chat and the intranet."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="Identity" name="avery.lane"/></Owner>
+  </Bundle>
+
+  <!-- Planted: duplicate-name with the next role, short-description (echoes the name). -->
+  <Bundle displayName="Finance Analyst" name="Finance Analyst" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Finance Analyst"/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="Identity" name="casey.ng"/></Owner>
+  </Bundle>
+
+  <!-- Planted: duplicate-name, missing-description, missing-owner, unused. -->
+  <Bundle displayName="Finance Analyst" name="Finance Analyst (Legacy)" type="business"/>
+
+  <!-- Disabled role: never checked. -->
+  <Bundle disabled="true" displayName="Old Helpdesk" name="Old Helpdesk" type="business"/>
+
+  <IdentityEntitlement name="memberOf" value="CN=MKT-SHARE-RW,OU=Groups,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></IdentityEntitlement>
+  <IdentityEntitlement name="memberOf" value="CN=FIN-GL-RW,OU=Groups,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></IdentityEntitlement>
+  <IdentityEntitlement name="groups" value="grp-payroll-admins"><ApplicationRef><Reference class="Application" name="Cloud Directory"/></ApplicationRef></IdentityEntitlement>
+  <IdentityEntitlement name="roles" value="LEDGER_POST"><ApplicationRef><Reference class="Application" name="Finance ERP"/></ApplicationRef></IdentityEntitlement>
+  <IdentityEntitlement name="groups" value="cloud-prod-admin"><ApplicationRef><Reference class="Application" name="Cloud Platform"/></ApplicationRef></IdentityEntitlement>
+  <IdentityEntitlement name="assignedRoles" value="Contractor Baseline Access"/>
+  <IdentityEntitlement name="assignedRoles" value="Finance Analyst"/>
+</sailpoint>

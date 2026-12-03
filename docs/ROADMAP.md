@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/now-phase_1:_core_and_first_tool-F59E0B?style=for-the-badge" alt="Now: Phase 1, core and first tool">
+  <img src="https://img.shields.io/badge/now-phase_1:_orphans-F59E0B?style=for-the-badge" alt="Now: Phase 1, orphans">
   <img src="https://img.shields.io/badge/stage-incubating-2ea44f?style=for-the-badge" alt="Stage: incubating">
   <a href="README.md"><img src="https://img.shields.io/badge/↩-docs_home-6B7280?style=for-the-badge" alt="Back to docs"></a>
 </p>
@@ -24,7 +24,7 @@ marks one only the owner can do.
 > [!NOTE]
 > **Where we are, 2026-12-03.** The scaffold is in: an `iiqt` CLI that prints its version, CI,
 > the vendor-hygiene test, the demo shell and the intake ledger. The prior-art check found nothing
-> that covers the MVP. Next is the shared core with `catalog-lint` on top.
+> that covers the MVP. The shared core and `iiqt catalog-lint` are in; next is `iiqt orphans`.
 
 ## 🧭 Phase 0: Gate check
 
@@ -32,7 +32,7 @@ marks one only the owner can do.
 
 ## 🔨 Phase 1: Core and the first tool
 
-- [ ] **Shared core with `iiqt catalog-lint` on top** (MVP feature 1). `iiq_toolkit/sources/`: `demo` (fictional fixtures shipped in the package), `xml` (an `iiq console` export parsed with `xml.etree.ElementTree`, refusing any DOCTYPE that declares entities), `rest` (read-only, `GET` only by construction, base URL and credentials from the environment or `.env` read by a small stdlib loader, the real environment winning; TLS verification on unless `IIQ_VERIFY_TLS=false`). `iiq_toolkit/report.py`: a text summary, `--json` and `--csv` output, and `--fail-on <severity>` setting the exit code (0 clean, 1 over threshold, 2 bad input). Then port catalog lint from `June_2026/iiq-request-catalog-linter_2026-06-01` on top, per [the porting contract](porting.md). Tests: each source on a fixture, the XML entity refusal, a test proving the REST client can't send anything but `GET`, and catalog lint firing on its planted fixture and staying quiet on a clean one.
+- [x] **Shared core with `iiqt catalog-lint` on top** (MVP feature 1). `iiq_toolkit/sources/`: `demo` (fictional fixtures shipped in the package), `xml` (an `iiq console` export parsed with `xml.etree.ElementTree`, refusing any DOCTYPE that declares entities), `rest` (read-only, `GET` only by construction, base URL and credentials from the environment or `.env` read by a small stdlib loader, the real environment winning; TLS verification on unless `IIQ_VERIFY_TLS=false`). `iiq_toolkit/report.py`: a text summary, `--json` and `--csv` output, and `--fail-on <severity>` setting the exit code (0 clean, 1 over threshold, 2 bad input). Then port catalog lint from `June_2026/iiq-request-catalog-linter_2026-06-01` on top, per [the porting contract](porting.md). Tests: each source on a fixture, the XML entity refusal, a test proving the REST client can't send anything but `GET`, and catalog lint firing on its planted fixture and staying quiet on a clean one. — done 2026-12-03: demo data ships as a fictional export in `iiq_toolkit/demo/`, so the demo runs the XML path; entity declarations are refused at the parser; the REST client has no method but `get_json` and pages SCIM lists; eight catalog rules
 - [ ] **`iiqt orphans` on the REST path** (MVP feature 2). Port `May_2026/iiq-orphan-account-sweeper_2026-05-10`: accounts still active on identities that are inactive or past their termination date, plus uncorrelated accounts, from the demo, an XML export, or SCIM 2.0 (`/scim/v2/Users` and `/scim/v2/Accounts`, paged). Prints a draft disable list for a human, never submits one. Tests on the planted fixture, the clean fixture, and a recorded SCIM page (no live calls in tests).
 
 ## 🖥️ Phase 2: The demo

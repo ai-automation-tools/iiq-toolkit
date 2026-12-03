@@ -24,8 +24,11 @@ Issues = "https://github.com/ai-automation-tools/iiq-toolkit/issues"
 [project.scripts]
 iiqt = "iiq_toolkit.cli:main"
 
-[tool.setuptools]
-packages = ["iiq_toolkit"]
+[tool.setuptools.packages.find]
+include = ["iiq_toolkit*"]
+
+[tool.setuptools.package-data]
+iiq_toolkit = ["demo/*.xml"]
 
 [tool.setuptools.dynamic]
 version = { attr = "iiq_toolkit.__version__" }

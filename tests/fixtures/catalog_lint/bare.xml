@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional: catalog objects only, no Identity or IdentityEntitlement objects. -->
+<sailpoint>
+  <Bundle displayName="Contractor Baseline" name="Contractor Baseline Access" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access every contractor gets: email, chat and the intranet."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="Identity" name="avery.lane"/></Owner>
+  </Bundle>
+</sailpoint>

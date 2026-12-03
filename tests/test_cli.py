@@ -15,7 +15,9 @@ class CliTest(unittest.TestCase):
         self.assertEqual(out.getvalue().strip(), f"iiqt {__version__}")
 
     def test_no_arguments_exits_cleanly(self) -> None:
-        self.assertEqual(main([]), 0)
+        out = io.StringIO()
+        self.assertEqual(main([], out=out), 0)
+        self.assertIn("catalog-lint", out.getvalue())
 
 
 if __name__ == "__main__":

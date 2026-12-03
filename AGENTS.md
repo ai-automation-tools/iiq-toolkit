@@ -35,9 +35,13 @@ All three must pass before a PR.
 - **Read-only is the product.** The REST source sends `GET` and nothing else, and a test
   proves it. No task launch, workflow start, provisioning plan or rule run. A suggested fix is
   printed as a draft for a human.
-- **Inputs**: every CLI tool takes `--source demo|xml|rest`. `demo` uses fictional fixtures,
-  `xml` reads an `iiq console` export (refuse any DOCTYPE that declares entities), `rest` reads
-  IdentityIQ's SCIM 2.0 or documented REST endpoints.
+- **Inputs** go through `iiq_toolkit/sources/`: every CLI tool takes `--source demo|xml`, plus
+  `rest` where the data has a SCIM endpoint. `demo` is a fictional export in
+  `iiq_toolkit/demo/`, so it runs the same XML path; `xml` reads `iiq console` exports (the
+  parser refuses entity declarations); `rest` uses `ReadOnlyClient` (SCIM 2.0, GET only).
+- **A new CLI tool** is one module in `iiq_toolkit/tools/` with `NAME`, `HELP`,
+  `configure(parser)` and `run(args, out)`, added to `TOOLS`; findings go out through
+  `report.emit`. `catalog_lint.py` is the pattern.
 - **Outputs**: a text summary by default, `--json` and `--csv` on request, `--fail-on
   <severity>` for the exit code (0 clean, 1 over threshold, 2 bad input or config).
 - **Settings** live in a gitignored `.env` at the repo root, names in `.env.example`; the real

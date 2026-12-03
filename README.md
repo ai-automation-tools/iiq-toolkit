@@ -33,8 +33,8 @@
 ---
 
 > [!WARNING]
-> **Nothing works yet.** This is the scaffold. `iiqt` prints its version and that's all; the
-> tools arrive one roadmap item at a time. The [roadmap](docs/ROADMAP.md) says what's next.
+> **Early days.** One tool works so far, `iiqt catalog-lint`; the rest arrive one roadmap item
+> at a time. The [roadmap](docs/ROADMAP.md) says what's next.
 
 ## 🎯 What it's for
 
@@ -49,26 +49,36 @@ apply yourself. Nothing is ever written back.
 
 ## 🧰 The tools
 
-Planned, in roadmap order. Each one arrives with a demo fixture that plants the problem it
-catches.
+In roadmap order. Each one comes with a demo fixture that plants the problem it catches.
 
-| Tool | Kind | Catches |
-|:---|:---|:---|
-| `iiqt catalog-lint` | CLI | Requestable entitlements and roles with no description, cryptic names, missing or departed owners, no classification, duplicates |
-| `iiqt orphans` | CLI | Accounts still active on leavers, and accounts that never correlated to an identity |
-| Aggregation freshness | Browser | Applications whose aggregation is stale or quietly failing |
-| `iiqt role-integrity` | CLI | Roles whose profiles, inheritance or entitlements no longer line up |
-| `iiqt mover-residue` | CLI | Access a mover kept from their old job |
-| `iiqt stuck-tasks` | CLI | Task results stuck in Pending that block the next scheduled run |
-| …and 17 more | | Browser tools, reports and integration designs: see the [roadmap](docs/ROADMAP.md) |
+| Tool | Kind | Catches | Status |
+|:---|:---|:---|:---|
+| `iiqt catalog-lint` | CLI | Requestable entitlements and roles with no description, cryptic names, missing or inactive owners, privileged entries with no classification, duplicate names, entries nobody holds | Ready. Reads a console export; the IdentityEntitlement shape used for holder counts is assumed, not verified |
+| `iiqt orphans` | CLI | Accounts still active on leavers, and accounts that never correlated to an identity | Planned |
+| Aggregation freshness | Browser | Applications whose aggregation is stale or quietly failing | Planned |
+| `iiqt role-integrity` | CLI | Roles whose profiles, inheritance or entitlements no longer line up | Planned |
+| `iiqt mover-residue` | CLI | Access a mover kept from their old job | Planned |
+| `iiqt stuck-tasks` | CLI | Task results stuck in Pending that block the next scheduled run | Planned |
+| …and 17 more | | Browser tools, reports and integration designs | See the [roadmap](docs/ROADMAP.md) |
 
 ## 🚀 Getting started
 
 ```bash
 git clone https://github.com/ai-automation-tools/iiq-toolkit.git
 cd iiq-toolkit
-python -m iiq_toolkit --version
+python -m iiq_toolkit catalog-lint            # runs on built-in fictional data
 ```
+
+Every tool runs on fictional demo data until you point it at your own export:
+
+```bash
+python -m iiq_toolkit catalog-lint --source xml --input catalog.xml
+```
+
+Make the export with `iiq console`, one class at a time (`export -clean ma.xml ManagedAttribute`,
+then `Bundle`, `Identity`, and optionally `IdentityEntitlement`), and pass each file with its
+own `--input`. Every tool takes `--json` or `--csv` for machine output and `--fail-on
+low|medium|high|never` to set when it exits 1 (default `high`); bad input exits 2.
 
 No dependencies to install. Settings, when a tool needs them, go in a `.env` file at the repo
 root; [`.env.example`](.env.example) lists each one.

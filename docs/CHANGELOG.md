@@ -15,6 +15,10 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 
 ## Unreleased
 
+**Added**
+- `iiqt catalog-lint`: flags requestable entitlements and roles with no description, a raw DN or GUID for a name, a missing or inactive owner, a privileged look but no classification, a duplicate name, or no holders. Runs on fictional demo data by default or on `iiq console` exports. *Phase 1*
+- The shared core every tool uses: demo and XML sources (the XML parser refuses any document that declares entities), a GET-only SCIM client reading settings from the environment or `.env`, and one report format with `--json`, `--csv` and `--fail-on` (exit 0 clean, 1 over the threshold, 2 bad input). *Phase 1*
+
 **Docs**
 - Prior-art check: no open-source IdentityIQ toolkit covers the MVP; the closest are in-product plugins, now listed under Related projects in the README. *Phase 0*
 

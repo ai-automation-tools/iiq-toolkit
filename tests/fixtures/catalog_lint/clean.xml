@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!-- Fictional and clean: catalog-lint must report nothing here. -->
+<sailpoint>
+  <Identity name="avery.lane" inactive="false"/>
+  <ManagedAttribute attribute="memberOf" displayName="Marketing Shared Drive" requestable="true" value="CN=MKT-SHARE-RW,OU=Groups,DC=example,DC=com">
+    <ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef>
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Read and write access to the marketing team's shared campaign drive."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="Identity" name="avery.lane"/></Owner>
+  </ManagedAttribute>
+  <Bundle displayName="Contractor Baseline" name="Contractor Baseline Access" type="business">
+    <Attributes><Map><entry key="sysDescriptions"><value><Map>
+      <entry key="en_US" value="Day-one access every contractor gets: email, chat and the intranet."/>
+    </Map></value></entry></Map></Attributes>
+    <Owner><Reference class="Identity" name="avery.lane"/></Owner>
+  </Bundle>
+  <IdentityEntitlement name="memberOf" value="CN=MKT-SHARE-RW,OU=Groups,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></IdentityEntitlement>
+  <IdentityEntitlement name="assignedRoles" value="Contractor Baseline Access"/>
+</sailpoint>

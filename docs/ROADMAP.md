@@ -1,0 +1,100 @@
+<h1 align="center">🗺️ Roadmap</h1>
+
+<p align="center">
+  <em>From an empty CLI to every IdentityIQ idea in the library, ported, tested and read-only.</em>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/now-phase_1:_core_and_first_tool-F59E0B?style=for-the-badge" alt="Now: Phase 1, core and first tool">
+  <img src="https://img.shields.io/badge/stage-incubating-2ea44f?style=for-the-badge" alt="Stage: incubating">
+  <a href="README.md"><img src="https://img.shields.io/badge/↩-docs_home-6B7280?style=for-the-badge" alt="Back to docs"></a>
+</p>
+
+---
+
+The iiq-toolkit roadmap routine works this file top to bottom, one item per run (or up to six
+`small` ones). The intake job appends new ideas to **Next slices**. **Every item above
+`## After public release` is a go-live gate.** Ticking an item adds its line to the
+[changelog](CHANGELOG.md) and updates any doc it made stale, in the same commit.
+
+Markers: `- [ ]` open, `- [-]` claimed by a run in progress, `- [x]` done, `- [!]` blocked
+(the reason follows on the line). `small` marks an item a check verifies; `🔒 Needs owner`
+marks one only the owner can do.
+
+> [!NOTE]
+> **Where we are, 2026-12-03.** The scaffold is in: an `iiqt` CLI that prints its version, CI,
+> the vendor-hygiene test, the demo shell and the intake ledger. Next is the prior-art check,
+> then the shared core with `catalog-lint` on top.
+
+## 🧭 Phase 0: Gate check
+
+- [ ] `small` **Is this already built?** Write `docs/reports/2026-12-prior-art-check.md`: is there a maintained open-source IdentityIQ toolkit that already covers most of the MVP (look at least at the vendor's own `sailpoint-oss` GitHub org and its CoLab listings, and community IdentityIQ utility libraries)? Name what each covers. If one covers the MVP, add a `🔒 Needs owner` item asking whether to contribute there instead, and build no feature until it's answered; otherwise say how this repo differs and tick.
+
+## 🔨 Phase 1: Core and the first tool
+
+- [ ] **Shared core with `iiqt catalog-lint` on top** (MVP feature 1). `iiq_toolkit/sources/`: `demo` (fictional fixtures shipped in the package), `xml` (an `iiq console` export parsed with `xml.etree.ElementTree`, refusing any DOCTYPE that declares entities), `rest` (read-only, `GET` only by construction, base URL and credentials from the environment or `.env` read by a small stdlib loader, the real environment winning; TLS verification on unless `IIQ_VERIFY_TLS=false`). `iiq_toolkit/report.py`: a text summary, `--json` and `--csv` output, and `--fail-on <severity>` setting the exit code (0 clean, 1 over threshold, 2 bad input). Then port catalog lint from `June_2026/iiq-request-catalog-linter_2026-06-01` on top, per [the porting contract](porting.md). Tests: each source on a fixture, the XML entity refusal, a test proving the REST client can't send anything but `GET`, and catalog lint firing on its planted fixture and staying quiet on a clean one.
+- [ ] **`iiqt orphans` on the REST path** (MVP feature 2). Port `May_2026/iiq-orphan-account-sweeper_2026-05-10`: accounts still active on identities that are inactive or past their termination date, plus uncorrelated accounts, from the demo, an XML export, or SCIM 2.0 (`/scim/v2/Users` and `/scim/v2/Accounts`, paged). Prints a draft disable list for a human, never submits one. Tests on the planted fixture, the clean fixture, and a recorded SCIM page (no live calls in tests).
+
+## 🖥️ Phase 2: The demo
+
+- [ ] **Demo hub and the first browser tool** (MVP feature 3). `site/index.html` becomes the hub in the org house style (the `web-house-style` skill): one card per tool, CLI tools showing their demo output, browser tools opening their page. First browser tool: port `May_2026/iiq-aggregation-freshness-radar_2026-05-10` to `site/tools/aggregation-freshness/`, flagging its planted stale application on load. No network calls after load; the source bar and favicon stay.
+
+## 🚦 Public release
+
+Pillar A project. The agent-inventory schema gate doesn't apply: these tools read IdentityIQ objects, not agent inventories.
+
+- [x] `small` **CI.** `.github/workflows/ci.yml` runs `ruff check`, the unit tests and a CLI smoke test on Ubuntu and Windows, Python 3.10 and 3.13, on push to `main` and every PR. — done 2026-12-03: shipped with the scaffold
+- [x] `small` **Security.** `SECURITY.md` says how to report a vulnerability and what counts as one here (any write to IdentityIQ, a leaked credential). — done 2026-12-03: shipped with the scaffold
+- [x] `small` **Vendor safety.** `NOTICE.md` (not affiliated with or endorsed by the vendor, trademarks named, no vendor material in the repo) and `tests/test_repo_hygiene.py` failing on vendor binaries, schemas, PDFs, doc-library references and local paths. — done 2026-12-03: shipped with the scaffold
+- [x] `small` **Demo shell.** `site/index.html` with the org source bar, a build stamp and a "coming soon" body, and `site/favicon.svg`, the app icon (a gold key on the shared dark tile). — done 2026-12-03: shipped with the scaffold
+- [x] `small` **Secret scan.** `gitleaks git . --log-opts=--all` comes back clean on the full history. — done 2026-12-03: clean on the scaffold commit
+- [ ] `small` **README usage matches the code.** Install line, every command and flag, the `.env` settings, and one copy-paste `iiq console` export command per tool that reads exports, all checked against the code from a clean clone.
+- [ ] `small` **Responsible use.** A README section: read-only by design, run it only against IdentityIQ instances and exports you own or are authorized to review, use a read-only service account, keep exports off shared drives because they hold real identities, and the demo uses fictional data only.
+- [ ] **Live demo at `https://ai-automation-tools.dev/iiq-toolkit/`.** An `actions/deploy-pages` workflow publishes `site/` from `main`, replacing `__BUILD_SHA__` with the commit SHA, showing the MVP tools on fictional data with the source bar and app-icon favicon, no network calls needing secrets, and the README hero's Live Demo badge pointing at it.
+
+## After public release
+
+Nothing below blocks go-live.
+
+## 🧩 Next slices
+
+One port per run, in this order. The intake job appends new ideas at the end of this list.
+
+- [ ] **Port `role-integrity`** (CLI tool, from `June_2026/iiq-role-profile-integrity-checker_2026-06-29`): `iiqt role-integrity` on the shared input layer, with a demo fixture that plants the problem, a test that catches it and stays quiet on a clean fixture, and its README row. Follow [the porting contract](porting.md).
+- [ ] **Port `mover-residue`** (CLI tool, from `July_2026/iiq-mover-entitlement-residue-auditor_2026-07-27`): `iiqt mover-residue` on the shared input layer, with a demo fixture that plants the problem, a test that catches it and stays quiet on a clean fixture, and its README row. Follow [the porting contract](porting.md).
+- [ ] **Port `stuck-tasks`** (CLI tool, from `August_2026/iiq-zombie-task-guard_2026-08-17`): `iiqt stuck-tasks` on the shared input layer, with a demo fixture that plants the problem, a test that catches it and stays quiet on a clean fixture, and its README row. Follow [the porting contract](porting.md).
+- [ ] **Port `provisioning-recovery`** (browser tool, from `May_2026/iiq-provisioning-recovery-console_2026-05-11`): a page under `site/tools/provisioning-recovery/` linked from the demo hub, running on fictional data with the planted problem visible on load and able to open the user's own JSON export, plus its README row. Follow [the porting contract](porting.md).
+- [ ] **Port `joiner-readiness`** (browser tool, from `June_2026/iiq-joiner-day1-readiness-tracker_2026-06-15`): a page under `site/tools/joiner-readiness/` linked from the demo hub, running on fictional data with the planted problem visible on load and able to open the user's own JSON export, plus its README row. Follow [the porting contract](porting.md).
+- [ ] **Port `sod-exceptions`** (browser tool, from `July_2026/iiq-sod-exception-tracker_2026-07-13`): a page under `site/tools/sod-exceptions/` linked from the demo hub, running on fictional data with the planted problem visible on load and able to open the user's own JSON export, plus its README row. Follow [the porting contract](porting.md).
+- [ ] **Port `workflow-case-xray`** (browser tool, from `August_2026/iiq-workflow-case-xray_2026-08-03`): a page under `site/tools/workflow-case-xray/` linked from the demo hub, running on fictional data with the planted problem visible on load and able to open the user's own JSON export, plus its README row. Follow [the porting contract](porting.md).
+- [ ] **Port `request-status`** (browser tool, from `August_2026/iiq-request-status-decoder_2026-08-31`): a page under `site/tools/request-status/` linked from the demo hub, running on fictional data with the planted problem visible on load and able to open the user's own JSON export, plus its README row. Follow [the porting contract](porting.md).
+- [ ] **Port `role-overlap`** (browser tool, from `September_2026/iiq-role-mining-overlap-triage_2026-09-05`): a page under `site/tools/role-overlap/` linked from the demo hub, running on fictional data with the planted problem visible on load and able to open the user's own JSON export, plus its README row. Follow [the porting contract](porting.md).
+- [ ] **Port `rule-graph`** (browser tool, from `October_2026/iiq-rule-reference-graph_2026-10-05`): a page under `site/tools/rule-graph/` linked from the demo hub, running on fictional data with the planted problem visible on load and able to open the user's own JSON export, plus its README row. Follow [the porting contract](porting.md).
+- [ ] **Port `cert-velocity`** (report, from `May_2026/cert-decision-velocity-report_2026-05-10`): `iiqt report cert-velocity` renders the Markdown report from a JSON export or the demo fixture, with a test against the planted sample and its README row. Follow [the porting contract](porting.md).
+- [ ] **Port `privileged-spread`** (report, from `May_2026/iiq-privileged-entitlement-spread-report_2026-05-18`): `iiqt report privileged-spread` renders the Markdown report from a JSON export or the demo fixture, with a test against the planted sample and its README row. Follow [the porting contract](porting.md).
+- [ ] **Port `workflow-health`** (report, from `June_2026/iiq-workflow-health-report_2026-06-22`): `iiqt report workflow-health` renders the Markdown report from a JSON export or the demo fixture, with a test against the planted sample and its README row. Follow [the porting contract](porting.md).
+- [ ] **Port `cert-coverage`** (report, from `July_2026/iiq-app-cert-coverage-ledger_2026-07-20`): `iiqt report cert-coverage` renders the Markdown report from a JSON export or the demo fixture, with a test against the planted sample and its README row. Follow [the porting contract](porting.md).
+- [ ] **Port `connector-changes`** (report, from `August_2026/iiq-connector-config-change-ledger_2026-08-11`): `iiqt report connector-changes` renders the Markdown report from a JSON export or the demo fixture, with a test against the planted sample and its README row. Follow [the porting contract](porting.md).
+- [ ] `small` **Port `cmdb-access-bridge`** (integration design, from `May_2026/iiq-cmdb-access-bridge_2026-05-11`): `docs/integrations/cmdb-access-bridge.md` with the sequence and sample request and response, in your own words with links to public docs, linked from the docs hub and its README row. Follow [the porting contract](porting.md).
+- [ ] `small` **Port `leaver-sla-pagerduty`** (integration design, from `June_2026/iiq-leaver-sla-pagerduty_2026-06-06`): `docs/integrations/leaver-sla-pagerduty.md` with the sequence and sample request and response, in your own words with links to public docs, linked from the docs hub and its README row. Follow [the porting contract](porting.md).
+- [ ] `small` **Port `cert-grc-evidence-bridge`** (integration design, from `July_2026/iiq-cert-grc-evidence-bridge_2026-07-06`): `docs/integrations/cert-grc-evidence-bridge.md` with the sequence and sample request and response, in your own words with links to public docs, linked from the docs hub and its README row. Follow [the porting contract](porting.md).
+- [ ] `small` **Port `cyberark-safe-access-bridge`** (integration design, from `August_2026/iiq-cyberark-safe-access-bridge_2026-08-01`): `docs/integrations/cyberark-safe-access-bridge.md` with the sequence and sample request and response, in your own words with links to public docs, linked from the docs hub and its README row. Follow [the porting contract](porting.md).
+- [ ] `small` **Port `provisioning-pending-sentinel`** (integration design, from `August_2026/iiq-provisioning-pending-sentinel_2026-08-24`): `docs/integrations/provisioning-pending-sentinel.md` with the sequence and sample request and response, in your own words with links to public docs, linked from the docs hub and its README row. Follow [the porting contract](porting.md).
+
+### 📣 Publish and promote
+
+- [ ] `small` `CONTRIBUTING.md` saying how to run the tests, add a tool with its fixtures, and follow the porting contract.
+- [ ] Tag v0.1 and publish to PyPI as `iiq-toolkit` (name checked free first). 🔒 Needs owner
+- [ ] Launch post built on the demo, sent where IdentityIQ practitioners read (the vendor's developer community forum, IAM groups). 🔒 Needs owner
+- [ ] 90 days after the repo goes public, run the build plan's stop test. 🔒 Needs owner
+
+### 🔭 Later
+
+- [ ] A `iiqt doctor` command that runs every CLI tool against one source and prints one summary, if users ask for it in issues.
+
+---
+
+<p align="center">
+  <a href="README.md">← Docs home</a> ·
+  <a href="CHANGELOG.md">Changelog →</a>
+</p>

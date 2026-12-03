@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+_site/
+.venv/
+venv/
+.ruff_cache/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Real IdentityIQ exports and tool output never get committed: they hold real identities.
+*.export.xml
+out/

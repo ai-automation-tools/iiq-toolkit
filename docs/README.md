@@ -1,0 +1,27 @@
+<h1 align="center">📚 IIQ Toolkit Docs</h1>
+
+<p align="center">
+  <em>Everything about IIQ Toolkit beyond the front page: the plan, the rules for porting, and the intake.</em>
+</p>
+
+<p align="center">
+  <a href="ROADMAP.md"><img src="https://img.shields.io/badge/plan-ROADMAP-8B5CF6?style=for-the-badge" alt="Roadmap"></a>
+  <a href="../README.md"><img src="https://img.shields.io/badge/↩-repo_home-6B7280?style=for-the-badge" alt="Back to the README"></a>
+</p>
+
+---
+
+| Document | What's in it |
+|:---|:---|
+| [**ROADMAP.md**](ROADMAP.md) | Every gate before release, then the ports after it, in order |
+| [**CHANGELOG.md**](CHANGELOG.md) | What changed, newest first |
+| [**porting.md**](porting.md) | How an idea becomes a tool here: what comes over, what never does, when it's done |
+| [**product/**](product/README.md) | The spec (with the **Won't** list) and the build plan |
+| [**intake/**](intake/README.md) | How new ideas are queued, and the ledger of every idea seen |
+
+---
+
+<p align="center">
+  <a href="../README.md">← Repo home</a> ·
+  <a href="ROADMAP.md">Roadmap →</a>
+</p>

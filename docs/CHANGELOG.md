@@ -15,6 +15,9 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 
 ## Unreleased
 
+**Docs**
+- Prior-art check: no open-source IdentityIQ toolkit covers the MVP; the closest are in-product plugins, now listed under Related projects in the README. *Phase 0*
+
 ## 2026-12-03
 
 **Added**

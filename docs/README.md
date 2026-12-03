@@ -18,6 +18,7 @@
 | [**porting.md**](porting.md) | How an idea becomes a tool here: what comes over, what never does, when it's done |
 | [**product/**](product/README.md) | The spec (with the **Won't** list) and the build plan |
 | [**intake/**](intake/README.md) | How new ideas are queued, and the ledger of every idea seen |
+| [**reports/**](reports/2026-12-prior-art-check.md) | Dated findings: the [prior-art check](reports/2026-12-prior-art-check.md) |
 
 ---
 

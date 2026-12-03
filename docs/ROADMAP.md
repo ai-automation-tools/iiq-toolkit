@@ -23,12 +23,12 @@ marks one only the owner can do.
 
 > [!NOTE]
 > **Where we are, 2026-12-03.** The scaffold is in: an `iiqt` CLI that prints its version, CI,
-> the vendor-hygiene test, the demo shell and the intake ledger. Next is the prior-art check,
-> then the shared core with `catalog-lint` on top.
+> the vendor-hygiene test, the demo shell and the intake ledger. The prior-art check found nothing
+> that covers the MVP. Next is the shared core with `catalog-lint` on top.
 
 ## 🧭 Phase 0: Gate check
 
-- [ ] `small` **Is this already built?** Write `docs/reports/2026-12-prior-art-check.md`: is there a maintained open-source IdentityIQ toolkit that already covers most of the MVP (look at least at the vendor's own `sailpoint-oss` GitHub org and its CoLab listings, and community IdentityIQ utility libraries)? Name what each covers. If one covers the MVP, add a `🔒 Needs owner` item asking whether to contribute there instead, and build no feature until it's answered; otherwise say how this repo differs and tick.
+- [x] `small` **Is this already built?** Write `docs/reports/2026-12-prior-art-check.md`: is there a maintained open-source IdentityIQ toolkit that already covers most of the MVP (look at least at the vendor's own `sailpoint-oss` GitHub org and its CoLab listings, and community IdentityIQ utility libraries)? Name what each covers. If one covers the MVP, add a `🔒 Needs owner` item asking whether to contribute there instead, and build no feature until it's answered; otherwise say how this repo differs and tick. — done 2026-12-03: nothing covers the MVP; the closest projects are in-product plugins (orphan correlation, connection health), listed under Related projects in the README
 
 ## 🔨 Phase 1: Core and the first tool
 

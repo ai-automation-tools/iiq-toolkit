@@ -73,6 +73,17 @@ python -m iiq_toolkit --version
 No dependencies to install. Settings, when a tool needs them, go in a `.env` file at the repo
 root; [`.env.example`](.env.example) lists each one.
 
+## 🔗 Related projects
+
+These run *inside* IdentityIQ as plugins or libraries; IIQ Toolkit runs outside it. If you'd
+rather install something in the product, start here
+([how we compared them](docs/reports/2026-12-prior-art-check.md)):
+
+- [Account Correlation Assistant](https://github.com/sailpoint-oss/colab-IIQ-account-correlation-assistant-plugin): reviews and correlates uncorrelated accounts.
+- [Roles with deleted entitlements](https://github.com/sailpoint-oss/colab-iiq-roles-with-deleted-entitlements): roles pointing at entitlements that are gone.
+- [CoLab reports](https://github.com/sailpoint-oss/colab-reports): community report definitions.
+- [IIQ Common](https://github.com/instrumental-id/iiq-common-public): a Java utility library for rules and plugins.
+
 ## 🤝 Not affiliated with SailPoint
 
 IIQ Toolkit is an independent open-source project, not affiliated with, endorsed by or

@@ -1,0 +1,44 @@
+name: Pages
+
+# Publishes the demo on every push to main: site/ is copied to _site/, every page's
+# <meta name="build"> gets the commit it was built from, and _site/ goes to GitHub Pages.
+# Every page path is relative, so it works under /iiq-toolkit/ and on a custom domain alike.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy and stamp the site
+        run: |
+          cp -r site _site
+          find _site -name '*.html' -exec sed -i "s/__BUILD_SHA__/${GITHUB_SHA}/" {} +
+          ! grep -rl "__BUILD_SHA__" _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

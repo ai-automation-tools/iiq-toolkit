@@ -18,6 +18,11 @@ def run(*argv: str) -> tuple[int, list[tuple[str, str, str]], dict]:
     return code, found, doc
 
 
+def env_without_iiq(**extra: str) -> dict[str, str]:
+    """The real environment minus IIQ_* (OpenSSL on Windows needs SYSTEMROOT and friends)."""
+    return {**{k: v for k, v in os.environ.items() if not k.startswith("IIQ_")}, **extra}
+
+
 class FakeResponse(io.BytesIO):
     def __enter__(self):
         return self
@@ -66,7 +71,7 @@ class OrphansTest(unittest.TestCase):
         self.assertEqual((code, found), (0, []))
 
     def test_scim_source_on_recorded_pages(self) -> None:
-        env = {"IIQ_BASE_URL": "https://iiq.example.com/identityiq", "IIQ_TOKEN": "t"}
+        env = env_without_iiq(IIQ_BASE_URL="https://iiq.example.com/identityiq", IIQ_TOKEN="t")  # noqa: S106 - fake
         with mock.patch.dict(os.environ, env, clear=True), \
                 mock.patch("urllib.request.urlopen", scim_opener()):
             code, found, doc = run("--source", "rest",
@@ -80,7 +85,7 @@ class OrphansTest(unittest.TestCase):
         self.assertTrue(any("SCIM doesn't expose correlation" in n for n in doc["notes"]))
 
     def test_rest_without_settings_exits_2(self) -> None:
-        with mock.patch.dict(os.environ, {}, clear=True), \
+        with mock.patch.dict(os.environ, env_without_iiq(), clear=True), \
                 mock.patch("iiq_toolkit.sources.rest.Path.cwd", return_value=FIXTURES):
             self.assertEqual(main(["orphans", "--source", "rest"], out=io.StringIO()), 2)
 

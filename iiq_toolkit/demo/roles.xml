@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!--
+  Fictional demo data for `iiqt role-integrity`. Every role, group and application is made up.
+  Shaped like an `iiq console` export of Bundle and ManagedAttribute objects.
+  Planted: Finance Controller (most constraints stale), Payroll Admin (some stale),
+  Support Agent (one stale of many), Regional Lead (inherits a role that is gone).
+-->
+<sailpoint>
+  <ManagedAttribute attribute="memberOf" value="CN=FIN-GL-RW,OU=Groups,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></ManagedAttribute>
+  <ManagedAttribute attribute="memberOf" value="CN=FIN-AP-RO,OU=Groups,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></ManagedAttribute>
+  <ManagedAttribute attribute="memberOf" value="CN=HR-PAY,OU=Groups,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></ManagedAttribute>
+  <ManagedAttribute attribute="memberOf" value="CN=SUP-1,OU=Groups,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></ManagedAttribute>
+  <ManagedAttribute attribute="memberOf" value="CN=SUP-2,OU=Groups,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></ManagedAttribute>
+  <ManagedAttribute attribute="memberOf" value="CN=SUP-3,OU=Groups,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></ManagedAttribute>
+  <ManagedAttribute attribute="memberOf" value="CN=SUP-4,OU=Groups,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></ManagedAttribute>
+  <ManagedAttribute attribute="memberOf" value="CN=SUP-5,OU=Groups,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></ManagedAttribute>
+  <ManagedAttribute attribute="memberOf" value="CN=SUP-6,OU=Groups,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></ManagedAttribute>
+  <ManagedAttribute attribute="memberOf" value="CN=SUP-7,OU=Groups,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></ManagedAttribute>
+  <ManagedAttribute attribute="memberOf" value="CN=SUP-8,OU=Groups,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></ManagedAttribute>
+  <ManagedAttribute attribute="memberOf" value="CN=SUP-9,OU=Groups,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></ManagedAttribute>
+  <ManagedAttribute attribute="role" value="LEDGER_VIEW"><ApplicationRef><Reference class="Application" name="Ledger"/></ApplicationRef></ManagedAttribute>
+  <ManagedAttribute attribute="role" value="LEDGER_POST"><ApplicationRef><Reference class="Application" name="Ledger"/></ApplicationRef></ManagedAttribute>
+
+  <!-- Planted: 3 of 4 constraints stale (75%) -> high. -->
+  <Bundle name="Finance Controller" type="it">
+    <Profiles><Profile>
+      <ApplicationRef><Reference class="Application" name="Ledger"/></ApplicationRef>
+      <Constraints>
+        <Filter operation="EQ" property="role" value="LEDGER_POST"/>
+        <Filter operation="EQ" property="role" value="LEDGER_PERIOD_CLOSE_OLD"/>
+        <Filter operation="EQ" property="role" value="LEDGER_CONTROLLER_V1"/>
+      </Constraints>
+    </Profile>
+    <Profile>
+      <ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef>
+      <Constraints><Filter operation="EQ" property="memberOf" value="CN=FIN-GL-RW-OLD,OU=Depr,DC=example,DC=com"/></Constraints>
+    </Profile></Profiles>
+  </Bundle>
+
+  <!-- Planted: 1 of 4 stale (25%) -> medium. -->
+  <Bundle name="Payroll Admin" type="it">
+    <Profiles><Profile>
+      <ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef>
+      <Constraints>
+        <Filter operation="CONTAINS_ALL" property="memberOf"><Value><List>
+          <String>CN=HR-PAY,OU=Groups,DC=example,DC=com</String>
+          <String>CN=HR-PAY-2019,OU=Depr,DC=example,DC=com</String>
+          <String>CN=FIN-AP-RO,OU=Groups,DC=example,DC=com</String>
+          <String>CN=FIN-GL-RW,OU=Groups,DC=example,DC=com</String>
+        </List></Value></Filter>
+      </Constraints>
+    </Profile></Profiles>
+  </Bundle>
+
+  <!-- Planted: 1 of 10 stale (10%) -> medium; boundary kept in the 10 to 50 band. -->
+  <Bundle name="Support Agent" type="it">
+    <Profiles><Profile>
+      <ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef>
+      <Constraints>
+        <Filter operation="EQ" property="memberOf" value="CN=SUP-1,OU=Groups,DC=example,DC=com"/>
+        <Filter operation="EQ" property="memberOf" value="CN=SUP-2,OU=Groups,DC=example,DC=com"/>
+        <Filter operation="EQ" property="memberOf" value="CN=SUP-3,OU=Groups,DC=example,DC=com"/>
+        <Filter operation="EQ" property="memberOf" value="CN=SUP-4,OU=Groups,DC=example,DC=com"/>
+        <Filter operation="EQ" property="memberOf" value="CN=SUP-5,OU=Groups,DC=example,DC=com"/>
+        <Filter operation="EQ" property="memberOf" value="CN=SUP-6,OU=Groups,DC=example,DC=com"/>
+        <Filter operation="EQ" property="memberOf" value="CN=SUP-7,OU=Groups,DC=example,DC=com"/>
+        <Filter operation="EQ" property="memberOf" value="CN=SUP-8,OU=Groups,DC=example,DC=com"/>
+        <Filter operation="EQ" property="memberOf" value="CN=SUP-9,OU=Groups,DC=example,DC=com"/>
+        <Filter operation="EQ" property="memberOf" value="CN=SUP-10,OU=Groups,DC=example,DC=com"/>
+      </Constraints>
+    </Profile></Profiles>
+  </Bundle>
+
+  <!-- Planted: inherits a role that is not in the export. -->
+  <Bundle name="Regional Lead" type="business">
+    <Inheritance>
+      <Reference class="Bundle" name="Support Agent"/>
+      <Reference class="Bundle" name="Retired Regional Role"/>
+    </Inheritance>
+  </Bundle>
+
+  <!-- Clean: every constraint resolves. -->
+  <Bundle name="AP Clerk" type="it">
+    <Profiles><Profile>
+      <ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef>
+      <Constraints><Filter operation="EQ" property="memberOf" value="CN=FIN-AP-RO,OU=Groups,DC=example,DC=com"/></Constraints>
+    </Profile></Profiles>
+  </Bundle>
+
+  <!-- Not judged: the Wiki application has no ManagedAttribute objects in this export. -->
+  <Bundle name="Wiki Editor" type="it">
+    <Profiles><Profile>
+      <ApplicationRef><Reference class="Application" name="Wiki"/></ApplicationRef>
+      <Constraints><Filter operation="EQ" property="group" value="editors"/></Constraints>
+    </Profile></Profiles>
+  </Bundle>
+</sailpoint>

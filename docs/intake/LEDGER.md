@@ -27,7 +27,7 @@ several; the owner decides), `skipped: <why>`.
 | `June_2026/iiq-joiner-day1-readiness-tracker_2026-06-15` | App | queued | `site/tools/joiner-readiness/` |
 | `June_2026/iiq-leaver-sla-pagerduty_2026-06-06` | Integration | queued | `docs/integrations/leaver-sla-pagerduty.md` |
 | `June_2026/iiq-request-catalog-linter_2026-06-01` | Utility | ported | `iiqt catalog-lint` |
-| `June_2026/iiq-role-profile-integrity-checker_2026-06-29` | Utility | queued | `iiqt role-integrity` |
+| `June_2026/iiq-role-profile-integrity-checker_2026-06-29` | Utility | ported | `iiqt role-integrity` |
 | `June_2026/iiq-workflow-health-report_2026-06-22` | Report | queued | `iiqt report workflow-health` |
 | `July_2026/iiq-app-cert-coverage-ledger_2026-07-20` | Report | queued | `iiqt report cert-coverage` |
 | `July_2026/iiq-cert-grc-evidence-bridge_2026-07-06` | Integration | queued | `docs/integrations/cert-grc-evidence-bridge.md` |

@@ -101,15 +101,15 @@ class Catalog:
     def from_exports(cls, roots: list[Element]) -> Catalog:
         cat = cls()
         for root in roots:
-            for el in _objects(root, "Identity"):
+            for el in xmlexport.objects(root, "Identity"):
                 cat.inactive[el.get("name", "")] = xmlexport.is_true(el.get("inactive"))
-            for el in _objects(root, "ManagedAttribute"):
+            for el in xmlexport.objects(root, "ManagedAttribute"):
                 if xmlexport.is_true(el.get("requestable")):
                     cat.items.append(_entitlement(el))
-            for el in _objects(root, "Bundle"):
+            for el in xmlexport.objects(root, "Bundle"):
                 if not xmlexport.is_true(el.get("disabled")):
                     cat.items.append(_role(el))
-            held = _objects(root, "IdentityEntitlement")
+            held = xmlexport.objects(root, "IdentityEntitlement")
             if held:
                 cat.holders = cat.holders if cat.holders is not None else Counter()
                 for el in held:
@@ -171,11 +171,6 @@ def lint(cat: Catalog, args: argparse.Namespace) -> tuple[list[Finding], list[st
 
 
 # --- reading the export -----------------------------------------------------------------
-
-
-def _objects(root: Element, tag: str) -> list[Element]:
-    """Top-level objects of a class; an export of a single object has it as the root."""
-    return [root] if root.tag == tag else root.findall(tag)
 
 
 def _entitlement(el: Element) -> Item:

@@ -1,0 +1,139 @@
+{
+  "Users": [
+    {
+      "schemas": [
+        "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+      ],
+      "totalResults": 3,
+      "startIndex": 1,
+      "itemsPerPage": 3,
+      "Resources": [
+        {
+          "id": "u1",
+          "userName": "avery.lane",
+          "active": true,
+          "meta": {
+            "resourceType": "User"
+          }
+        },
+        {
+          "id": "u2",
+          "userName": "blake.ortiz",
+          "active": false,
+          "meta": {
+            "resourceType": "User"
+          }
+        },
+        {
+          "id": "u3",
+          "userName": "drew.patel",
+          "active": true,
+          "meta": {
+            "resourceType": "User"
+          },
+          "urn:ietf:params:scim:schemas:sailpoint:1.0:User": {
+            "terminationDate": "2026-11-20"
+          }
+        }
+      ]
+    }
+  ],
+  "Accounts": [
+    {
+      "schemas": [
+        "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+      ],
+      "totalResults": 4,
+      "startIndex": 1,
+      "itemsPerPage": 2,
+      "Resources": [
+        {
+          "id": "a1",
+          "nativeIdentity": "alane",
+          "active": true,
+          "application": {
+            "displayName": "Finance ERP",
+            "value": "app-Finance ERP",
+            "$ref": "https://iiq.example.com/identityiq/scim/v2/Applications/app-Finance ERP"
+          },
+          "identity": {
+            "displayName": "avery.lane",
+            "userName": "avery.lane",
+            "value": "u1",
+            "$ref": "https://iiq.example.com/identityiq/scim/v2/Users/u1"
+          },
+          "meta": {
+            "resourceType": "Account"
+          }
+        },
+        {
+          "id": "a2",
+          "nativeIdentity": "bortiz",
+          "active": true,
+          "application": {
+            "displayName": "Finance ERP",
+            "value": "app-Finance ERP",
+            "$ref": "https://iiq.example.com/identityiq/scim/v2/Applications/app-Finance ERP"
+          },
+          "identity": {
+            "displayName": "blake.ortiz",
+            "userName": "blake.ortiz",
+            "value": "u2",
+            "$ref": "https://iiq.example.com/identityiq/scim/v2/Users/u2"
+          },
+          "meta": {
+            "resourceType": "Account"
+          }
+        }
+      ]
+    },
+    {
+      "schemas": [
+        "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+      ],
+      "totalResults": 4,
+      "startIndex": 3,
+      "itemsPerPage": 2,
+      "Resources": [
+        {
+          "id": "a3",
+          "nativeIdentity": "bortiz@example.com",
+          "active": false,
+          "application": {
+            "displayName": "VPN",
+            "value": "app-VPN",
+            "$ref": "https://iiq.example.com/identityiq/scim/v2/Applications/app-VPN"
+          },
+          "identity": {
+            "displayName": "blake.ortiz",
+            "userName": "blake.ortiz",
+            "value": "u2",
+            "$ref": "https://iiq.example.com/identityiq/scim/v2/Users/u2"
+          },
+          "meta": {
+            "resourceType": "Account"
+          }
+        },
+        {
+          "id": "a4",
+          "nativeIdentity": "dpatel",
+          "active": true,
+          "application": {
+            "displayName": "Finance ERP",
+            "value": "app-Finance ERP",
+            "$ref": "https://iiq.example.com/identityiq/scim/v2/Applications/app-Finance ERP"
+          },
+          "identity": {
+            "displayName": "drew.patel",
+            "userName": "drew.patel",
+            "value": "u3",
+            "$ref": "https://iiq.example.com/identityiq/scim/v2/Users/u3"
+          },
+          "meta": {
+            "resourceType": "Account"
+          }
+        }
+      ]
+    }
+  ]
+}

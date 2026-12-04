@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!--
+  Fictional demo data for `iiqt orphans`. Every name and account is made up.
+  Shaped like an `iiq console` export of Identity objects with their Links.
+-->
+<sailpoint>
+  <!-- Clean: an active employee with active accounts. -->
+  <Identity name="avery.lane" correlated="true" inactive="false">
+    <Links>
+      <Link nativeIdentity="CN=Avery Lane,OU=Staff,DC=example,DC=com">
+        <ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef>
+      </Link>
+      <Link nativeIdentity="alane">
+        <ApplicationRef><Reference class="Application" name="Finance ERP"/></ApplicationRef>
+      </Link>
+    </Links>
+  </Identity>
+
+  <!-- Planted: a leaver whose directory and ERP accounts are still active; VPN was disabled. -->
+  <Identity name="blake.ortiz" correlated="true" inactive="true">
+    <Links>
+      <Link nativeIdentity="CN=Blake Ortiz,OU=Staff,DC=example,DC=com">
+        <ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef>
+      </Link>
+      <Link nativeIdentity="bortiz">
+        <ApplicationRef><Reference class="Application" name="Finance ERP"/></ApplicationRef>
+      </Link>
+      <Link nativeIdentity="bortiz@example.com">
+        <ApplicationRef><Reference class="Application" name="VPN"/></ApplicationRef>
+        <Attributes><Map><entry key="IIQDisabled" value="true"/></Map></Attributes>
+      </Link>
+    </Links>
+  </Identity>
+
+  <!-- Clean: a leaver whose accounts were all disabled. -->
+  <Identity name="casey.ng" correlated="true" inactive="true">
+    <Links>
+      <Link nativeIdentity="CN=Casey Ng,OU=Staff,DC=example,DC=com">
+        <ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef>
+        <Attributes><Map><entry key="IIQDisabled" value="true"/></Map></Attributes>
+      </Link>
+    </Links>
+  </Identity>
+
+  <!-- Planted: an account aggregation couldn't match to anyone. -->
+  <Identity name="tmp-admin-7" correlated="false" inactive="false">
+    <Links>
+      <Link nativeIdentity="tmp-admin-7">
+        <ApplicationRef><Reference class="Application" name="Cloud Platform"/></ApplicationRef>
+      </Link>
+    </Links>
+  </Identity>
+
+  <!-- Planted: an uncorrelated service account (the ignore option skips it). -->
+  <Identity name="svc-reporting" correlated="false" inactive="false">
+    <Links>
+      <Link nativeIdentity="svc-reporting">
+        <ApplicationRef><Reference class="Application" name="Finance ERP"/></ApplicationRef>
+      </Link>
+    </Links>
+  </Identity>
+
+  <!-- Planted, seen when terminationDate is named as the termination attribute: still active in IdentityIQ,
+       but HR says they left. -->
+  <Identity name="drew.patel" correlated="true" inactive="false">
+    <Attributes><Map><entry key="terminationDate" value="2026-11-20"/></Map></Attributes>
+    <Links>
+      <Link nativeIdentity="dpatel">
+        <ApplicationRef><Reference class="Application" name="Finance ERP"/></ApplicationRef>
+      </Link>
+    </Links>
+  </Identity>
+</sailpoint>

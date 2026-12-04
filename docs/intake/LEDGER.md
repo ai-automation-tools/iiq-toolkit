@@ -19,7 +19,7 @@ several; the owner decides), `skipped: <why>`.
 | Source | Type | Status | Toolkit home |
 |:---|:---|:---|:---|
 | `May_2026/cert-decision-velocity-report_2026-05-10` | Report | queued | `iiqt report cert-velocity` |
-| `May_2026/iiq-aggregation-freshness-radar_2026-05-10` | App | queued (MVP) | `site/tools/aggregation-freshness/` |
+| `May_2026/iiq-aggregation-freshness-radar_2026-05-10` | App | ported | `site/tools/aggregation-freshness/` |
 | `May_2026/iiq-cmdb-access-bridge_2026-05-11` | Integration | queued | `docs/integrations/cmdb-access-bridge.md` |
 | `May_2026/iiq-orphan-account-sweeper_2026-05-10` | Utility | ported | `iiqt orphans` |
 | `May_2026/iiq-privileged-entitlement-spread-report_2026-05-18` | Report | queued | `iiqt report privileged-spread` |

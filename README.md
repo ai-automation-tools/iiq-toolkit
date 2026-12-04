@@ -20,6 +20,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-incubating-F59E0B?style=for-the-badge" alt="Status: incubating">
+  <a href="https://ai-automation-tools.dev/iiq-toolkit/"><img src="https://img.shields.io/badge/live_demo-open-EAB308?style=for-the-badge" alt="Live demo"></a>
   <a href="docs/ROADMAP.md"><img src="https://img.shields.io/badge/plan-ROADMAP-8B5CF6?style=for-the-badge" alt="Roadmap"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f?style=for-the-badge" alt="License: MIT"></a>
 </p>
@@ -125,8 +126,8 @@ say whether an account was correlated, so uncorrelated accounts need `--source x
 
 ### Aggregation freshness (browser)
 
-Open `site/tools/aggregation-freshness/index.html` in a browser, or the live demo once it's
-up, and open a saved SCIM task-results response with **Open your task results**:
+Open it in the [live demo](https://ai-automation-tools.dev/iiq-toolkit/tools/aggregation-freshness/)
+(or `site/tools/aggregation-freshness/index.html` locally) and open a saved SCIM task-results response with **Open your task results**:
 
 ```bash
 curl -s -H "Authorization: Bearer $IIQ_TOKEN" "$IIQ_BASE_URL/scim/v2/TaskResults?count=1000" > task-results.json

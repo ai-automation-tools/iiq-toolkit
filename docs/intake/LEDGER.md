@@ -21,7 +21,7 @@ several; the owner decides), `skipped: <why>`.
 | `May_2026/cert-decision-velocity-report_2026-05-10` | Report | queued | `iiqt report cert-velocity` |
 | `May_2026/iiq-aggregation-freshness-radar_2026-05-10` | App | queued (MVP) | `site/tools/aggregation-freshness/` |
 | `May_2026/iiq-cmdb-access-bridge_2026-05-11` | Integration | queued | `docs/integrations/cmdb-access-bridge.md` |
-| `May_2026/iiq-orphan-account-sweeper_2026-05-10` | Utility | queued (MVP) | `iiqt orphans` |
+| `May_2026/iiq-orphan-account-sweeper_2026-05-10` | Utility | ported | `iiqt orphans` |
 | `May_2026/iiq-privileged-entitlement-spread-report_2026-05-18` | Report | queued | `iiqt report privileged-spread` |
 | `May_2026/iiq-provisioning-recovery-console_2026-05-11` | App | queued | `site/tools/provisioning-recovery/` |
 | `June_2026/iiq-joiner-day1-readiness-tracker_2026-06-15` | App | queued | `site/tools/joiner-readiness/` |

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional and clean: orphans must report nothing here. -->
+<sailpoint>
+  <Identity name="avery.lane" correlated="true" inactive="false">
+    <Links>
+      <Link nativeIdentity="alane">
+        <ApplicationRef><Reference class="Application" name="Finance ERP"/></ApplicationRef>
+      </Link>
+    </Links>
+  </Identity>
+  <Identity name="casey.ng" correlated="true" inactive="true"/>
+  <Link nativeIdentity="cng">
+    <ApplicationRef><Reference class="Application" name="Finance ERP"/></ApplicationRef>
+    <IdentityRef><Reference class="Identity" name="casey.ng"/></IdentityRef>
+    <Attributes><Map><entry key="IIQDisabled" value="true"/></Map></Attributes>
+  </Link>
+</sailpoint>

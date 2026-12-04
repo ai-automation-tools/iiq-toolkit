@@ -42,6 +42,11 @@ def parse_bytes(data: bytes, label: str = "input") -> Element:
     return builder.close()
 
 
+def objects(root: Element, tag: str) -> list[Element]:
+    """Top-level objects of one class; an export of a single object has it as the root."""
+    return [root] if root.tag == tag else root.findall(tag)
+
+
 def ref_name(el: Element, tag: str) -> str | None:
     """The name in ``<tag><Reference name="..."/></tag>``, e.g. Owner or ApplicationRef."""
     ref = el.find(f"{tag}/Reference")

@@ -33,8 +33,8 @@
 ---
 
 > [!WARNING]
-> **Early days.** Two tools work so far, `iiqt catalog-lint` and `iiqt orphans`; the rest
-> arrive one roadmap item at a time. The [roadmap](docs/ROADMAP.md) says what's next.
+> **Early days.** Three tools work so far: `iiqt catalog-lint`, `iiqt orphans` and the
+> aggregation-freshness page in the demo (`site/`). The rest arrive one roadmap item at a time. The [roadmap](docs/ROADMAP.md) says what's next.
 
 ## 🎯 What it's for
 
@@ -55,7 +55,7 @@ In roadmap order. Each one comes with a demo fixture that plants the problem it 
 |:---|:---|:---|:---|
 | `iiqt catalog-lint` | CLI | Requestable entitlements and roles with no description, cryptic names, missing or inactive owners, privileged entries with no classification, duplicate names, entries nobody holds | Ready. Reads a console export; the IdentityEntitlement shape used for holder counts is assumed, not verified |
 | `iiqt orphans` | CLI | Accounts still active on leavers (inactive, or past a termination date you name), and accounts that never correlated to an identity | Ready. Reads a console export or SCIM 2.0; SCIM can't show correlation. The export shape of Links is assumed, not verified |
-| Aggregation freshness | Browser | Applications whose aggregation is stale or quietly failing | Planned |
+| Aggregation freshness | Browser | Applications whose aggregation is stale, failing or finishing with warnings | Ready, in `site/tools/aggregation-freshness/`. Opens a saved `/scim/v2/TaskResults` response; reading the application from the `applications` attribute is assumed, not verified |
 | `iiqt role-integrity` | CLI | Roles whose profiles, inheritance or entitlements no longer line up | Planned |
 | `iiqt mover-residue` | CLI | Access a mover kept from their old job | Planned |
 | `iiqt stuck-tasks` | CLI | Task results stuck in Pending that block the next scheduled run | Planned |

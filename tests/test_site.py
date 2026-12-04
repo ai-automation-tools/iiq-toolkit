@@ -1,0 +1,57 @@
+"""The demo site: CLI output on the hub matches the CLI, and no page calls out.
+
+Regenerate the hub's demo output after changing a tool:
+    UPDATE_SITE=1 python -m unittest discover -s tests -p test_site.py
+"""
+
+import html
+import io
+import os
+import re
+import unittest
+from pathlib import Path
+
+from iiq_toolkit.cli import main
+
+SITE = Path(__file__).resolve().parent.parent / "site"
+HUB = SITE / "index.html"
+# The fixed date keeps the orphans demo output stable from day to day.
+DEMO_RUNS = {
+    "catalog-lint": ["catalog-lint", "--fail-on", "never"],
+    "orphans": ["orphans", "--fail-on", "never", "--as-of", "2026-12-01"],
+}
+PRE = re.compile(r'(<pre data-tool="([a-z-]+)" tabindex="0">)(.*?)(</pre>)', re.S)
+ALLOWED_HOSTS = {"github.com", "ai-automation-tools.dev"}
+
+
+def demo_output(tool: str) -> str:
+    out = io.StringIO()
+    main(DEMO_RUNS[tool], out=out)
+    return out.getvalue()
+
+
+class SiteTest(unittest.TestCase):
+    def test_hub_shows_current_demo_output(self) -> None:
+        text = HUB.read_text(encoding="utf-8")
+        if os.environ.get("UPDATE_SITE") == "1":
+            text = PRE.sub(lambda m: m[1] + html.escape(demo_output(m[2])) + m[4], text)
+            HUB.write_text(text, encoding="utf-8", newline="\n")
+        shown = {m[2]: html.unescape(m[3]) for m in PRE.finditer(text)}
+        self.assertEqual(set(shown), set(DEMO_RUNS))
+        for tool, output in shown.items():
+            self.assertEqual(output, demo_output(tool),
+                             f"{tool} output on the hub is stale; see this file's docstring")
+
+    def test_pages_load_nothing_from_other_sites(self) -> None:
+        for page in SITE.rglob("*.html"):
+            text = page.read_text(encoding="utf-8")
+            for tag in re.findall(r"<(?:script|link|img|iframe)\b[^>]*>", text):
+                url = re.search(r'(?:src|href)="(https?:)?//', tag)
+                self.assertIsNone(url, f"{page.name} loads a remote resource: {tag}")
+            hosts = set(re.findall(r'href="https://([^/"]+)', text))
+            self.assertLessEqual(hosts, ALLOWED_HOSTS, f"{page.name} links {hosts}")
+            self.assertNotRegex(text, r"\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon")
+
+
+if __name__ == "__main__":
+    unittest.main()

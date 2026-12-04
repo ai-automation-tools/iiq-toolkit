@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/now-phase_2:_demo-F59E0B?style=for-the-badge" alt="Now: Phase 2, demo">
+  <img src="https://img.shields.io/badge/now-release_gates-F59E0B?style=for-the-badge" alt="Now: release gates">
   <img src="https://img.shields.io/badge/stage-incubating-2ea44f?style=for-the-badge" alt="Stage: incubating">
   <a href="README.md"><img src="https://img.shields.io/badge/↩-docs_home-6B7280?style=for-the-badge" alt="Back to docs"></a>
 </p>
@@ -24,7 +24,8 @@ marks one only the owner can do.
 > [!NOTE]
 > **Where we are, 2026-12-03.** The scaffold is in: an `iiqt` CLI that prints its version, CI,
 > the vendor-hygiene test, the demo shell and the intake ledger. The prior-art check found nothing
-> that covers the MVP. The shared core, `iiqt catalog-lint` and `iiqt orphans` are in; next is the demo hub.
+> that covers the MVP. The shared core, `iiqt catalog-lint`, `iiqt orphans` and the demo hub with
+> aggregation freshness are in; next are the release gates (README usage, responsible use, live demo).
 
 ## 🧭 Phase 0: Gate check
 
@@ -37,7 +38,7 @@ marks one only the owner can do.
 
 ## 🖥️ Phase 2: The demo
 
-- [ ] **Demo hub and the first browser tool** (MVP feature 3). `site/index.html` becomes the hub in the org house style (the `web-house-style` skill): one card per tool, CLI tools showing their demo output, browser tools opening their page. First browser tool: port `May_2026/iiq-aggregation-freshness-radar_2026-05-10` to `site/tools/aggregation-freshness/`, flagging its planted stale application on load. No network calls after load; the source bar and favicon stay.
+- [x] **Demo hub and the first browser tool** (MVP feature 3). `site/index.html` becomes the hub in the org house style (the `web-house-style` skill): one card per tool, CLI tools showing their demo output, browser tools opening their page. First browser tool: port `May_2026/iiq-aggregation-freshness-radar_2026-05-10` to `site/tools/aggregation-freshness/`, flagging its planted stale application on load. No network calls after load; the source bar and favicon stay. — done 2026-12-03: the page reads a saved SCIM `TaskResults` response (fields checked against the public SCIM API reference) and judges failing, stale, warnings and ageing; the hub's CLI demo output is pinned to the real CLI by `tests/test_site.py`, which also fails on any remote resource; checked in Chrome at desktop and phone widths in both themes. The JS has no unit test (the repo has no JS runner)
 
 ## 🚦 Public release
 

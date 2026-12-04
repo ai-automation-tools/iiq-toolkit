@@ -63,26 +63,98 @@ In roadmap order. Each one comes with a demo fixture that plants the problem it 
 
 ## 🚀 Getting started
 
+Python 3.10 or later. No dependencies.
+
 ```bash
 git clone https://github.com/ai-automation-tools/iiq-toolkit.git
 cd iiq-toolkit
-python -m iiq_toolkit catalog-lint            # runs on built-in fictional data
+python -m iiq_toolkit catalog-lint        # runs on built-in fictional data
 ```
 
-Every tool runs on fictional demo data until you point it at your own export:
+Run from the clone with `python -m iiq_toolkit`, or `python -m pip install .` once to get an
+`iiqt` command. Both take the same arguments; `iiqt --help` lists the tools.
+
+## 🧭 Usage
+
+Every CLI tool reads from one of three sources and prints a report:
+
+| Flag | What it does |
+|:---|:---|
+| `--source demo` | The default: a fictional estate with the tool's problems planted |
+| `--source xml --input FILE` | Read `iiq console` exports; repeat `--input` for several files |
+| `--source rest` | Read IdentityIQ's SCIM 2.0 API with GET calls only (tools that support it) |
+| `--json`, `--csv` | Print the findings as JSON or CSV instead of text |
+| `--fail-on low\|medium\|high\|never` | Exit 1 when a finding is at least this severe (default `high`); bad input exits 2 |
+
+### `iiqt catalog-lint`
+
+Requestable entitlements and enabled roles that requesters can't understand or approvals can't
+reach. Export the catalog with the objects it needs to judge owners and holders, from `iiq
+console` on an IdentityIQ server:
+
+```text
+> export -clean catalog.xml ManagedAttribute Bundle Identity IdentityEntitlement
+```
 
 ```bash
-python -m iiq_toolkit catalog-lint --source xml --input catalog.xml
-python -m iiq_toolkit orphans --source rest --ignore '^svc-'   # SCIM 2.0, settings in .env
+iiqt catalog-lint --source xml --input catalog.xml
 ```
 
-Make the export with `iiq console`, one class at a time (`export -clean ma.xml ManagedAttribute`,
-then `Bundle`, `Identity`, and optionally `IdentityEntitlement`), and pass each file with its
-own `--input`. Every tool takes `--json` or `--csv` for machine output and `--fail-on
-low|medium|high|never` to set when it exits 1 (default `high`); bad input exits 2.
+`--skip-rule RULE` turns a rule off (repeatable), `--min-description N` sets the shortest
+acceptable description (25), and `--privileged-words LIST` sets the comma-separated words that
+make an entry look privileged. Without `Identity` objects the inactive-owner rule is skipped;
+without `IdentityEntitlement` objects the unused rule is; the report says so.
 
-No dependencies to install. Settings, when a tool needs them, go in a `.env` file at the repo
-root; [`.env.example`](.env.example) lists each one.
+### `iiqt orphans`
+
+Active accounts on leavers, and accounts never correlated to an identity:
+
+```text
+> export -clean identities.xml Identity Link
+```
+
+```bash
+iiqt orphans --source xml --input identities.xml --ignore '^svc-'
+iiqt orphans --source rest --termination-attribute terminationDate
+```
+
+`--ignore REGEX` skips accounts whose native identity matches, such as service accounts
+(repeatable). `--termination-attribute NAME` treats an identity as a leaver once the date in
+that attribute has passed, judged against `--as-of YYYY-MM-DD` (default today). SCIM doesn't
+say whether an account was correlated, so uncorrelated accounts need `--source xml`.
+
+### Aggregation freshness (browser)
+
+Open `site/tools/aggregation-freshness/index.html` in a browser, or the live demo once it's
+up, and open a saved SCIM task-results response with **Open your task results**:
+
+```bash
+curl -s -H "Authorization: Bearer $IIQ_TOKEN" "$IIQ_BASE_URL/scim/v2/TaskResults?count=1000" > task-results.json
+```
+
+### Settings for `--source rest`
+
+Put them in a `.env` file in the directory you run from ([`.env.example`](.env.example) lists
+them); a real environment variable wins over the file.
+
+| Setting | Meaning |
+|:---|:---|
+| `IIQ_BASE_URL` | Your IdentityIQ URL, e.g. `https://iiq.example.com/identityiq` |
+| `IIQ_TOKEN` | A bearer token, or instead: |
+| `IIQ_USERNAME`, `IIQ_PASSWORD` | A read-only service account |
+| `IIQ_VERIFY_TLS` | `false` turns off certificate checks: a lab instance only |
+
+## 🛡️ Responsible use
+
+- **Read-only by design.** The API client can only send GET, and a test proves it. Nothing is
+  written to IdentityIQ; a suggested fix prints as a draft for a person to review and apply.
+- **Only where you're authorized.** Run it against IdentityIQ instances and exports you own or
+  have permission to review.
+- **Least privilege.** Use a dedicated read-only service account for `--source rest`, and keep
+  its credentials in `.env` or the environment, never on the command line.
+- **Exports hold real identities.** Keep them off shared drives and out of tickets and chat,
+  and delete them when the review is done. The same goes for `--json` and `--csv` output.
+- **The demo is fictional.** Every name, account and group in it is made up.
 
 ## 🔗 Related projects
 

@@ -15,6 +15,10 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 
 ## Unreleased
 
+**Docs**
+- README Usage section: the shared flags, each tool's flags with a copy-paste `iiq console` export command (checked against the public console reference), and the `.env` settings, all run from a fresh clone. *Public release*
+- README Responsible use section: read-only by design, authorized use only, a read-only service account, exports kept off shared drives, fictional demo data. *Public release*
+
 **Added**
 - The demo hub in `site/`, in the org house style with a Light | Dark switch: one card per tool, the CLI tools showing their real demo output, self-hosted fonts and no request after load. *Phase 2*
 - Aggregation freshness, the first browser tool: opens a saved SCIM `TaskResults` response in the browser and flags applications whose aggregation is failing, stale, finishing with warnings or ageing. The demo plants a stale application. *Phase 2*

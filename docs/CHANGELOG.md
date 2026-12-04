@@ -15,6 +15,9 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 
 ## Unreleased
 
+**Added**
+- Live demo at https://ai-automation-tools.dev/iiq-toolkit/, published from `main` by a GitHub Pages workflow that stamps each page with its commit. *Public release*
+
 **Docs**
 - README Usage section: the shared flags, each tool's flags with a copy-paste `iiq console` export command (checked against the public console reference), and the `.env` settings, all run from a fresh clone. *Public release*
 - README Responsible use section: read-only by design, authorized use only, a read-only service account, exports kept off shared drives, fictional demo data. *Public release*

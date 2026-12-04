@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/now-release_gates-F59E0B?style=for-the-badge" alt="Now: release gates">
+  <img src="https://img.shields.io/badge/now-ports-F59E0B?style=for-the-badge" alt="Now: ports">
   <img src="https://img.shields.io/badge/stage-incubating-2ea44f?style=for-the-badge" alt="Stage: incubating">
   <a href="README.md"><img src="https://img.shields.io/badge/↩-docs_home-6B7280?style=for-the-badge" alt="Back to docs"></a>
 </p>
@@ -25,8 +25,9 @@ marks one only the owner can do.
 > **Where we are, 2026-12-03.** The scaffold is in: an `iiqt` CLI that prints its version, CI,
 > the vendor-hygiene test, the demo shell and the intake ledger. The prior-art check found nothing
 > that covers the MVP. The shared core, `iiqt catalog-lint`, `iiqt orphans` and the demo hub with
-> aggregation freshness are in; the README usage and responsible-use gates are done; the last gate is the live demo,
-> waiting on the owner's merge of PR #6. Ports continue below the line meanwhile.
+> aggregation freshness are in; every release gate is done, including the live demo at
+> https://ai-automation-tools.dev/iiq-toolkit/. Going public is the graduate stage's call; ports
+> continue below the line.
 
 ## 🧭 Phase 0: Gate check
 
@@ -52,7 +53,7 @@ Pillar A project. The agent-inventory schema gate doesn't apply: these tools rea
 - [x] `small` **Secret scan.** `gitleaks git . --log-opts=--all` comes back clean on the full history. — done 2026-12-03: clean on the scaffold commit
 - [x] `small` **README usage matches the code.** Install line, every command and flag, the `.env` settings, and one copy-paste `iiq console` export command per tool that reads exports, all checked against the code from a clean clone. — done 2026-12-03: export syntax checked against the public console-command reference; every command run from a fresh clone and a fresh venv install
 - [x] `small` **Responsible use.** A README section: read-only by design, run it only against IdentityIQ instances and exports you own or are authorized to review, use a read-only service account, keep exports off shared drives because they hold real identities, and the demo uses fictional data only. — done 2026-12-03
-- [ ] **Live demo at `https://ai-automation-tools.dev/iiq-toolkit/`.** An `actions/deploy-pages` workflow publishes `site/` from `main`, replacing `__BUILD_SHA__` with the commit SHA, showing the MVP tools on fictional data with the source bar and app-icon favicon, no network calls needing secrets, and the README hero's Live Demo badge pointing at it. — 2026-12-03: Pages enabled and the workflow is in PR #6, held for the owner; tick after merge, once the URL answers
+- [x] **Live demo at `https://ai-automation-tools.dev/iiq-toolkit/`.** An `actions/deploy-pages` workflow publishes `site/` from `main`, replacing `__BUILD_SHA__` with the commit SHA, showing the MVP tools on fictional data with the source bar and app-icon favicon, no network calls needing secrets, and the README hero's Live Demo badge pointing at it. — done 2026-12-03: PR #6 merged by the owner; the Pages run deployed, and the hub, the freshness page, the favicon and the fonts all answer 200 with the commit's SHA in the build stamp
 
 ## After public release
 

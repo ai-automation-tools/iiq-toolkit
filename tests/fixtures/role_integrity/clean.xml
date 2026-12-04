@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!-- Fictional and clean: role-integrity must report nothing here. -->
+<sailpoint>
+  <ManagedAttribute attribute="memberOf" value="CN=FIN-AP-RO,OU=Groups,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></ManagedAttribute>
+  <Bundle name="AP Clerk" type="it">
+    <Profiles><Profile>
+      <ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef>
+      <Constraints><Filter operation="EQ" property="memberOf" value="CN=FIN-AP-RO,OU=Groups,DC=example,DC=com"/></Constraints>
+    </Profile></Profiles>
+  </Bundle>
+  <Bundle name="AP Lead" type="business"><Inheritance><Reference class="Bundle" name="AP Clerk"/></Inheritance></Bundle>
+</sailpoint>

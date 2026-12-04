@@ -34,7 +34,7 @@
 ---
 
 > [!WARNING]
-> **Early days.** Three tools work so far: `iiqt catalog-lint`, `iiqt orphans` and the
+> **Early days.** Four tools work so far: `iiqt catalog-lint`, `iiqt orphans`, `iiqt role-integrity` and the
 > aggregation-freshness page in the demo (`site/`). The rest arrive one roadmap item at a time. The [roadmap](docs/ROADMAP.md) says what's next.
 
 ## 🎯 What it's for
@@ -57,7 +57,7 @@ In roadmap order. Each one comes with a demo fixture that plants the problem it 
 | `iiqt catalog-lint` | CLI | Requestable entitlements and roles with no description, cryptic names, missing or inactive owners, privileged entries with no classification, duplicate names, entries nobody holds | Ready. Reads a console export; the IdentityEntitlement shape used for holder counts is assumed, not verified |
 | `iiqt orphans` | CLI | Accounts still active on leavers (inactive, or past a termination date you name), and accounts that never correlated to an identity | Ready. Reads a console export or SCIM 2.0; SCIM can't show correlation. The export shape of Links is assumed, not verified |
 | Aggregation freshness | Browser | Applications whose aggregation is stale, failing or finishing with warnings | Ready, in `site/tools/aggregation-freshness/`. Opens a saved `/scim/v2/TaskResults` response; reading the application from the `applications` attribute is assumed, not verified |
-| `iiqt role-integrity` | CLI | Roles whose profiles, inheritance or entitlements no longer line up | Planned |
+| `iiqt role-integrity` | CLI | Roles whose profile constraints name entitlements that no longer exist, and roles that inherit a role that is gone | Ready. Reads a console export; the Filter shape of profile constraints is assumed, not verified |
 | `iiqt mover-residue` | CLI | Access a mover kept from their old job | Planned |
 | `iiqt stuck-tasks` | CLI | Task results stuck in Pending that block the next scheduled run | Planned |
 | …and 17 more | | Browser tools, reports and integration designs | See the [roadmap](docs/ROADMAP.md) |
@@ -124,6 +124,22 @@ iiqt orphans --source rest --termination-attribute terminationDate
 that attribute has passed, judged against `--as-of YYYY-MM-DD` (default today). SCIM doesn't
 say whether an account was correlated, so uncorrelated accounts need `--source xml`.
 
+### `iiqt role-integrity`
+
+Roles whose profiles ask for entitlements that no longer exist, and roles that inherit a role
+missing from the export:
+
+```text
+> export -clean roles.xml Bundle ManagedAttribute
+```
+
+```bash
+iiqt role-integrity --source xml --input roles.xml --role-type it
+```
+
+`--role-type TYPE` limits the check to one role type (repeatable). A role is high when over
+half of its judged constraints are stale, medium from 10% to 50%, low below that. Only
+attributes the export's catalog covers are judged; the report lists the rest.
 ### Aggregation freshness (browser)
 
 Open it in the [live demo](https://ai-automation-tools.dev/iiq-toolkit/tools/aggregation-freshness/)

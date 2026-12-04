@@ -303,7 +303,7 @@ cd iiq-toolkit
 python -m iiq_toolkit catalog-lint                       # the demo
 python -m iiq_toolkit catalog-lint --source xml --input catalog.xml
 python -m iiq_toolkit orphans --source rest --ignore '^svc-'   # SCIM, settings in .env</pre></div>
-    <p class="sub">Exports come from <code>iiq console</code>, one class per file. Every tool takes <code>--json</code> or <code>--csv</code>, and <code>--fail-on</code> to set when it exits 1, so it can gate a scheduled job.</p>
+    <p class="sub">Exports come from <code>iiq console</code> (<code>export -clean catalog.xml ManagedAttribute Bundle Identity IdentityEntitlement</code>). Every tool takes <code>--json</code> or <code>--csv</code>, and <code>--fail-on</code> to set when it exits 1, so it can gate a scheduled job.</p>
   </section>
 
   <section id="about">

@@ -25,7 +25,7 @@ marks one only the owner can do.
 > **Where we are, 2026-12-03.** The scaffold is in: an `iiqt` CLI that prints its version, CI,
 > the vendor-hygiene test, the demo shell and the intake ledger. The prior-art check found nothing
 > that covers the MVP. The shared core, `iiqt catalog-lint`, `iiqt orphans` and the demo hub with
-> aggregation freshness are in; next are the release gates (README usage, responsible use, live demo).
+> aggregation freshness are in; the README usage and responsible-use gates are done; the last gate is the live demo.
 
 ## 🧭 Phase 0: Gate check
 
@@ -49,8 +49,8 @@ Pillar A project. The agent-inventory schema gate doesn't apply: these tools rea
 - [x] `small` **Vendor safety.** `NOTICE.md` (not affiliated with or endorsed by the vendor, trademarks named, no vendor material in the repo) and `tests/test_repo_hygiene.py` failing on vendor binaries, schemas, PDFs, doc-library references and local paths. — done 2026-12-03: shipped with the scaffold
 - [x] `small` **Demo shell.** `site/index.html` with the org source bar, a build stamp and a "coming soon" body, and `site/favicon.svg`, the app icon (a gold key on the shared dark tile). — done 2026-12-03: shipped with the scaffold
 - [x] `small` **Secret scan.** `gitleaks git . --log-opts=--all` comes back clean on the full history. — done 2026-12-03: clean on the scaffold commit
-- [ ] `small` **README usage matches the code.** Install line, every command and flag, the `.env` settings, and one copy-paste `iiq console` export command per tool that reads exports, all checked against the code from a clean clone.
-- [ ] `small` **Responsible use.** A README section: read-only by design, run it only against IdentityIQ instances and exports you own or are authorized to review, use a read-only service account, keep exports off shared drives because they hold real identities, and the demo uses fictional data only.
+- [x] `small` **README usage matches the code.** Install line, every command and flag, the `.env` settings, and one copy-paste `iiq console` export command per tool that reads exports, all checked against the code from a clean clone. — done 2026-12-03: export syntax checked against the public console-command reference; every command run from a fresh clone and a fresh venv install
+- [x] `small` **Responsible use.** A README section: read-only by design, run it only against IdentityIQ instances and exports you own or are authorized to review, use a read-only service account, keep exports off shared drives because they hold real identities, and the demo uses fictional data only. — done 2026-12-03
 - [ ] **Live demo at `https://ai-automation-tools.dev/iiq-toolkit/`.** An `actions/deploy-pages` workflow publishes `site/` from `main`, replacing `__BUILD_SHA__` with the commit SHA, showing the MVP tools on fictional data with the source bar and app-icon favicon, no network calls needing secrets, and the README hero's Live Demo badge pointing at it.
 
 ## After public release

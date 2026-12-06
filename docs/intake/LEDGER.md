@@ -31,7 +31,7 @@ several; the owner decides), `skipped: <why>`.
 | `June_2026/iiq-workflow-health-report_2026-06-22` | Report | queued | `iiqt report workflow-health` |
 | `July_2026/iiq-app-cert-coverage-ledger_2026-07-20` | Report | queued | `iiqt report cert-coverage` |
 | `July_2026/iiq-cert-grc-evidence-bridge_2026-07-06` | Integration | queued | `docs/integrations/cert-grc-evidence-bridge.md` |
-| `July_2026/iiq-mover-entitlement-residue-auditor_2026-07-27` | Utility | queued | `iiqt mover-residue` |
+| `July_2026/iiq-mover-entitlement-residue-auditor_2026-07-27` | Utility | ported | `iiqt mover-residue` |
 | `July_2026/iiq-sod-exception-tracker_2026-07-13` | App | queued | `site/tools/sod-exceptions/` |
 | `August_2026/iiq-connector-config-change-ledger_2026-08-11` | Report | queued | `iiqt report connector-changes` |
 | `August_2026/iiq-cyberark-safe-access-bridge_2026-08-01` | Integration | queued | `docs/integrations/cyberark-safe-access-bridge.md` |

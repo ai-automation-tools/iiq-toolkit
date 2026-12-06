@@ -34,7 +34,7 @@
 ---
 
 > [!WARNING]
-> **Early days.** Four tools work so far: `iiqt catalog-lint`, `iiqt orphans`, `iiqt role-integrity` and the
+> **Early days.** Five tools work so far: `iiqt catalog-lint`, `iiqt orphans`, `iiqt role-integrity`, `iiqt mover-residue` and the
 > aggregation-freshness page in the demo (`site/`). The rest arrive one roadmap item at a time. The [roadmap](docs/ROADMAP.md) says what's next.
 
 ## 🎯 What it's for
@@ -58,7 +58,7 @@ In roadmap order. Each one comes with a demo fixture that plants the problem it 
 | `iiqt orphans` | CLI | Accounts still active on leavers (inactive, or past a termination date you name), and accounts that never correlated to an identity | Ready. Reads a console export or SCIM 2.0; SCIM can't show correlation. The export shape of Links is assumed, not verified |
 | Aggregation freshness | Browser | Applications whose aggregation is stale, failing or finishing with warnings | Ready, in `site/tools/aggregation-freshness/`. Opens a saved `/scim/v2/TaskResults` response; reading the application from the `applications` attribute is assumed, not verified |
 | `iiqt role-integrity` | CLI | Roles whose profile constraints name entitlements that no longer exist, and roles that inherit a role that is gone | Ready. Reads a console export; the Filter shape of profile constraints is assumed, not verified |
-| `iiqt mover-residue` | CLI | Access a mover kept from their old job | Planned |
+| `iiqt mover-residue` | CLI | Access a mover kept from their old job that their new department's peers don't hold | Ready. Reads a console export; the original's Access History database read is dropped. The IdentityEntitlement `created` date, the ManagedAttribute `privileged` flag and a transfer-date attribute you populate are assumed, not verified |
 | `iiqt stuck-tasks` | CLI | Task results stuck in Pending that block the next scheduled run | Planned |
 | …and 17 more | | Browser tools, reports and integration designs | See the [roadmap](docs/ROADMAP.md) |
 
@@ -140,6 +140,23 @@ iiqt role-integrity --source xml --input roles.xml --role-type it
 `--role-type TYPE` limits the check to one role type (repeatable). A role is high when over
 half of its judged constraints are stale, medium from 10% to 50%, low below that. Only
 attributes the export's catalog covers are judged; the report lists the rest.
+
+### `iiqt mover-residue`
+
+Entitlements a recent mover acquired before the transfer that few peers in the new department hold:
+
+```text
+> export -clean movers.xml Identity IdentityEntitlement ManagedAttribute
+```
+
+```bash
+iiqt mover-residue --source xml --input movers.xml --transfer-attribute departmentChangeDate
+```
+
+IdentityIQ doesn't keep a department-change date by default: `--transfer-attribute NAME` names an
+identity attribute you populate with one. `--lookback-days` (90), `--min-support` (0.6), `--min-peers` (2),
+`--department-attribute` and `--as-of` tune it. Privileged and over 30 days is high; privileged or over
+60 days is medium. It prints a list for review and revokes nothing.
 ### Aggregation freshness (browser)
 
 Open it in the [live demo](https://ai-automation-tools.dev/iiq-toolkit/tools/aggregation-freshness/)

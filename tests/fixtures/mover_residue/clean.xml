@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!-- Fictional and clean: mover-residue must report nothing here. -->
+<sailpoint>
+  <Identity name="riley.alvarez"><Attributes><Map><entry key="department" value="Treasury"/><entry key="departmentChangeDate" value="2026-09-20"/></Map></Attributes></Identity>
+  <Identity name="t.one"><Attributes><Map><entry key="department" value="Treasury"/></Map></Attributes></Identity>
+  <Identity name="t.two"><Attributes><Map><entry key="department" value="Treasury"/></Map></Attributes></Identity>
+  <Identity name="t.three"><Attributes><Map><entry key="department" value="Treasury"/></Map></Attributes></Identity>
+  <Identity name="dana.kowalski"><Attributes><Map><entry key="department" value="Cloud Platform"/><entry key="departmentChangeDate" value="2026-11-10"/></Map></Attributes></Identity>
+  <Identity name="c.one"><Attributes><Map><entry key="department" value="Cloud Platform"/></Map></Attributes></Identity>
+  <Identity name="c.two"><Attributes><Map><entry key="department" value="Cloud Platform"/></Map></Attributes></Identity>
+  <Identity name="sam.okafor"><Attributes><Map><entry key="department" value="Treasury"/><entry key="departmentChangeDate" value="2026-01-05"/></Map></Attributes></Identity>
+  <ManagedAttribute attribute="roles" value="AP_PAYMENT_RUN_EXECUTE" privileged="true"><ApplicationRef><Reference class="Application" name="Finance ERP"/></ApplicationRef></ManagedAttribute>
+  <IdentityEntitlement name="roles" value="TREASURY_CASH_VIEW" created="2023-01-01"><IdentityRef><Reference class="Identity" name="t.one"/></IdentityRef><ApplicationRef><Reference class="Application" name="Finance ERP"/></ApplicationRef></IdentityEntitlement>
+  <IdentityEntitlement name="roles" value="TREASURY_CASH_VIEW" created="2023-01-01"><IdentityRef><Reference class="Identity" name="t.two"/></IdentityRef><ApplicationRef><Reference class="Application" name="Finance ERP"/></ApplicationRef></IdentityEntitlement>
+  <IdentityEntitlement name="roles" value="TREASURY_CASH_VIEW" created="2023-01-01"><IdentityRef><Reference class="Identity" name="t.three"/></IdentityRef><ApplicationRef><Reference class="Application" name="Finance ERP"/></ApplicationRef></IdentityEntitlement>
+  <IdentityEntitlement name="groups" value="cloud-developer" created="2023-01-01"><IdentityRef><Reference class="Identity" name="c.one"/></IdentityRef><ApplicationRef><Reference class="Application" name="Cloud Platform"/></ApplicationRef></IdentityEntitlement>
+  <IdentityEntitlement name="groups" value="cloud-developer" created="2023-01-01"><IdentityRef><Reference class="Identity" name="c.two"/></IdentityRef><ApplicationRef><Reference class="Application" name="Cloud Platform"/></ApplicationRef></IdentityEntitlement>
+  <IdentityEntitlement name="roles" value="TREASURY_CASH_VIEW" created="2026-09-22"><IdentityRef><Reference class="Identity" name="riley.alvarez"/></IdentityRef><ApplicationRef><Reference class="Application" name="Finance ERP"/></ApplicationRef></IdentityEntitlement>
+  <IdentityEntitlement name="groups" value="cloud-developer" created="2026-11-12"><IdentityRef><Reference class="Identity" name="dana.kowalski"/></IdentityRef><ApplicationRef><Reference class="Application" name="Cloud Platform"/></ApplicationRef></IdentityEntitlement>
+</sailpoint>

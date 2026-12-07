@@ -1,0 +1,17 @@
+# Dependency updates. Minor/patch bumps arrive as one grouped PR per ecosystem per week;
+# majors are ignored: the biweekly upstream check flags a major that breaks something, and
+# Dependabot security alerts still fire for any version.
+# The package has no runtime dependencies, so only the CI and Pages actions move here.
+# Semantic upstream drift (IdentityIQ SCIM and export shapes) is the IIQ-Toolkit Upstream
+# Check routine's job -- see docs/UPSTREAMS.md.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: weekly, day: monday }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]

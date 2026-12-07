@@ -83,6 +83,7 @@ One port per run, in this order. The intake job appends new ideas at the end of 
 - [ ] `small` **Port `cert-grc-evidence-bridge`** (integration design, from `July_2026/iiq-cert-grc-evidence-bridge_2026-07-06`): `docs/integrations/cert-grc-evidence-bridge.md` with the sequence and sample request and response, in your own words with links to public docs, linked from the docs hub and its README row. Follow [the porting contract](porting.md).
 - [ ] `small` **Port `cyberark-safe-access-bridge`** (integration design, from `August_2026/iiq-cyberark-safe-access-bridge_2026-08-01`): `docs/integrations/cyberark-safe-access-bridge.md` with the sequence and sample request and response, in your own words with links to public docs, linked from the docs hub and its README row. Follow [the porting contract](porting.md).
 - [ ] `small` **Port `provisioning-pending-sentinel`** (integration design, from `August_2026/iiq-provisioning-pending-sentinel_2026-08-24`): `docs/integrations/provisioning-pending-sentinel.md` with the sequence and sample request and response, in your own words with links to public docs, linked from the docs hub and its README row. Follow [the porting contract](porting.md).
+- [ ] **Decide on `agent-trifecta-breaker`** (from `December_2026/agent-trifecta-breaker_2026-12-05`, vendor-neutral with IdentityIQ as one adapter among several): port only its IdentityIQ part here, or leave it to its own repo? Set its ledger row to `queued` or `skipped` and replace this item with a Port item if it's queued. 🔒 Needs owner
 
 ### 📣 Publish and promote
 

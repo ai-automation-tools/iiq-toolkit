@@ -44,6 +44,7 @@ several; the owner decides), `skipped: <why>`.
 | `November_2026/elevation-window-auditor_2026-11-05` | Web App | skipped: vendor-neutral (PIM / JIT access) | - |
 | `November_2026/scope-drift-trimmer_2026-11-05` | Web App | skipped: vendor-neutral; became its own repo, ai-automation-tools/scope-drift-trimmer | - |
 | `November_2026/revocation-residue-verifier_2026-11-19` | Web App | skipped: vendor-neutral (Entra ID first; IdentityIQ only as a record source) | - |
+| `December_2026/agent-trifecta-breaker_2026-12-05` | App | review | - |
 
 ---
 

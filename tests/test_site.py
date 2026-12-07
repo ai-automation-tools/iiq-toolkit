@@ -19,6 +19,9 @@ HUB = SITE / "index.html"
 DEMO_RUNS = {
     "catalog-lint": ["catalog-lint", "--fail-on", "never"],
     "orphans": ["orphans", "--fail-on", "never", "--as-of", "2026-12-01"],
+    "role-integrity": ["role-integrity", "--fail-on", "never"],
+    "mover-residue": ["mover-residue", "--fail-on", "never"],
+    "stuck-tasks": ["stuck-tasks", "--fail-on", "never"],
 }
 PRE = re.compile(r'(<pre data-tool="([a-z-]+)" tabindex="0">)(.*?)(</pre>)', re.S)
 ALLOWED_HOSTS = {"github.com", "ai-automation-tools.dev"}

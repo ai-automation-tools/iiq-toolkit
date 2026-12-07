@@ -285,6 +285,89 @@ note: the high findings are a draft disable list: review each one; iiqt changed 
         </details>
       </article>
       <article class="card">
+        <h3><code>iiqt role-integrity</code></h3>
+        <p>Roles whose profile constraints ask for entitlements that no longer exist in the catalog, and roles that inherit a role that is gone. Severity follows the share of a role&#x27;s constraints that are stale.</p>
+        <div class="tags"><span class="tag on">CLI</span><span class="tag">console export</span></div>
+        <details class="more">
+          <summary>Demo output</summary>
+          <pre data-tool="role-integrity" tabindex="0">IIQ role integrity
+==================
+source: demo (fictional data)
+roles checked: 6
+constraints judged: 19
+roles with findings: 4
+findings: 4 (high 1, medium 3, low 0)
+note: not judged, no ManagedAttribute objects in the export for: Wiki/group
+
+  stale-profile           3
+  missing-inherited-role  1
+
+[HIGH  ] stale-profile: Role &#x27;Finance Controller&#x27; @ Directory, Ledger
+         3 of 4 constraints (75%) match no catalog entry: Ledger/role = LEDGER_PERIOD_CLOSE_OLD; Ledger/role = LEDGER_CONTROLLER_V1; Directory/memberOf = CN=FIN-GL-RW-OLD,OU=Depr,DC=example,DC=com
+[MEDIUM] missing-inherited-role: Role &#x27;Regional Lead&#x27;
+         Inherits &#x27;Retired Regional Role&#x27;, which is not in the export.
+[MEDIUM] stale-profile: Role &#x27;Payroll Admin&#x27; @ Directory
+         1 of 4 constraints (25%) match no catalog entry: Directory/memberOf = CN=HR-PAY-2019,OU=Depr,DC=example,DC=com
+[MEDIUM] stale-profile: Role &#x27;Support Agent&#x27; @ Directory
+         1 of 10 constraints (10%) match no catalog entry: Directory/memberOf = CN=SUP-10,OU=Groups,DC=example,DC=com
+</pre>
+        </details>
+      </article>
+      <article class="card">
+        <h3><code>iiqt mover-residue</code></h3>
+        <p>Access a recent mover kept from their old job that few peers in the new department hold, ranked by whether it&#x27;s privileged and how long it has lingered. It prints a list for review and revokes nothing.</p>
+        <div class="tags"><span class="tag on">CLI</span><span class="tag">console export</span></div>
+        <details class="more">
+          <summary>Demo output</summary>
+          <pre data-tool="mover-residue" tabindex="0">IIQ mover residue
+=================
+source: demo (fictional data)
+identities: 8
+movers in window: 2
+as of: 2026-12-01
+findings: 3 (high 1, medium 1, low 1)
+note: a list for the new manager&#x27;s review; iiqt revoked nothing
+
+  mover-residue  3
+
+[HIGH  ] mover-residue: Identity &#x27;riley.alvarez&#x27; @ Finance ERP
+         roles = AP_PAYMENT_RUN_EXECUTE (privileged) predates the move to &#x27;Treasury&#x27; 72 days ago; 0% of 4 peers hold it.
+[MEDIUM] mover-residue: Identity &#x27;riley.alvarez&#x27; @ Finance ERP
+         roles = AP_INVOICE_APPROVE predates the move to &#x27;Treasury&#x27; 72 days ago; 0% of 4 peers hold it.
+[LOW   ] mover-residue: Identity &#x27;dana.kowalski&#x27; @ Service Desk
+         queues = FIELD_SUPPORT_L2 predates the move to &#x27;Cloud Platform&#x27; 21 days ago; 0% of 2 peers hold it.
+</pre>
+        </details>
+      </article>
+      <article class="card">
+        <h3><code>iiqt stuck-tasks</code></h3>
+        <p>Task results stuck in Pending long past their usual run length. When the task doesn&#x27;t allow concurrency, IdentityIQ cancels the next scheduled run, so a stuck aggregation silently stops the nightly one.</p>
+        <div class="tags"><span class="tag on">CLI</span><span class="tag">console export</span><span class="tag">SCIM 2.0</span></div>
+        <details class="more">
+          <summary>Demo output</summary>
+          <pre data-tool="stuck-tasks" tabindex="0">IIQ stuck tasks
+===============
+source: demo (fictional data)
+running results: 5
+stuck: 4
+as of: 2026-12-01 06:00 UTC
+findings: 4 (high 2, medium 1, low 1)
+note: clear each stuck result from the Task Results page or the console after checking it isn&#x27;t running; iiqt terminated nothing
+
+  stuck-task  4
+
+[HIGH  ] stuck-task: TaskResult &#x27;Aggregate Directory (delta) - 2026-11-29&#x27; @ Aggregate Directory (delta)
+         Pending for 46.0h, past 3x its 18m average, on iiq-app02. Concurrency is off: the next run (2026-12-01 08:00 UTC) is due in 2.0h and will be cancelled.
+[HIGH  ] stuck-task: TaskResult &#x27;Aggregate Legacy Mainframe - 2026-11-29&#x27; @ Aggregate Legacy Mainframe
+         Pending for 32.0h, past the 24.0h limit (no average run length), on iiq-app03. Concurrency is off: the next run (2026-12-01 22:00 UTC) is due in 16.0h and will be cancelled.
+[MEDIUM] stuck-task: TaskResult &#x27;Refresh Identity Cube - 2026-11-26&#x27; @ Refresh Identity Cube
+         Pending for 122.0h, past 3x its 1.6h average, on iiq-app01. Concurrency is off: the next run (2026-12-03 04:00 UTC) is due in 46.0h and will be cancelled.
+[LOW   ] stuck-task: TaskResult &#x27;Aggregate Ticketing - 2026-11-30&#x27; @ Aggregate Ticketing
+         Pending for 20.0h, past 3x its 8m average, on iiq-app02. Concurrency is allowed, so the next run starts as a duplicate.
+</pre>
+        </details>
+      </article>
+      <article class="card">
         <h3>Aggregation freshness</h3>
         <p>Applications whose account aggregation is stale, failing or finishing with warnings, from the task results IdentityIQ already keeps. The demo opens with one application that quietly stopped aggregating.</p>
         <div class="tags"><span class="tag on">Browser</span><span class="tag">SCIM task results</span></div>

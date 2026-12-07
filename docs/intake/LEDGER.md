@@ -38,7 +38,7 @@ several; the owner decides), `skipped: <why>`.
 | `August_2026/iiq-provisioning-pending-sentinel_2026-08-24` | Integration | queued | `docs/integrations/provisioning-pending-sentinel.md` |
 | `August_2026/iiq-request-status-decoder_2026-08-31` | App | queued | `site/tools/request-status/` |
 | `August_2026/iiq-workflow-case-xray_2026-08-03` | App | queued | `site/tools/workflow-case-xray/` |
-| `August_2026/iiq-zombie-task-guard_2026-08-17` | Utility | queued | `iiqt stuck-tasks` |
+| `August_2026/iiq-zombie-task-guard_2026-08-17` | Utility | ported | `iiqt stuck-tasks` |
 | `September_2026/iiq-role-mining-overlap-triage_2026-09-05` | App | queued | `site/tools/role-overlap/` |
 | `October_2026/iiq-rule-reference-graph_2026-10-05` | App | queued | `site/tools/rule-graph/` |
 | `November_2026/elevation-window-auditor_2026-11-05` | Web App | skipped: vendor-neutral (PIM / JIT access) | - |

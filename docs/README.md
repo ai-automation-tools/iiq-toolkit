@@ -1,7 +1,7 @@
 <h1 align="center">📚 IIQ Toolkit Docs</h1>
 
 <p align="center">
-  <em>Everything about IIQ Toolkit beyond the front page: the plan, the rules for porting, and the intake.</em>
+  <em>Everything about IIQ Toolkit beyond the front page: the tool guides, the plan, the rules for porting, and the intake.</em>
 </p>
 
 <p align="center">
@@ -13,6 +13,7 @@
 
 | Document | What's in it |
 |:---|:---|
+| [**tools/**](tools/README.md) | One guide per tool: what it flags, the export it needs, options, what it can't see; plus the shared flags and `.env` settings |
 | [**ROADMAP.md**](ROADMAP.md) | Every gate before release, then the ports after it, in order |
 | [**CHANGELOG.md**](CHANGELOG.md) | What changed, newest first |
 | [**porting.md**](porting.md) | How an idea becomes a tool here: what comes over, what never does, when it's done |

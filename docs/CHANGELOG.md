@@ -15,9 +15,15 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 
 ## Unreleased
 
+**Docs**
+- `CONTRIBUTING.md`: how to run the checks, the six steps of adding a tool, the porting contract and the vendor rules. *Publish and promote*
+- The README is now a front page: one tool table with Guide, Source and Demo links per tool, a getting-started block and a *Where things live* map. Each tool's usage moved to its own guide in `docs/tools/`, with the shared flags and `.env` settings on the guides index. The demo links point at `iiq-toolkit-demo.ai-automation-tools.dev`.
+
 - Intake: 1 new idea folder(s) from the IAM Ideas library added to the ledger (`agent-trifecta-breaker`); 1 queued on the roadmap.
 
 **Added**
+- `iiqt stuck-tasks`: flags task results stuck in Pending past 3x their definition's average run length (or 24h with none), high when the definition disallows concurrency and its next scheduled launch is within 24h, from a console export or SCIM 2.0. It prints a list to clear by hand and terminates nothing. *Next slices*
+- Demo hub cards, with pinned demo output, for `role-integrity`, `mover-residue` and `stuck-tasks`.
 - `docs/UPSTREAMS.md` (what the code assumes about IdentityIQ, Python, ruff and GitHub Actions) and a weekly Dependabot config for the workflow actions.
 - Live demo at https://ai-automation-tools.dev/iiq-toolkit/, published from `main` by a GitHub Pages workflow that stamps each page with its commit. *Public release*
 

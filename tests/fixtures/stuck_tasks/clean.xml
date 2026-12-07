@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional. Judged as of 2026-12-01 06:00 UTC: one result running within its average
+     (dates as epoch milliseconds, as some exports carry them), one finished. -->
+<sailpoint>
+  <TaskDefinition name="Aggregate Directory (delta)" concurrent="false" runLengthAverage="1080"/>
+  <TaskSchedule name="Directory delta, daily 08:00" nextExecution="1796112000000"><Arguments><Map><entry key="TaskSchedule.definition" value="Aggregate Directory (delta)"/></Map></Arguments></TaskSchedule>
+  <TaskResult name="Aggregate Directory (delta) - 2026-12-01" launched="1796104200000" host="iiq-app02"><Definition><Reference class="TaskDefinition" name="Aggregate Directory (delta)"/></Definition></TaskResult>
+  <TaskResult name="Aggregate Directory (delta) - 2026-11-30" launched="1796025600000" completed="1796026680000" host="iiq-app02"><Definition><Reference class="TaskDefinition" name="Aggregate Directory (delta)"/></Definition></TaskResult>
+</sailpoint>

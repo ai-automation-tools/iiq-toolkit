@@ -43,7 +43,7 @@ where it went.
 Every `metadata.md` lists **unverified assumptions**: attribute names, endpoint paths, status
 values the generator couldn't confirm. Before you build on one, confirm it against IdentityIQ's
 public documentation or community answers. Anything you can't confirm goes in the tool's
-README row as "assumed, not verified" and in a code comment where it's used. Never present a
+guide as "assumed, not verified" and in a code comment where it's used. Never present a
 guess as product behavior.
 
 ## Done means
@@ -51,7 +51,11 @@ guess as product behavior.
 - `iiqt <tool> --source demo` (or the demo page) shows the planted problem on first run.
 - A test fires on the planted fixture and stays quiet on a clean one.
 - `--help` (CLI) or the page itself says what the tool checks and what it can't see.
-- The README tool table has its row; the ledger row says `ported` with the tool's home.
+- The README tool table has its row, linking its guide, source and demo; `docs/tools/<tool>.md`
+  says what it flags, the export it needs, its options and what it can't see; the ledger row
+  says `ported` with the tool's home.
+- A CLI tool's demo output is on the demo hub (a card plus a `DEMO_RUNS` entry in
+  `tests/test_site.py`).
 - `tests/test_repo_hygiene.py` still passes.
 
 ---

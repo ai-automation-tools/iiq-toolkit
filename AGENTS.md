@@ -75,8 +75,8 @@ with the tool's home in the same PR.
 
 ## Done means
 
-The item's tool or doc exists, `Verify` passes, the README tool table and the ledger row say
-so, the roadmap item is ticked with ` — done YYYY-MM-DD: <what landed>` and `docs/CHANGELOG.md`
+The item's tool or doc exists, `Verify` passes, the README tool table (with its Guide, Source
+and Demo links), its guide in `docs/tools/` and the ledger row say so, the roadmap item is ticked with ` — done YYYY-MM-DD: <what landed>` and `docs/CHANGELOG.md`
 has the matching line, all in one PR.
 
 ## Won't

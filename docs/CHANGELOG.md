@@ -18,6 +18,7 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 - Intake: 1 new idea folder(s) from the IAM Ideas library added to the ledger (`agent-trifecta-breaker`); 1 queued on the roadmap.
 
 **Added**
+- `docs/UPSTREAMS.md` (what the code assumes about IdentityIQ, Python, ruff and GitHub Actions) and a weekly Dependabot config for the workflow actions.
 - Live demo at https://ai-automation-tools.dev/iiq-toolkit/, published from `main` by a GitHub Pages workflow that stamps each page with its commit. *Public release*
 
 **Docs**

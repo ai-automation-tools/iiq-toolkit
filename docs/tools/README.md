@@ -24,6 +24,7 @@
 | Provisioning recovery | Browser | Console export | [provisioning-recovery.md](provisioning-recovery.md) |
 | Joiner readiness | Browser | Console export | [joiner-readiness.md](joiner-readiness.md) |
 | SoD exceptions | Browser | Console export | [sod-exceptions.md](sod-exceptions.md) |
+| Workflow case x-ray | Browser | Console export | [workflow-case-xray.md](workflow-case-xray.md) |
 
 ## Shared flags
 

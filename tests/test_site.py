@@ -12,6 +12,7 @@ import unittest
 from pathlib import Path
 
 from iiq_toolkit.cli import main
+from iiq_toolkit.sources import xmlexport
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 HUB = SITE / "index.html"
@@ -44,6 +45,17 @@ class SiteTest(unittest.TestCase):
         for tool, output in shown.items():
             self.assertEqual(output, demo_output(tool),
                              f"{tool} output on the hub is stale; see this file's docstring")
+
+    def test_provisioning_recovery_demo_plants_a_leaver(self) -> None:
+        page = (SITE / "tools" / "provisioning-recovery" / "index.html").read_text(encoding="utf-8")
+        demo = re.search(r'<script type="application/xml" id="demo">(.*?)</script>', page, re.S)
+        self.assertIsNotNone(demo)
+        root = xmlexport.parse_bytes(demo[1].encode(), "demo")
+        inactive = {i.get("name") for i in root.findall("Identity") if i.get("inactive") == "true"}
+        failed = {(t.get("identityName"), t.get("status"))
+                  for t in root.findall("ProvisioningTransaction")}
+        self.assertIn(("blake.ortiz", "Failed"), failed)
+        self.assertIn("blake.ortiz", inactive)
 
     def test_pages_load_nothing_from_other_sites(self) -> None:
         for page in SITE.rglob("*.html"):

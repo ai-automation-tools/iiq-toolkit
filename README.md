@@ -50,7 +50,7 @@ yourself. Nothing is ever written back.
 
 ## 🧰 The tools
 
-Six work today. Each comes with a fictional demo that plants the problem it catches; the guide
+Seven work today. Each comes with a fictional demo that plants the problem it catches; the guide
 has the export command, every option, and what the tool can't see.
 
 | Tool | Catches | Reads | Links |
@@ -61,8 +61,9 @@ has the export command, every option, and what the tool can't see.
 | `iiqt mover-residue` | Access a mover kept from their old job that their new department's peers don't hold | Console export | [Guide](docs/tools/mover-residue.md) · [Source](iiq_toolkit/tools/mover_residue.py) · [Demo output](https://iiq-toolkit-demo.ai-automation-tools.dev/#tools) |
 | `iiqt stuck-tasks` | Task results stuck in Pending that will cancel (or duplicate) the next scheduled run | Console export, SCIM 2.0 | [Guide](docs/tools/stuck-tasks.md) · [Source](iiq_toolkit/tools/stuck_tasks.py) · [Demo output](https://iiq-toolkit-demo.ai-automation-tools.dev/#tools) |
 | Aggregation freshness | Applications whose aggregation is stale, failing or finishing with warnings | Saved SCIM task results, in the browser | [Guide](docs/tools/aggregation-freshness.md) · [Source](site/tools/aggregation-freshness/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/aggregation-freshness/) |
+| Provisioning recovery | Failed, retrying and stuck provisioning grouped by cause, with leavers whose access may still be live first | Console export, in the browser | [Guide](docs/tools/provisioning-recovery.md) · [Source](site/tools/provisioning-recovery/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/provisioning-recovery/) |
 
-**Next up:** `provisioning-recovery`, `joiner-readiness` and 15 more browser tools, reports and
+**Next up:** `joiner-readiness`, `sod-exceptions` and 14 more browser tools, reports and
 integration designs, one at a time. The [roadmap](docs/ROADMAP.md) has the order.
 
 ## 🚀 Getting started

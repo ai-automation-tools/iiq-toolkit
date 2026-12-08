@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="build" content="__BUILD_SHA__">
+  <title>Provisioning recovery · IIQ Toolkit</title>
+  <meta name="description" content="Triage failed, retrying and stuck IdentityIQ provisioning transactions from a console export: grouped by cause, ranked by age, leavers first. Runs in your browser; nothing is uploaded." />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('iiq-toolkit.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+      src: url("../../fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 800; font-display: swap;
+      src: url("../../fonts/jetbrains-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    :root {
+      color-scheme: dark;
+      --bg: #060606; --dots: rgba(255,255,255,.035);
+      --surface: rgba(24,24,27,.45); --surface-2: rgba(24,24,27,.8);
+      --field: rgba(24,24,27,.4); --hover-bg: rgba(24,24,27,.7);
+      --bar: rgba(6,6,6,.72); --bar-line: rgba(39,39,42,.7); --srcbar-bg: #0a0a0b;
+      --switch-bg: rgba(39,39,42,.6); --thumb: #27272a; --row-head: #0b0b0d;
+      --line: rgba(63,63,70,.45); --line-2: rgba(63,63,70,.8); --line-hover: #52525b; --rule: rgba(39,39,42,.6);
+      --fg: #f4f4f5; --fg-2: #d4d4d8; --fg-3: #a1a1aa; --fg-4: #7e7e87; --fg-5: #52525b;
+      --accent: #facc15; --accent-hover: #fde047; --accent-ink: #1a1300;
+      --ok: #34d399; --warn: #fbbf24; --bad: #f87171;
+      --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      --r-lg: 12px; --r-md: 8px; --r-sm: 6px;
+      --ease: cubic-bezier(.2,.7,.2,1);
+      --srcbar-h: 34px; --topbar-h: 56px;
+    }
+    html.light {
+      color-scheme: light;
+      --bg: #fafafa; --dots: rgba(0,0,0,.05);
+      --surface: rgba(255,255,255,.75); --surface-2: #fff;
+      --field: #fff; --hover-bg: #f4f4f5;
+      --bar: rgba(250,250,250,.8); --bar-line: #e4e4e7; --srcbar-bg: #f4f4f5;
+      --switch-bg: rgba(228,228,231,.6); --thumb: #d4d4d8; --row-head: #fff;
+      --line: #e4e4e7; --line-2: #d4d4d8; --line-hover: #a1a1aa; --rule: #e4e4e7;
+      --fg: #09090b; --fg-2: #27272a; --fg-3: #52525b; --fg-4: #63636b; --fg-5: #76767f;
+      --accent: #a16207; --accent-hover: #854d0e; --accent-ink: #fff;
+      --ok: #047857; --warn: #b45309; --bad: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: var(--thumb) transparent; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(var(--dots) 1.2px, transparent 0); background-size: 24px 24px; background-attachment: fixed;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    .skip { position: absolute; left: -9999px; top: 12px; z-index: 80; padding: 6px 12px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-size: 14px; font-weight: 600; }
+    .skip:focus { left: 16px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
+    .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-4); }
+    .eyebrow b { color: var(--accent); font-weight: 500; }
+
+    .src-bar { display: flex; align-items: center; gap: 16px; height: var(--srcbar-h); padding: 0 16px; background: var(--srcbar-bg); border-bottom: 1px solid var(--bar-line); font-size: 12px; }
+    .src-note { margin: 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--fg-4); }
+    .src-note strong { font-weight: 600; color: var(--accent); }
+    .src-link { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px; color: var(--fg-3); font-weight: 500; transition: color .15s; }
+    .src-link:hover { color: var(--fg); }
+
+    .topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; height: var(--topbar-h); background: var(--bar); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--bar-line); }
+    .topbar .wrap { height: 100%; display: flex; align-items: center; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; letter-spacing: -.01em; }
+    .brand img { width: 24px; height: 24px; flex: none; }
+    .crumb { color: var(--fg-4); font-size: 13.5px; }
+    .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+    .theme-sw { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 12px; background: var(--switch-bg); flex: none; }
+    .theme-sw button { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 24px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--fg-4); cursor: pointer; transition: color .15s, background-color .15s; }
+    .theme-sw button:hover { color: var(--fg); }
+    .theme-sw button[aria-pressed="true"] { background: var(--bg); color: var(--fg); box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+    .theme-sw svg { width: 13px; height: 13px; }
+
+    main { padding-block: 40px 64px; }
+    h1 { margin: 12px 0 0; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; text-wrap: balance; }
+    .lede { margin: 12px 0 0; max-width: 70ch; color: var(--fg-3); }
+    .source { margin-top: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--fg-4); overflow-wrap: anywhere; }
+    .source b { color: var(--fg-2); font-weight: 500; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 20px; margin-top: 24px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+    .field { display: grid; gap: 4px; font-size: 12.5px; color: var(--fg-3); }
+    .field input[type=number] { width: 100px; height: 36px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: var(--r-md); background: var(--field); color: var(--fg); font: 14px var(--sans); }
+    .seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--r-md); background: var(--switch-bg); }
+    .seg button { height: 32px; padding: 0 12px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--fg-3); font: 500 13px var(--sans); cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: var(--bg); color: var(--fg); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: var(--r-md); font: 600 13.5px var(--sans); border: 1px solid var(--line-2); color: var(--fg-2); background: var(--field); cursor: pointer; transition: border-color .2s, background .2s; }
+    .btn:hover { border-color: var(--line-hover); background: var(--hover-bg); color: var(--fg); }
+    .btn-primary { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
+    .btn-primary:hover { background: var(--accent-hover); color: var(--accent-ink); }
+    .file-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+    .error { margin: 12px 0 0; color: var(--bad); font-size: 14px; }
+
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 12px; margin-top: 20px; }
+    .kpi { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+    .kpi .n { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+    .kpi .l { font-size: 12.5px; color: var(--fg-3); }
+    .kpi.bad .n { color: var(--bad); } .kpi.warn .n { color: var(--warn); } .kpi.ok .n { color: var(--ok); }
+
+    .table-wrapper { margin-top: 20px; overflow: auto; max-inline-size: 100%; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); container-type: inline-size; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+    caption { text-align: left; padding: 12px 16px; font-weight: 600; color: var(--fg-2); }
+    th, td { padding: 10px 16px; text-align: left; border-top: 1px solid var(--rule); vertical-align: top; }
+    thead th { font: 500 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-4); white-space: nowrap; }
+    tbody th { font-weight: 600; position: sticky; inset-inline-start: 0; background: var(--row-head); }
+    td.when { white-space: nowrap; font-family: var(--mono); font-size: 12.5px; color: var(--fg-3); }
+    td.note { color: var(--fg-3); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; font: 600 12px var(--mono); white-space: nowrap; border: 1px solid currentColor; }
+    .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .badge.bad { color: var(--bad); } .badge.warn { color: var(--warn); } .badge.ok { color: var(--ok); }
+    .empty { padding: 20px 16px; color: var(--fg-3); }
+
+    .how { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--rule); color: var(--fg-3); font-size: 14px; max-width: 80ch; }
+    .how h2 { margin: 0; font-size: 18px; color: var(--fg); letter-spacing: -.015em; }
+    .how pre { margin: 10px 0 0; padding: 12px; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); font: 12px/1.55 var(--mono); color: var(--fg-2); }
+    .how code { font-family: var(--mono); font-size: .92em; }
+    .fine { margin-top: 18px; font-size: 12px; color: var(--fg-4); }
+
+    .field select { height: 36px; min-width: 150px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: var(--r-md); background: var(--field); color: var(--fg); font: 14px var(--sans); }
+    .kpi .s { font-size: 12px; color: var(--fg-4); overflow-wrap: anywhere; }
+    .kpi .n.word { font-size: 18px; line-height: 1.5; overflow-wrap: anywhere; }
+    td.msg details { max-width: 46ch; }
+    td.msg summary { cursor: pointer; color: var(--fg-2); }
+    td.msg summary::marker { color: var(--fg-5); }
+    td.msg dl { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 13px; }
+    td.msg dt { color: var(--fg-4); font-family: var(--mono); font-size: 12px; }
+    td.msg dd { margin: 0; color: var(--fg-3); overflow-wrap: anywhere; }
+    td.msg .step { margin: 8px 0 0; color: var(--fg-2); font-size: 13px; }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--row-head); }
+    .cat { font-family: var(--mono); font-size: 12.5px; color: var(--fg-2); white-space: nowrap; }
+    @container (width < 640px) {
+      table, thead, tbody, tr, th, td, caption { display: block; }
+      thead { display: none; }
+      tbody tr { border-top: 1px solid var(--line); padding-block: 6px; }
+      th, td { border-top: 0; padding: 4px 16px; }
+      tbody th { position: static; background: transparent; padding-top: 10px; }
+      td::before { content: attr(data-label) ": "; color: var(--fg-4); font: 500 11.5px var(--mono); }
+    }
+    @media (max-width: 600px) {
+      .crumb { display: none; }
+      .theme-sw button { width: 36px; height: 32px; }
+      .field input[type=number], .field select { font-size: 16px; height: 40px; }
+      .seg button, .btn { height: 40px; }
+      .file-btns { margin-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Demo</strong> &middot; runs in your browser on fictional data, nothing you load leaves the page.</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/iiq-toolkit" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../favicon.svg" alt="" width="24" height="24">IIQ Toolkit</a>
+    <span class="crumb">/ Provisioning recovery</span>
+    <div class="topbar-right">
+      <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+        <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+        <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <span class="eyebrow"><b>Browser tool</b> · read-only</span>
+  <h1>Provisioning recovery</h1>
+  <p class="lede">What's broken in provisioning right now, why, and who is affected? Read from the provisioning transactions IdentityIQ logs, grouped by the cause in each failure message and ranked by age. A failed change on an <strong>inactive identity</strong> goes to the top: a leaver whose access may still be live.</p>
+  <p class="source" id="source"></p>
+
+  <div class="controls">
+    <label class="field">Past SLA after (hours)
+      <input type="number" id="sla" min="1" max="2160" step="1" value="24" inputmode="numeric">
+    </label>
+    <label class="field">Application
+      <select id="app"><option value="">All applications</option></select>
+    </label>
+    <label class="field">Cause
+      <select id="cat"><option value="">All causes</option></select>
+    </label>
+    <div class="file-btns">
+      <button class="btn btn-primary" type="button" id="openBtn">Open your export…</button>
+      <input type="file" id="file" accept=".xml,application/xml,text/xml" hidden>
+      <button class="btn" type="button" id="csvBtn">Download CSV</button>
+      <button class="btn" type="button" id="demoBtn" hidden>Back to the demo</button>
+    </div>
+  </div>
+  <p class="error" id="error" role="alert" hidden></p>
+
+  <div class="kpis" id="kpis" aria-live="polite"></div>
+
+  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap">
+    <table>
+      <caption id="cap">Open provisioning transactions, most urgent first</caption>
+      <thead><tr><th scope="col">Identity</th><th scope="col">Urgency</th><th scope="col">Application</th><th scope="col">Operation</th><th scope="col">Cause</th><th scope="col">Age</th><th scope="col">Message</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="how">
+    <h2>Use your own export</h2>
+    <p>Export the provisioning transactions, and the identities so leavers can be spotted, from <code>iiq console</code> on an IdentityIQ server. Transactions are only logged if transaction logging is turned on in your instance. Then open the file above. It's read in this tab; nothing is uploaded.</p>
+    <pre tabindex="0">&gt; export -clean provisioning.xml ProvisioningTransaction Identity</pre>
+    <p>Every transaction that isn't <code>Success</code> is listed. Urgency: <strong>leaver</strong> when the identity is inactive; <strong>past SLA</strong> when it's older than the threshold; <strong>failed</strong>; then <strong>retrying</strong> and <strong>pending</strong>. The cause is guessed from words in the failure message, so check it. The attribute names read here (<code>applicationName</code>, <code>identityName</code>, <code>status</code>, <code>created</code>, and <code>errorMessages</code> and <code>retryCount</code> in its attributes) are assumed, not verified on every version. Your own file is judged against the current time; the demo against its own clock.</p>
+    <p class="fine">Read-only: it changes nothing in IdentityIQ. Retry, cancel or hand off each transaction from IdentityIQ itself once you know the cause is fixed. What it can't see: the access request or workflow case behind each transaction, and failures that were never logged. Not affiliated with SailPoint; IdentityIQ is a trademark of its owner. The demo data is fictional.</p>
+  </div>
+</main>
+
+<script type="application/xml" id="demo"><sailpoint>
+  <Identity name="blake.ortiz" inactive="true"/>
+  <Identity name="jamie.chen" inactive="true"/>
+  <ProvisioningTransaction name="pto-1001" applicationName="Directory" identityName="blake.ortiz" nativeIdentity="CN=Blake Ortiz,OU=Staff,DC=example,DC=com" operation="Disable" status="Failed" type="Auto" source="LCM" created="2026-11-29T18:05:00Z"><Attributes><Map><entry key="retryCount" value="5"/><entry key="errorMessages"><value><List><String>Connection timed out after 30s contacting dc01.example.com:636</String></List></value></entry></Map></Attributes></ProvisioningTransaction>
+  <ProvisioningTransaction name="pto-1002" applicationName="Finance ERP" identityName="blake.ortiz" nativeIdentity="bortiz" operation="Delete" status="Pending" type="Auto" source="LCM" created="2026-11-29T18:05:00Z"><Attributes><Map><entry key="retryCount" value="0"/><entry key="errorMessages"><value><List><String>Routed to manual fulfillment: work item 0000412 awaiting the application owner</String></List></value></entry></Map></Attributes></ProvisioningTransaction>
+  <ProvisioningTransaction name="pto-1003" applicationName="Cloud Platform" identityName="jamie.chen" nativeIdentity="jchen@example.com" operation="Disable" status="Failed" type="Auto" source="LCM" created="2026-11-30T02:15:00Z"><Attributes><Map><entry key="retryCount" value="2"/><entry key="errorMessages"><value><List><String>HTTP 401 Unauthorized: expired token for service connection</String></List></value></entry></Map></Attributes></ProvisioningTransaction>
+  <ProvisioningTransaction name="pto-1004" applicationName="Cloud Platform" identityName="priya.nair" nativeIdentity="pnair@example.com" operation="Modify" status="Failed" type="Auto" source="LCM" created="2026-11-30T02:20:00Z"><Attributes><Map><entry key="retryCount" value="2"/><entry key="errorMessages"><value><List><String>HTTP 401 Unauthorized: expired token for service connection</String></List></value></entry></Map></Attributes></ProvisioningTransaction>
+  <ProvisioningTransaction name="pto-1005" applicationName="Finance ERP" identityName="sam.okafor" nativeIdentity="sokafor" operation="Modify" status="Retry" type="Auto" source="LCM" created="2026-12-01T06:40:00Z"><Attributes><Map><entry key="retryCount" value="3"/><entry key="errorMessages"><value><List><String>Connection refused: erp-gw.example.com:443</String></List></value></entry></Map></Attributes></ProvisioningTransaction>
+  <ProvisioningTransaction name="pto-1006" applicationName="Finance ERP" identityName="riley.alvarez" nativeIdentity="ralvarez" operation="Modify" status="Retry" type="Auto" source="LCM" created="2026-12-01T06:52:00Z"><Attributes><Map><entry key="retryCount" value="2"/><entry key="errorMessages"><value><List><String>Connection refused: erp-gw.example.com:443</String></List></value></entry></Map></Attributes></ProvisioningTransaction>
+  <ProvisioningTransaction name="pto-1007" applicationName="Finance ERP" identityName="dana.kowalski" nativeIdentity="dkowalski" operation="Create" status="Retry" type="Auto" source="LCM" created="2026-12-01T07:10:00Z"><Attributes><Map><entry key="retryCount" value="2"/><entry key="errorMessages"><value><List><String>Connection refused: erp-gw.example.com:443</String></List></value></entry></Map></Attributes></ProvisioningTransaction>
+  <ProvisioningTransaction name="pto-1008" applicationName="Finance ERP" identityName="alex.morgan" nativeIdentity="amorgan" operation="Modify" status="Retry" type="Auto" source="LCM" created="2026-12-01T07:31:00Z"><Attributes><Map><entry key="retryCount" value="1"/><entry key="errorMessages"><value><List><String>Connection refused: erp-gw.example.com:443</String></List></value></entry></Map></Attributes></ProvisioningTransaction>
+  <ProvisioningTransaction name="pto-1009" applicationName="Finance ERP" identityName="lee.park" nativeIdentity="lpark" operation="Modify" status="Failed" type="Auto" source="LCM" created="2026-12-01T08:02:00Z"><Attributes><Map><entry key="retryCount" value="5"/><entry key="errorMessages"><value><List><String>Connection refused: erp-gw.example.com:443</String></List></value></entry></Map></Attributes></ProvisioningTransaction>
+  <ProvisioningTransaction name="pto-1010" applicationName="Ticketing" identityName="morgan.reyes" nativeIdentity="mreyes" operation="Create" status="Failed" type="Auto" source="LCM" created="2026-11-30T14:00:00Z"><Attributes><Map><entry key="retryCount" value="0"/><entry key="errorMessages"><value><List><String>Invalid attribute 'costCenter': required field missing</String></List></value></entry></Map></Attributes></ProvisioningTransaction>
+  <ProvisioningTransaction name="pto-1011" applicationName="Directory" identityName="casey.lin" nativeIdentity="CN=Casey Lin,OU=Staff,DC=example,DC=com" operation="Create" status="Failed" type="Auto" source="LCM" created="2026-12-01T05:45:00Z"><Attributes><Map><entry key="retryCount" value="0"/><entry key="errorMessages"><value><List><String>Entry already exists (LDAP error 68)</String></List></value></entry></Map></Attributes></ProvisioningTransaction>
+  <ProvisioningTransaction name="pto-1012" applicationName="Badge System" identityName="riley.alvarez" nativeIdentity="B-20417" operation="Modify" status="Failed" type="Auto" source="LCM" created="2026-12-01T04:30:00Z"><Attributes><Map><entry key="retryCount" value="0"/><entry key="errorMessages"><value><List><String>Request blocked: SoD violation, Badge Admin conflicts with Treasury Approver</String></List></value></entry></Map></Attributes></ProvisioningTransaction>
+  <ProvisioningTransaction name="pto-1013" applicationName="HR Authoritative" identityName="taylor.brooks" nativeIdentity="E10293" operation="Modify" status="Pending" type="Auto" source="LCM" created="2026-12-01T08:40:00Z"><Attributes><Map><entry key="retryCount" value="0"/><entry key="errorMessages"><value><List><String>Queued for the next provisioning cycle</String></List></value></entry></Map></Attributes></ProvisioningTransaction>
+  <ProvisioningTransaction name="pto-1014" applicationName="Directory" identityName="sam.okafor" nativeIdentity="CN=Sam Okafor,OU=Staff,DC=example,DC=com" operation="Modify" status="Success" type="Auto" source="LCM" created="2026-12-01T07:00:00Z"><Attributes><Map><entry key="retryCount" value="0"/></Map></Attributes></ProvisioningTransaction>
+  <ProvisioningTransaction name="pto-1015" applicationName="Ticketing" identityName="casey.lin" nativeIdentity="clin" operation="Create" status="Success" type="Auto" source="LCM" created="2026-12-01T05:50:00Z"><Attributes><Map><entry key="retryCount" value="0"/></Map></Attributes></ProvisioningTransaction>
+</sailpoint></script>
+<script>
+  const THEME_KEY = 'iiq-toolkit.theme', THEME_DEFAULT = 'dark';
+  const themeBtns = document.querySelectorAll('#themeSw button');
+  function setTheme(t) {
+    const r = document.documentElement; r.classList.remove('light', 'dark'); r.classList.add(t);
+    themeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === t)));
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#fafafa' : '#060606');
+  }
+  setTheme(document.documentElement.classList.contains('light') ? 'light' : THEME_DEFAULT);
+  themeBtns.forEach(b => b.addEventListener('click', () => { setTheme(b.dataset.theme); try { localStorage.setItem(THEME_KEY, b.dataset.theme); } catch (e) {} }));
+
+  // --- the check -------------------------------------------------------------------------
+  const DEMO_NOW = Date.parse('2026-12-01T09:00:00Z');  // the demo's clock
+  const HOUR = 3600e3;
+  // Causes, tried in order against the failure message. The first match wins.
+  const CAUSES = [
+    ['Connector unreachable', /timed? ?out|unreachable|connection refused|could not connect|no route to host|connection reset/i,
+      'Check the target system and the connector host. Once it answers, retry the transaction from IdentityIQ.'],
+    ['Authentication', /\b40[13]\b|unauthori[sz]ed|forbidden|invalid credentials|expired token|authentication failed|access denied|password expired/i,
+      "Renew the connector's service account credentials, test the connection, then retry."],
+    ['Attribute or schema', /invalid attribute|required (?:field|attribute)|schema|not a valid value|constraint violation|enum|too long/i,
+      'Fix the attribute mapping or the identity data the plan uses, then retry or resubmit the request.'],
+    ['Duplicate', /already exists|\b409\b|duplicate|entry exists/i,
+      'The account may already be there: correlate it, or check for a name clash, before you retry.'],
+    ['Policy or role', /\bsod\b|separation of duties|policy|violation|requires role|prerequisite/i,
+      'A policy blocked it. Get an exception or change the request; retrying will fail the same way.'],
+    ['Manual work', /manual|work ?item|routed to|awaiting/i,
+      'Waiting on a person. Chase the work item owner.'],
+  ];
+  const OTHER = ['Other', null, 'Read the message and the connector log before retrying.'];
+  const TERMINAL_OPS = /disable|delete|remove|lock/i;
+  const RANK = { leaver: 0, 'past SLA': 1, failed: 2, retrying: 3, pending: 4 };
+  const LEVEL = { leaver: 'bad', 'past SLA': 'bad', failed: 'warn', retrying: 'ok', pending: 'ok' };
+
+  // Read an `iiq console` export. Refuse any document that declares an entity, as the CLI does.
+  function parseExport(text) {
+    if (/<!ENTITY/i.test(text)) throw new Error('refusing an XML document that declares entities.');
+    const doc = new DOMParser().parseFromString(text, 'application/xml');
+    if (doc.querySelector('parsererror')) throw new Error('this is not valid XML.');
+    const ptos = [...doc.getElementsByTagName('ProvisioningTransaction')];
+    if (!ptos.length) throw new Error('no ProvisioningTransaction objects in it. Export them with iiq console (see below).');
+    const inactive = new Set([...doc.getElementsByTagName('Identity')]
+      .filter(i => (i.getAttribute('inactive') || '').toLowerCase() === 'true').map(i => i.getAttribute('name')));
+    const sawIdentities = doc.getElementsByTagName('Identity').length > 0;
+    return { rows: ptos.map(read), inactive, sawIdentities };
+  }
+
+  function entry(el, key) {
+    for (const e of el.querySelectorAll('Attributes > Map > entry')) if (e.getAttribute('key') === key) return e;
+    return null;
+  }
+
+  function read(el) {
+    const msgs = entry(el, 'errorMessages');
+    const message = msgs ? [...msgs.getElementsByTagName('String')].map(s => s.textContent.trim()).filter(Boolean).join(' | ')
+      : (el.getAttribute('statusMessage') || '');
+    const created = el.getAttribute('created') || '';
+    const retries = entry(el, 'retryCount');
+    return {
+      id: el.getAttribute('name') || el.getAttribute('id') || '',
+      app: el.getAttribute('applicationName') || 'Unknown',
+      identity: el.getAttribute('identityName') || '(no identity)',
+      native: el.getAttribute('nativeIdentity') || '',
+      op: el.getAttribute('operation') || '',
+      status: el.getAttribute('status') || 'Unknown',
+      type: el.getAttribute('type') || '',
+      when: /^\d+$/.test(created) ? Number(created) : Date.parse(created),
+      retries: retries ? Number(retries.getAttribute('value')) || 0 : null,
+      message,
+    };
+  }
+
+  function judge(r, now, slaHours, inactive) {
+    const cause = CAUSES.find(c => c[1].test(r.message)) || OTHER;
+    const age = Number.isNaN(r.when) ? null : (now - r.when) / HOUR;
+    let urgency;
+    if (inactive.has(r.identity)) urgency = 'leaver';
+    else if (age !== null && age > slaHours) urgency = 'past SLA';
+    else if (r.status === 'Failed') urgency = 'failed';
+    else if (r.status === 'Retry') urgency = 'retrying';
+    else urgency = 'pending';
+    let step = cause[2];
+    if (urgency === 'leaver') step = (TERMINAL_OPS.test(r.op) ? 'A leaver change failed, so this access may still be live. ' : 'This identity is inactive. ') + step;
+    return { ...r, cause: cause[0], step, age, urgency };
+  }
+
+  function ago(hours) {
+    if (hours === null) return 'unknown';
+    if (hours < 1) return `${Math.max(1, Math.round(hours * 60))} min`;
+    return hours < 48 ? `${Math.round(hours)} h` : `${Math.round(hours / 24)} days`;
+  }
+
+  // --- the page ---------------------------------------------------------------------------
+  const state = { data: null, now: DEMO_NOW, label: '', judged: [] };
+  const $ = id => document.getElementById(id);
+  const fmt = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+
+  function cell(tag, text, cls, label) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    if (cls) el.className = cls;
+    if (label) el.dataset.label = label;
+    return el;
+  }
+
+  function fillSelect(id, values, allLabel) {
+    const sel = $(id), keep = sel.value;
+    sel.replaceChildren(new Option(allLabel, ''), ...values.map(v => new Option(v, v)));
+    sel.value = values.includes(keep) ? keep : '';
+  }
+
+  function render() {
+    const slaHours = Math.max(1, Number($('sla').value) || 24);
+    const open = state.data.rows.filter(r => r.status !== 'Success')
+      .map(r => judge(r, state.now, slaHours, state.data.inactive));
+    open.sort((a, b) => RANK[a.urgency] - RANK[b.urgency] || (b.age ?? 0) - (a.age ?? 0));
+    state.judged = open;
+
+    const byApp = new Map();
+    open.forEach(r => byApp.set(r.app, (byApp.get(r.app) || 0) + 1));
+    const hot = [...byApp].sort((a, b) => b[1] - a[1])[0];
+    const leavers = new Set(open.filter(r => r.urgency === 'leaver').map(r => r.identity));
+    const kpis = [
+      ['Open', String(open.length), '', `of ${state.data.rows.length} logged`],
+      ['Failed', String(open.filter(r => r.status === 'Failed').length), 'warn', ''],
+      ['Past SLA', String(open.filter(r => r.age !== null && r.age > slaHours).length), 'bad', `older than ${slaHours} h`],
+      ['Leavers affected', state.data.sawIdentities ? String(leavers.size) : 'n/a', leavers.size ? 'bad' : 'ok',
+        state.data.sawIdentities ? [...leavers].join(', ') : 'export Identity objects too'],
+      ['Hot application', hot ? hot[0] : '—', 'warn word', hot ? `${hot[1]} of ${open.length} open` : ''],
+    ];
+    $('kpis').replaceChildren(...kpis.map(([l, n, c, s]) => {
+      const k = cell('div', '', 'kpi ' + c.split(' ')[0]);
+      k.append(cell('div', n, c.includes('word') ? 'n word' : 'n'), cell('div', l, 'l'));
+      if (s) k.append(cell('div', s, 's'));
+      return k;
+    }));
+
+    fillSelect('app', [...byApp.keys()].sort(), 'All applications');
+    fillSelect('cat', [...new Set(open.map(r => r.cause))].sort(), 'All causes');
+    const app = $('app').value, cat = $('cat').value;
+    const shown = open.filter(r => (!app || r.app === app) && (!cat || r.cause === cat));
+
+    const body = $('rows');
+    if (!shown.length) {
+      const tr = document.createElement('tr'), td = cell('td', open.length ? 'Nothing matches these filters.' : 'Every logged transaction succeeded.', 'empty');
+      td.colSpan = 7; tr.append(td); body.replaceChildren(tr); return;
+    }
+    body.replaceChildren(...shown.map(r => {
+      const tr = document.createElement('tr');
+      const th = cell('th', r.identity); th.scope = 'row';
+      const urg = cell('td', '', '', 'Urgency'); urg.append(cell('span', r.urgency, 'badge ' + LEVEL[r.urgency]));
+      const cause = cell('td', '', '', 'Cause'); cause.append(cell('span', r.cause, 'cat'));
+      const msg = cell('td', '', 'msg', 'Message');
+      const det = document.createElement('details');
+      det.append(cell('summary', r.message ? (r.message.length > 60 ? r.message.slice(0, 60) + '…' : r.message) : '(no message)'));
+      const dl = document.createElement('dl');
+      [['Message', r.message || '—'], ['Status', r.status + (r.retries !== null ? ` · ${r.retries} retries` : '')],
+       ['Account', r.native || '—'], ['Logged', Number.isNaN(r.when) ? 'unknown' : fmt.format(r.when)], ['Transaction', r.id || '—']]
+        .forEach(([k, v]) => dl.append(cell('dt', k), cell('dd', v)));
+      det.append(dl, cell('p', r.step, 'step'));
+      msg.append(det);
+      tr.append(th, urg, cell('td', r.app, '', 'Application'), cell('td', r.op || '—', '', 'Operation'), cause,
+        cell('td', ago(r.age), 'when', 'Age'), msg);
+      return tr;
+    }));
+  }
+
+  function csv() {
+    const esc = v => { const s = String(v ?? ''); return /^[=+\-@\t\r]/.test(s) ? `"'${s.replace(/"/g, '""')}"` : `"${s.replace(/"/g, '""')}"`; };
+    const head = ['urgency', 'identity', 'application', 'operation', 'status', 'cause', 'age_hours', 'account', 'transaction', 'message', 'next_step'];
+    const lines = state.judged.map(r => [r.urgency, r.identity, r.app, r.op, r.status, r.cause,
+      r.age === null ? '' : r.age.toFixed(1), r.native, r.id, r.message, r.step].map(esc).join(','));
+    const url = URL.createObjectURL(new Blob([[head.join(','), ...lines].join('\r\n') + '\r\n'], { type: 'text/csv' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'provisioning-triage.csv' });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+
+  function load(text, now, label, isDemo) {
+    const data = parseExport(text);  // throws on a file of the wrong shape
+    Object.assign(state, { data, now, label });
+    $('source').replaceChildren('Source: ', cell('b', label), ` · judged as of ${fmt.format(now)}`);
+    $('demoBtn').hidden = isDemo;
+    $('error').hidden = true;
+    $('app').value = ''; $('cat').value = '';
+    render();
+  }
+
+  function loadDemo() {
+    load($('demo').textContent, DEMO_NOW, 'fictional demo estate', true);
+  }
+
+  $('file').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      load(await file.text(), Date.now(), file.name, false);
+    } catch (err) {
+      $('error').textContent = `Couldn't read ${file.name}: ${err.message}`;
+      $('error').hidden = false;
+    }
+    e.target.value = '';
+  });
+  $('openBtn').addEventListener('click', () => $('file').click());
+  $('demoBtn').addEventListener('click', loadDemo);
+  $('csvBtn').addEventListener('click', csv);
+  $('sla').addEventListener('input', render);
+  $('app').addEventListener('change', render);
+  $('cat').addEventListener('change', render);
+  loadDemo();
+</script>
+</body>
+</html>

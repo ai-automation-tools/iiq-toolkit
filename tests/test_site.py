@@ -74,6 +74,19 @@ class SiteTest(unittest.TestCase):
         logged = {t.get("identityName") for t in root.findall("ProvisioningTransaction")}
         self.assertNotIn("morgan.lee", logged)
 
+    def test_sod_exceptions_demo_plants_a_lapsed_and_an_expiring_exception(self) -> None:
+        page = (SITE / "tools" / "sod-exceptions" / "index.html").read_text(encoding="utf-8")
+        demo = re.search(r'<script type="application/xml" id="demo">(.*?)</script>', page, re.S)
+        clock = re.search(r"DEMO_NOW = Date\.parse\('(\d{4}-\d\d-\d\d)", page)
+        self.assertIsNotNone(demo)
+        self.assertIsNotNone(clock)
+        root = xmlexport.parse_bytes(demo[1].encode(), "demo")
+        ends = sorted(v.get("allowedUntil") for v in root.findall("PolicyViolation")
+                      if v.get("status") == "Mitigated" and v.get("allowedUntil"))
+        today = clock[1]
+        self.assertTrue(any(e < today for e in ends), "no lapsed exception in the demo")
+        self.assertTrue(any(today <= e <= "2026-12-21" for e in ends), "no exception expiring soon")
+
     def test_pages_load_nothing_from_other_sites(self) -> None:
         for page in SITE.rglob("*.html"):
             text = page.read_text(encoding="utf-8")

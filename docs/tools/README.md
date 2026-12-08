@@ -23,6 +23,7 @@
 | Aggregation freshness | Browser | Saved SCIM task results | [aggregation-freshness.md](aggregation-freshness.md) |
 | Provisioning recovery | Browser | Console export | [provisioning-recovery.md](provisioning-recovery.md) |
 | Joiner readiness | Browser | Console export | [joiner-readiness.md](joiner-readiness.md) |
+| SoD exceptions | Browser | Console export | [sod-exceptions.md](sod-exceptions.md) |
 
 ## Shared flags
 

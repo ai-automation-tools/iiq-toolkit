@@ -16,6 +16,7 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 ## Unreleased
 
 **Added**
+- Joiner readiness, the third browser tool: opens a console export of identities, roles, provisioning transactions and work items, and lists everyone starting within the window (7 days by default) with the applications their assigned roles call for, which have an account, which failed or wait on a work item, and which never started. Joiners not ready within 24 hours are flagged at risk. The demo plants a finance hire whose ERP account failed on a missing cost center and a sales hire with nothing provisioned. *Next slices*
 - Provisioning recovery, the second browser tool: opens a console export of provisioning transactions and lists every one that isn't `Success`, ranked leaver, past SLA, failed, retrying, pending, with a cause guessed from the failure message, a suggested next step, totals, filters and a CSV download. Read-only: the original idea's retry and abandon actions are dropped. The demo plants a connector outage and two leavers. *Next slices*
 
 **Docs**

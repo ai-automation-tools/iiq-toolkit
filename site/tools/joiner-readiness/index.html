@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="build" content="__BUILD_SHA__">
+  <title>Joiner readiness · IIQ Toolkit</title>
+  <meta name="description" content="Which IdentityIQ joiners starting this week are not ready for day one, and what is blocking each: failed provisioning, open work items, or nothing started. Reads a console export in your browser; nothing is uploaded." />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('iiq-toolkit.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+      src: url("../../fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 800; font-display: swap;
+      src: url("../../fonts/jetbrains-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    :root {
+      color-scheme: dark;
+      --bg: #060606; --dots: rgba(255,255,255,.035);
+      --surface: rgba(24,24,27,.45); --surface-2: rgba(24,24,27,.8);
+      --field: rgba(24,24,27,.4); --hover-bg: rgba(24,24,27,.7);
+      --bar: rgba(6,6,6,.72); --bar-line: rgba(39,39,42,.7); --srcbar-bg: #0a0a0b;
+      --switch-bg: rgba(39,39,42,.6); --thumb: #27272a; --row-head: #0b0b0d;
+      --line: rgba(63,63,70,.45); --line-2: rgba(63,63,70,.8); --line-hover: #52525b; --rule: rgba(39,39,42,.6);
+      --fg: #f4f4f5; --fg-2: #d4d4d8; --fg-3: #a1a1aa; --fg-4: #7e7e87; --fg-5: #52525b;
+      --accent: #facc15; --accent-hover: #fde047; --accent-ink: #1a1300;
+      --ok: #34d399; --warn: #fbbf24; --bad: #f87171;
+      --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      --r-lg: 12px; --r-md: 8px; --r-sm: 6px;
+      --ease: cubic-bezier(.2,.7,.2,1);
+      --srcbar-h: 34px; --topbar-h: 56px;
+    }
+    html.light {
+      color-scheme: light;
+      --bg: #fafafa; --dots: rgba(0,0,0,.05);
+      --surface: rgba(255,255,255,.75); --surface-2: #fff;
+      --field: #fff; --hover-bg: #f4f4f5;
+      --bar: rgba(250,250,250,.8); --bar-line: #e4e4e7; --srcbar-bg: #f4f4f5;
+      --switch-bg: rgba(228,228,231,.6); --thumb: #d4d4d8; --row-head: #fff;
+      --line: #e4e4e7; --line-2: #d4d4d8; --line-hover: #a1a1aa; --rule: #e4e4e7;
+      --fg: #09090b; --fg-2: #27272a; --fg-3: #52525b; --fg-4: #63636b; --fg-5: #76767f;
+      --accent: #a16207; --accent-hover: #854d0e; --accent-ink: #fff;
+      --ok: #047857; --warn: #b45309; --bad: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: var(--thumb) transparent; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(var(--dots) 1.2px, transparent 0); background-size: 24px 24px; background-attachment: fixed;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    .skip { position: absolute; left: -9999px; top: 12px; z-index: 80; padding: 6px 12px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-size: 14px; font-weight: 600; }
+    .skip:focus { left: 16px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
+    .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-4); }
+    .eyebrow b { color: var(--accent); font-weight: 500; }
+
+    .src-bar { display: flex; align-items: center; gap: 16px; height: var(--srcbar-h); padding: 0 16px; background: var(--srcbar-bg); border-bottom: 1px solid var(--bar-line); font-size: 12px; }
+    .src-note { margin: 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--fg-4); }
+    .src-note strong { font-weight: 600; color: var(--accent); }
+    .src-link { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px; color: var(--fg-3); font-weight: 500; transition: color .15s; }
+    .src-link:hover { color: var(--fg); }
+
+    .topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; height: var(--topbar-h); background: var(--bar); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--bar-line); }
+    .topbar .wrap { height: 100%; display: flex; align-items: center; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; letter-spacing: -.01em; }
+    .brand img { width: 24px; height: 24px; flex: none; }
+    .crumb { color: var(--fg-4); font-size: 13.5px; }
+    .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+    .theme-sw { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 12px; background: var(--switch-bg); flex: none; }
+    .theme-sw button { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 24px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--fg-4); cursor: pointer; transition: color .15s, background-color .15s; }
+    .theme-sw button:hover { color: var(--fg); }
+    .theme-sw button[aria-pressed="true"] { background: var(--bg); color: var(--fg); box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+    .theme-sw svg { width: 13px; height: 13px; }
+
+    main { padding-block: 40px 64px; }
+    h1 { margin: 12px 0 0; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; text-wrap: balance; }
+    .lede { margin: 12px 0 0; max-width: 70ch; color: var(--fg-3); }
+    .source { margin-top: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--fg-4); overflow-wrap: anywhere; }
+    .source b { color: var(--fg-2); font-weight: 500; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 20px; margin-top: 24px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+    .field { display: grid; gap: 4px; font-size: 12.5px; color: var(--fg-3); }
+    .field input[type=number], .field input[type=text] { width: 100px; height: 36px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: var(--r-md); background: var(--field); color: var(--fg); font: 14px var(--sans); }
+    .seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--r-md); background: var(--switch-bg); }
+    .seg button { height: 32px; padding: 0 12px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--fg-3); font: 500 13px var(--sans); cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: var(--bg); color: var(--fg); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: var(--r-md); font: 600 13.5px var(--sans); border: 1px solid var(--line-2); color: var(--fg-2); background: var(--field); cursor: pointer; transition: border-color .2s, background .2s; }
+    .btn:hover { border-color: var(--line-hover); background: var(--hover-bg); color: var(--fg); }
+    .btn-primary { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
+    .btn-primary:hover { background: var(--accent-hover); color: var(--accent-ink); }
+    .file-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+    .error { margin: 12px 0 0; color: var(--bad); font-size: 14px; }
+
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 12px; margin-top: 20px; }
+    .kpi { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+    .kpi .n { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+    .kpi .l { font-size: 12.5px; color: var(--fg-3); }
+    .kpi.bad .n { color: var(--bad); } .kpi.warn .n { color: var(--warn); } .kpi.ok .n { color: var(--ok); }
+
+    .table-wrapper { margin-top: 20px; overflow: auto; max-inline-size: 100%; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); container-type: inline-size; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+    caption { text-align: left; padding: 12px 16px; font-weight: 600; color: var(--fg-2); }
+    th, td { padding: 10px 16px; text-align: left; border-top: 1px solid var(--rule); vertical-align: top; }
+    thead th { font: 500 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-4); white-space: nowrap; }
+    tbody th { font-weight: 600; position: sticky; inset-inline-start: 0; background: var(--row-head); }
+    td.when { white-space: nowrap; font-family: var(--mono); font-size: 12.5px; color: var(--fg-3); }
+    td.note { color: var(--fg-3); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; font: 600 12px var(--mono); white-space: nowrap; border: 1px solid currentColor; }
+    .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .badge.bad { color: var(--bad); } .badge.warn { color: var(--warn); } .badge.ok { color: var(--ok); }
+    .empty { padding: 20px 16px; color: var(--fg-3); }
+
+    .how { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--rule); color: var(--fg-3); font-size: 14px; max-width: 80ch; }
+    .how h2 { margin: 0; font-size: 18px; color: var(--fg); letter-spacing: -.015em; }
+    .how pre { margin: 10px 0 0; padding: 12px; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); font: 12px/1.55 var(--mono); color: var(--fg-2); }
+    .how code { font-family: var(--mono); font-size: .92em; }
+    .fine { margin-top: 18px; font-size: 12px; color: var(--fg-4); }
+
+    .field select { height: 36px; min-width: 150px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: var(--r-md); background: var(--field); color: var(--fg); font: 14px var(--sans); }
+    .kpi .s { font-size: 12px; color: var(--fg-4); overflow-wrap: anywhere; }
+    .kpi .n.word { font-size: 18px; line-height: 1.5; overflow-wrap: anywhere; }
+    td.msg details { max-width: 46ch; }
+    td.msg summary { cursor: pointer; color: var(--fg-2); }
+    td.msg summary::marker { color: var(--fg-5); }
+    td.msg dl { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 13px; }
+    td.msg dt { color: var(--fg-4); font-family: var(--mono); font-size: 12px; }
+    td.msg dd { margin: 0; color: var(--fg-3); overflow-wrap: anywhere; }
+    td.msg .step { margin: 8px 0 0; color: var(--fg-2); font-size: 13px; }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--row-head); }
+    .cat { font-family: var(--mono); font-size: 12.5px; color: var(--fg-2); white-space: nowrap; }
+    @container (width < 640px) {
+      table, thead, tbody, tr, th, td, caption { display: block; }
+      thead { display: none; }
+      tbody tr { border-top: 1px solid var(--line); padding-block: 6px; }
+      th, td { border-top: 0; padding: 4px 16px; }
+      tbody th { position: static; background: transparent; padding-top: 10px; }
+      td::before { content: attr(data-label) ": "; color: var(--fg-4); font: 500 11.5px var(--mono); }
+    }
+    @media (max-width: 600px) {
+      .crumb { display: none; }
+      .theme-sw button { width: 36px; height: 32px; }
+      .field input[type=number], .field input[type=text], .field select { font-size: 16px; height: 40px; }
+      .seg button, .btn { height: 40px; }
+      .file-btns { margin-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+    .field input[type=text] { width: 140px; }
+    td.starts { white-space: nowrap; font-family: var(--mono); font-size: 12.5px; color: var(--fg-3); }
+    td.starts.risk { color: var(--bad); }
+    td.ready { white-space: nowrap; font-family: var(--mono); font-size: 12.5px; }
+    td.msg dd.failed { color: var(--bad); } td.msg dd.waiting { color: var(--warn); } td.msg dd.ok { color: var(--ok); }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Demo</strong> &middot; runs in your browser on fictional data, nothing you load leaves the page.</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/iiq-toolkit" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../favicon.svg" alt="" width="24" height="24">IIQ Toolkit</a>
+    <span class="crumb">/ Joiner readiness</span>
+    <div class="topbar-right">
+      <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+        <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+        <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main class="wrap" id="main">
+  <span class="eyebrow"><b>Browser tool</b> · read-only</span>
+  <h1>Joiner readiness</h1>
+  <p class="lede">Who starts this week without the access their roles promise? For every joiner whose start date falls in the window, this compares the applications their assigned roles call for with the accounts they hold, the provisioning IdentityIQ logged and the work items still open. A joiner with <strong>nothing provisioned or queued</strong> usually means the joiner event never fired.</p>
+  <p class="source" id="source"></p>
+
+  <div class="controls">
+    <label class="field">Starting within (days)
+      <input type="number" id="days" min="1" max="90" step="1" value="7" inputmode="numeric">
+    </label>
+    <label class="field">Start date attribute
+      <input type="text" id="startAttr" value="startDate" spellcheck="false" autocomplete="off">
+    </label>
+    <label class="field">Department
+      <select id="dept"><option value="">All departments</option></select>
+    </label>
+    <label class="field">Status
+      <select id="status"><option value="">All statuses</option></select>
+    </label>
+    <div class="file-btns">
+      <button class="btn btn-primary" type="button" id="openBtn">Open your export…</button>
+      <input type="file" id="file" accept=".xml,application/xml,text/xml" hidden>
+      <button class="btn" type="button" id="csvBtn">Download CSV</button>
+      <button class="btn" type="button" id="demoBtn" hidden>Back to the demo</button>
+    </div>
+  </div>
+  <p class="error" id="error" role="alert" hidden></p>
+
+  <div class="kpis" id="kpis" aria-live="polite"></div>
+
+  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap">
+    <table>
+      <caption id="cap">Joiners in the window, least ready and soonest first</caption>
+      <thead><tr><th scope="col">Joiner</th><th scope="col">Status</th><th scope="col">Starts</th><th scope="col">Department</th><th scope="col">Ready</th><th scope="col">What's missing</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="how">
+    <h2>Use your own export</h2>
+    <p>Export the identities, the roles, the provisioning transactions and the open work items from <code>iiq console</code> on an IdentityIQ server, then open the file above. It's read in this tab; nothing is uploaded. Transactions are only logged if transaction logging is turned on in your instance.</p>
+    <pre tabindex="0">&gt; export -clean joiners.xml Identity Bundle ProvisioningTransaction WorkItem</pre>
+    <p>A joiner is any identity whose start date attribute (name it above; <code>startDate</code> by default) falls between two days ago and the end of the window. The applications they need come from the profiles of their assigned roles and of every role those roles require or inherit. Each application is <strong>ready</strong> when they hold an account on it or a transaction for it succeeded; <strong>failed</strong> when the latest transaction failed; <strong>in progress</strong> when it's pending or retrying; and <strong>not started</strong> when there's nothing at all. A joiner is <strong>at risk</strong> when they aren't ready and start within 24 hours. Your own file is judged against the current time; the demo against its own clock.</p>
+    <p>Assumed, not verified on every version: the start date sits in the identity's attributes as an ISO date or epoch milliseconds; roles are listed under <code>AssignedRoles</code>, applications under each role's <code>Profiles</code>, and required and inherited roles under <code>Requirements</code> and <code>Inheritance</code>; accounts are <code>Link</code> objects, nested in the identity or pointing back with <code>IdentityRef</code>; a work item names its identity in <code>targetName</code>; and the transaction attributes are the ones the provisioning-recovery tool reads.</p>
+    <p class="fine">Read-only: it changes nothing in IdentityIQ. What it can't see: entitlements inside an account (an account counts as ready even if a group is missing), access no role models, birthright provisioning outside roles, and whether the joiner event is configured at all. Not affiliated with SailPoint; IdentityIQ is a trademark of its owner. The demo data is fictional.</p>
+  </div>
+</main>
+
+<script type="application/xml" id="demo"><sailpoint>
+  <Bundle name="Staff Base" type="it"><Profiles><Profile><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></Profile></Profiles></Bundle>
+  <Bundle name="Finance ERP User" type="it"><Profiles><Profile><ApplicationRef><Reference class="Application" name="Finance ERP"/></ApplicationRef></Profile></Profiles></Bundle>
+  <Bundle name="Ticketing User" type="it"><Profiles><Profile><ApplicationRef><Reference class="Application" name="Ticketing"/></ApplicationRef></Profile></Profiles></Bundle>
+  <Bundle name="Code Hosting Developer" type="it"><Profiles><Profile><ApplicationRef><Reference class="Application" name="Code Hosting"/></ApplicationRef></Profile></Profiles></Bundle>
+  <Bundle name="Cloud Developer" type="it"><Inheritance><Reference class="Bundle" name="Staff Base"/></Inheritance><Profiles><Profile><ApplicationRef><Reference class="Application" name="Cloud Platform"/></ApplicationRef></Profile></Profiles></Bundle>
+  <Bundle name="CRM User" type="it"><Profiles><Profile><ApplicationRef><Reference class="Application" name="CRM"/></ApplicationRef></Profile></Profiles></Bundle>
+  <Bundle name="Finance Analyst" type="business"><Requirements><Reference class="Bundle" name="Staff Base"/><Reference class="Bundle" name="Finance ERP User"/><Reference class="Bundle" name="Ticketing User"/></Requirements></Bundle>
+  <Bundle name="Engineer" type="business"><Requirements><Reference class="Bundle" name="Code Hosting Developer"/><Reference class="Bundle" name="Cloud Developer"/></Requirements></Bundle>
+  <Bundle name="Sales Rep" type="business"><Requirements><Reference class="Bundle" name="Staff Base"/><Reference class="Bundle" name="CRM User"/></Requirements></Bundle>
+  <Bundle name="Support Agent" type="business"><Requirements><Reference class="Bundle" name="Staff Base"/><Reference class="Bundle" name="Ticketing User"/></Requirements></Bundle>
+
+  <Identity name="avery.kim" displayName="Avery Kim"><Attributes><Map><entry key="department" value="Finance"/><entry key="startDate" value="2026-12-08"/></Map></Attributes><Manager><Reference class="Identity" name="dana.kowalski"/></Manager><AssignedRoles><Reference class="Bundle" name="Finance Analyst"/></AssignedRoles>
+    <Links><Link nativeIdentity="CN=Avery Kim,OU=Staff,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></Link><Link nativeIdentity="akim"><ApplicationRef><Reference class="Application" name="Ticketing"/></ApplicationRef></Link></Links></Identity>
+  <Identity name="jordan.ellis" displayName="Jordan Ellis"><Attributes><Map><entry key="department" value="Engineering"/><entry key="startDate" value="2026-12-08"/></Map></Attributes><Manager><Reference class="Identity" name="priya.nair"/></Manager><AssignedRoles><Reference class="Bundle" name="Engineer"/></AssignedRoles>
+    <Links><Link nativeIdentity="CN=Jordan Ellis,OU=Staff,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></Link><Link nativeIdentity="jellis"><ApplicationRef><Reference class="Application" name="Code Hosting"/></ApplicationRef></Link></Links></Identity>
+  <Identity name="morgan.lee" displayName="Morgan Lee"><Attributes><Map><entry key="department" value="Sales"/><entry key="startDate" value="2026-12-09"/></Map></Attributes><Manager><Reference class="Identity" name="lee.park"/></Manager><AssignedRoles><Reference class="Bundle" name="Sales Rep"/></AssignedRoles></Identity>
+  <Identity name="casey.nguyen" displayName="Casey Nguyen"><Attributes><Map><entry key="department" value="Engineering"/><entry key="startDate" value="2026-12-10"/></Map></Attributes><Manager><Reference class="Identity" name="priya.nair"/></Manager><AssignedRoles><Reference class="Bundle" name="Engineer"/></AssignedRoles>
+    <Links><Link nativeIdentity="CN=Casey Nguyen,OU=Staff,DC=example,DC=com"><ApplicationRef><Reference class="Application" name="Directory"/></ApplicationRef></Link><Link nativeIdentity="cnguyen"><ApplicationRef><Reference class="Application" name="Code Hosting"/></ApplicationRef></Link></Links></Identity>
+  <Identity name="riley.park" displayName="Riley Park"><Attributes><Map><entry key="department" value="Support"/><entry key="startDate" value="2026-12-11"/></Map></Attributes><Manager><Reference class="Identity" name="morgan.reyes"/></Manager><AssignedRoles><Reference class="Bundle" name="Support Agent"/></AssignedRoles>
+    <Links><Link nativeIdentity="rpark"><ApplicationRef><Reference class="Application" name="Ticketing"/></ApplicationRef></Link></Links></Identity>
+  <Identity name="taylor.quinn" displayName="Taylor Quinn"><Attributes><Map><entry key="department" value="Finance"/><entry key="startDate" value="2027-01-04"/></Map></Attributes><AssignedRoles><Reference class="Bundle" name="Finance Analyst"/></AssignedRoles></Identity>
+  <Identity name="sam.okafor" displayName="Sam Okafor"><Attributes><Map><entry key="department" value="Finance"/></Map></Attributes><AssignedRoles><Reference class="Bundle" name="Finance Analyst"/></AssignedRoles></Identity>
+
+  <ProvisioningTransaction name="pto-2001" applicationName="Directory" identityName="avery.kim" nativeIdentity="CN=Avery Kim,OU=Staff,DC=example,DC=com" operation="Create" status="Success" type="Auto" source="LCM" created="2026-12-06T22:10:00Z"/>
+  <ProvisioningTransaction name="pto-2002" applicationName="Finance ERP" identityName="avery.kim" nativeIdentity="akim" operation="Create" status="Failed" type="Auto" source="LCM" created="2026-12-06T22:11:00Z"><Attributes><Map><entry key="retryCount" value="0"/><entry key="errorMessages"><value><List><String>Invalid attribute 'costCenter': required field missing</String></List></value></entry></Map></Attributes></ProvisioningTransaction>
+  <ProvisioningTransaction name="pto-2003" applicationName="Cloud Platform" identityName="jordan.ellis" nativeIdentity="jellis@example.com" operation="Create" status="Pending" type="Manual" source="LCM" created="2026-12-06T21:40:00Z"><Attributes><Map><entry key="retryCount" value="0"/><entry key="errorMessages"><value><List><String>Routed to manual fulfillment: awaiting the application owner</String></List></value></entry></Map></Attributes></ProvisioningTransaction>
+  <ProvisioningTransaction name="pto-2004" applicationName="Cloud Platform" identityName="casey.nguyen" nativeIdentity="cnguyen@example.com" operation="Create" status="Success" type="Auto" source="LCM" created="2026-12-06T23:05:00Z"/>
+  <ProvisioningTransaction name="pto-2005" applicationName="Directory" identityName="riley.park" nativeIdentity="CN=Riley Park,OU=Staff,DC=example,DC=com" operation="Create" status="Retry" type="Auto" source="LCM" created="2026-12-07T06:30:00Z"><Attributes><Map><entry key="retryCount" value="2"/><entry key="errorMessages"><value><List><String>Connection refused: dc02.example.com:636</String></List></value></entry></Map></Attributes></ProvisioningTransaction>
+
+  <WorkItem name="0000518" type="ManualAction" targetName="jordan.ellis" description="Create a Cloud Platform account for Jordan Ellis"><Owner><Reference class="Identity" name="cloud.admins"/></Owner></WorkItem>
+</sailpoint></script>
+<script>
+  const THEME_KEY = 'iiq-toolkit.theme', THEME_DEFAULT = 'dark';
+  const themeBtns = document.querySelectorAll('#themeSw button');
+  function setTheme(t) {
+    const r = document.documentElement; r.classList.remove('light', 'dark'); r.classList.add(t);
+    themeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === t)));
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#fafafa' : '#060606');
+  }
+  setTheme(document.documentElement.classList.contains('light') ? 'light' : THEME_DEFAULT);
+  themeBtns.forEach(b => b.addEventListener('click', () => { setTheme(b.dataset.theme); try { localStorage.setItem(THEME_KEY, b.dataset.theme); } catch (e) {} }));
+
+  // --- reading the export ----------------------------------------------------------------
+  const DEMO_NOW = Date.parse('2026-12-07T09:00:00Z');  // the demo's clock
+  const HOUR = 3600e3;
+  const RISK_HOURS = 24;
+  const RANK = { Failed: 0, 'Not started': 1, Partial: 2, Ready: 3 };
+  const LEVEL = { Failed: 'bad', 'Not started': 'bad', Partial: 'warn', Ready: 'ok' };
+  const APP_CLASS = { failed: 'failed', 'in progress': 'waiting', 'not started': 'failed', ready: 'ok' };
+
+  // Direct children only: a Reference inside a nested object must not be read as the parent's.
+  const kids = (el, tag) => [...el.children].filter(c => c.tagName === tag);
+  const refs = (el, tag) => kids(el, tag).flatMap(c => kids(c, 'Reference')).map(r => r.getAttribute('name') || '');
+  const ref = (el, tag) => refs(el, tag)[0] || '';
+  function attr(el, key) {
+    for (const a of kids(el, 'Attributes')) for (const m of kids(a, 'Map')) for (const e of kids(m, 'entry'))
+      if (e.getAttribute('key') === key) return e.getAttribute('value') ?? e.textContent.trim();
+    return el.getAttribute(key) || '';
+  }
+  const when = v => !v ? NaN : /^\d+$/.test(v) ? Number(v) : Date.parse(v);
+
+  // Read an `iiq console` export. Refuse any document that declares an entity, as the CLI does.
+  function parseExport(text) {
+    if (/<!ENTITY/i.test(text)) throw new Error('refusing an XML document that declares entities.');
+    const doc = new DOMParser().parseFromString(text, 'application/xml');
+    if (doc.querySelector('parsererror')) throw new Error('this is not valid XML.');
+    const ids = [...doc.getElementsByTagName('Identity')];
+    if (!ids.length) throw new Error('no Identity objects in it. Export them with iiq console (see below).');
+    const roles = new Map([...doc.getElementsByTagName('Bundle')].map(b => [b.getAttribute('name'), {
+      apps: kids(b, 'Profiles').flatMap(p => kids(p, 'Profile')).map(p => ref(p, 'ApplicationRef')).filter(Boolean),
+      more: [...refs(b, 'Requirements'), ...refs(b, 'Inheritance')],
+    }]));
+    // Accounts: nested under their Identity, or exported alone and pointing back with IdentityRef.
+    const accounts = new Map();
+    for (const l of doc.getElementsByTagName('Link')) {
+      const parent = l.parentElement?.parentElement;
+      const owner = parent?.tagName === 'Identity' ? parent.getAttribute('name') : ref(l, 'IdentityRef');
+      const app = ref(l, 'ApplicationRef');
+      if (owner && app) accounts.set(`${owner}\u0000${app}`, l.getAttribute('nativeIdentity') || '');
+    }
+    // The latest transaction per identity and application.
+    const txns = new Map();
+    for (const t of doc.getElementsByTagName('ProvisioningTransaction')) {
+      const key = `${t.getAttribute('identityName')}\u0000${t.getAttribute('applicationName')}`;
+      const message = [...t.getElementsByTagName('String')].map(s => s.textContent.trim()).filter(Boolean).join(' | ');
+      const row = { status: t.getAttribute('status') || '', at: when(t.getAttribute('created')), message };
+      const prev = txns.get(key);
+      if (!prev || !(prev.at >= row.at)) txns.set(key, row);
+    }
+    // Work items: finished ones move to the archive, so every exported one is still open.
+    const work = new Map();
+    for (const w of doc.getElementsByTagName('WorkItem')) {
+      const who = w.getAttribute('targetName') || attr(w, 'targetName');
+      if (!who) continue;
+      if (!work.has(who)) work.set(who, []);
+      work.get(who).push({ id: w.getAttribute('name') || '', owner: ref(w, 'Owner') || 'unassigned',
+        what: w.getAttribute('description') || w.getAttribute('type') || '' });
+    }
+    return { ids, roles, accounts, txns, work, sawTxns: doc.getElementsByTagName('ProvisioningTransaction').length > 0 };
+  }
+
+  // The applications a set of assigned roles calls for, following required and inherited roles.
+  function expectedApps(names, roles) {
+    const apps = new Set(), missing = [], seen = new Set();
+    const walk = n => {
+      if (seen.has(n)) return;
+      seen.add(n);
+      const r = roles.get(n);
+      if (!r) { missing.push(n); return; }
+      r.apps.forEach(a => apps.add(a));
+      r.more.forEach(walk);
+    };
+    names.forEach(walk);
+    return { apps: [...apps].sort(), missing };
+  }
+
+  function appState(name, app, data) {
+    const k = `${name}\u0000${app}`, t = data.txns.get(k);
+    if (data.accounts.has(k)) return { app, state: 'ready', detail: `account ${data.accounts.get(k) || 'held'}` };
+    if (t?.status === 'Success') return { app, state: 'ready', detail: 'provisioned; account not aggregated yet' };
+    if (t?.status === 'Failed') return { app, state: 'failed', detail: t.message || 'failed, no message logged' };
+    if (t) return { app, state: 'in progress', detail: (t.status || 'Pending').toLowerCase() + (t.message ? `: ${t.message}` : '') };
+    return { app, state: 'not started', detail: 'no account and no provisioning logged' };
+  }
+
+  function judge(data, now, days, startAttr) {
+    const out = [];
+    let unreadable = 0;
+    for (const i of data.ids) {
+      const raw = attr(i, startAttr);
+      if (!raw) continue;
+      const start = when(raw);
+      if (Number.isNaN(start)) { unreadable++; continue; }
+      const hours = (start - now) / HOUR;
+      if (hours < -48 || hours > days * 24) continue;
+      const name = i.getAttribute('name') || '';
+      const assigned = refs(i, 'AssignedRoles');
+      const { apps, missing } = expectedApps(assigned, data.roles);
+      const items = data.work.get(name) || [];
+      const perApp = apps.map(app => appState(name, app, data));
+      const ready = perApp.filter(a => a.state === 'ready').length;
+      const failed = perApp.filter(a => a.state === 'failed').map(a => a.app);
+      const touched = perApp.some(a => a.state !== 'not started') || items.length > 0;
+      const status = failed.length ? 'Failed' : apps.length && ready === apps.length ? 'Ready' : touched ? 'Partial' : 'Not started';
+      let step;
+      if (status === 'Ready') step = 'Ready for day one.';
+      else if (status === 'Not started') step = assigned.length
+        ? 'Nothing provisioned or queued. Check that the joiner event fired: the identity refresh with lifecycle events on, after the HR aggregation.'
+        : 'No roles assigned yet. Check the joiner event and the role assignment it should trigger.';
+      else if (status === 'Failed') step = `Fix the failure on ${failed.join(', ')}, then retry it from IdentityIQ before the start date.`;
+      else if (items.length) step = `Chase ${[...new Set(items.map(w => w.owner))].join(', ')} on the open work item${items.length > 1 ? 's' : ''}.`;
+      else step = 'Provisioning is under way. Check again before the start date.';
+      if (missing.length) step += ` Roles not in the export: ${missing.join(', ')}.`;
+      out.push({ name, display: i.getAttribute('displayName') || name, dept: attr(i, 'department') || '—',
+        manager: ref(i, 'Manager'), start, hours, assigned, perApp, ready, failed, items, status, step,
+        risk: status !== 'Ready' && hours <= RISK_HOURS });
+    }
+    out.sort((a, b) => (a.status === 'Ready') - (b.status === 'Ready') || a.hours - b.hours || RANK[a.status] - RANK[b.status]);
+    return { rows: out, unreadable };
+  }
+
+  function starts(hours) {
+    if (hours < 0) return `started ${Math.round(-hours)} h ago`;
+    if (hours < 48) return `in ${Math.max(1, Math.round(hours))} h`;
+    return `in ${Math.round(hours / 24)} days`;
+  }
+
+  // --- the page ---------------------------------------------------------------------------
+  const state = { data: null, now: DEMO_NOW, judged: [] };
+  const $ = id => document.getElementById(id);
+  const fmt = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  const day = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeZone: 'UTC' });
+
+  function cell(tag, text, cls, label) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    if (cls) el.className = cls;
+    if (label) el.dataset.label = label;
+    return el;
+  }
+
+  function fillSelect(id, values, allLabel) {
+    const sel = $(id), keep = sel.value;
+    sel.replaceChildren(new Option(allLabel, ''), ...values.map(v => new Option(v, v)));
+    sel.value = values.includes(keep) ? keep : '';
+  }
+
+  function render() {
+    const days = Math.min(90, Math.max(1, Number($('days').value) || 7));
+    const startAttr = $('startAttr').value.trim() || 'startDate';
+    const { rows, unreadable } = judge(state.data, state.now, days, startAttr);
+    state.judged = rows;
+
+    const failedApps = rows.reduce((n, r) => n + r.failed.length, 0);
+    const risky = rows.filter(r => r.risk).length;
+    const kpis = [
+      ['Joiners', String(rows.length), '', `starting within ${days} days`],
+      ['Ready', String(rows.filter(r => r.status === 'Ready').length), 'ok', 'every expected app'],
+      ['At risk', String(risky), risky ? 'bad' : 'ok', `not ready, starting within ${RISK_HOURS} h`],
+      ['Not started', String(rows.filter(r => r.status === 'Not started').length), 'bad', 'nothing provisioned or queued'],
+      ['Failed apps', state.data.sawTxns ? String(failedApps) : 'n/a', failedApps ? 'bad' : 'ok', state.data.sawTxns ? '' : 'export ProvisioningTransaction too'],
+      ['Open work items', String(rows.reduce((n, r) => n + r.items.length, 0)), 'warn', ''],
+    ];
+    $('kpis').replaceChildren(...kpis.map(([l, n, c, s]) => {
+      const k = cell('div', '', 'kpi ' + c);
+      k.append(cell('div', n, 'n'), cell('div', l, 'l'));
+      if (s) k.append(cell('div', s, 's'));
+      return k;
+    }));
+    if (unreadable) {
+      $('error').textContent = `${unreadable} identit${unreadable > 1 ? 'ies have' : 'y has'} a ${startAttr} that isn't a date this page can read; left out.`;
+      $('error').hidden = false;
+    }
+
+    fillSelect('dept', [...new Set(rows.map(r => r.dept))].sort(), 'All departments');
+    fillSelect('status', Object.keys(RANK).filter(s => rows.some(r => r.status === s)), 'All statuses');
+    const dept = $('dept').value, status = $('status').value;
+    const shown = rows.filter(r => (!dept || r.dept === dept) && (!status || r.status === status));
+
+    const body = $('rows');
+    if (!shown.length) {
+      const tr = document.createElement('tr');
+      const td = cell('td', rows.length ? 'Nothing matches these filters.' : `No identity has a ${startAttr} in the window.`, 'empty');
+      td.colSpan = 6; tr.append(td); body.replaceChildren(tr); return;
+    }
+    body.replaceChildren(...shown.map(r => {
+      const tr = document.createElement('tr');
+      const th = cell('th', r.display); th.scope = 'row';
+      const badge = cell('td', '', '', 'Status'); badge.append(cell('span', r.status, 'badge ' + LEVEL[r.status]));
+      const startCell = cell('td', starts(r.hours), r.risk ? 'starts risk' : 'starts', 'Starts');
+      startCell.title = day.format(r.start);
+      const msg = cell('td', '', 'msg', "What's missing");
+      const det = document.createElement('details');
+      const gaps = r.perApp.filter(a => a.state !== 'ready').map(a => a.app);
+      det.append(cell('summary', r.status === 'Ready' ? 'Nothing' : gaps.join(', ') || 'No roles assigned'));
+      const dl = document.createElement('dl');
+      r.perApp.forEach(a => dl.append(cell('dt', a.app), cell('dd', `${a.state}: ${a.detail}`, APP_CLASS[a.state])));
+      r.items.forEach(w => dl.append(cell('dt', `work item ${w.id}`), cell('dd', `${w.owner}: ${w.what}`, 'waiting')));
+      dl.append(cell('dt', 'roles'), cell('dd', r.assigned.join(', ') || 'none'));
+      if (r.manager) dl.append(cell('dt', 'manager'), cell('dd', r.manager));
+      det.append(dl, cell('p', r.step, 'step'));
+      msg.append(det);
+      tr.append(th, badge, startCell, cell('td', r.dept, '', 'Department'),
+        cell('td', r.perApp.length ? `${r.ready} of ${r.perApp.length}` : '—', 'ready', 'Ready'), msg);
+      return tr;
+    }));
+  }
+
+  function csv() {
+    const esc = v => { const s = String(v ?? ''); return /^[=+\-@\t\r]/.test(s) ? `"'${s.replace(/"/g, '""')}"` : `"${s.replace(/"/g, '""')}"`; };
+    const head = ['joiner', 'department', 'start_date', 'hours_until_start', 'status', 'application', 'app_state', 'detail', 'open_work_items', 'next_step'];
+    const lines = state.judged.flatMap(r => (r.perApp.length ? r.perApp : [{ app: '', state: '', detail: '' }]).map(a =>
+      [r.name, r.dept, new Date(r.start).toISOString().slice(0, 10), r.hours.toFixed(1), r.status, a.app, a.state, a.detail,
+       r.items.map(w => `${w.id} (${w.owner})`).join('; '), r.step].map(esc).join(',')));
+    const url = URL.createObjectURL(new Blob([[head.join(','), ...lines].join('\r\n') + '\r\n'], { type: 'text/csv' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'joiner-readiness.csv' });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+
+  function load(text, now, label, isDemo) {
+    const data = parseExport(text);  // throws on a file of the wrong shape
+    Object.assign(state, { data, now });
+    $('source').replaceChildren('Source: ', cell('b', label), ` · judged as of ${fmt.format(now)}`);
+    $('demoBtn').hidden = isDemo;
+    $('error').hidden = true;
+    $('dept').value = ''; $('status').value = '';
+    render();
+  }
+
+  function loadDemo() {
+    load($('demo').textContent, DEMO_NOW, 'fictional demo estate', true);
+  }
+
+  $('file').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      load(await file.text(), Date.now(), file.name, false);
+    } catch (err) {
+      $('error').textContent = `Couldn't read ${file.name}: ${err.message}`;
+      $('error').hidden = false;
+    }
+    e.target.value = '';
+  });
+  $('openBtn').addEventListener('click', () => $('file').click());
+  $('demoBtn').addEventListener('click', loadDemo);
+  $('csvBtn').addEventListener('click', csv);
+  ['days', 'startAttr'].forEach(id => $(id).addEventListener('input', () => { $('error').hidden = true; render(); }));
+  $('dept').addEventListener('change', render);
+  $('status').addEventListener('change', render);
+  loadDemo();
+</script>
+</body>
+</html>

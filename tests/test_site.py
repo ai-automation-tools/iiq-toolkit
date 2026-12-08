@@ -57,6 +57,23 @@ class SiteTest(unittest.TestCase):
         self.assertIn(("blake.ortiz", "Failed"), failed)
         self.assertIn("blake.ortiz", inactive)
 
+    def test_joiner_readiness_demo_plants_a_failed_and_an_unstarted_joiner(self) -> None:
+        page = (SITE / "tools" / "joiner-readiness" / "index.html").read_text(encoding="utf-8")
+        demo = re.search(r'<script type="application/xml" id="demo">(.*?)</script>', page, re.S)
+        self.assertIsNotNone(demo)
+        root = xmlexport.parse_bytes(demo[1].encode(), "demo")
+        roles = {b.get("name"): b for b in root.findall("Bundle")}
+        finance = [r.get("name")
+                   for r in roles["Finance Analyst"].findall("Requirements/Reference")]
+        self.assertIn("Finance ERP User", finance)
+        failed = {(t.get("identityName"), t.get("applicationName"))
+                  for t in root.findall("ProvisioningTransaction") if t.get("status") == "Failed"}
+        self.assertIn(("avery.kim", "Finance ERP"), failed)
+        morgan = next(i for i in root.findall("Identity") if i.get("name") == "morgan.lee")
+        self.assertEqual(morgan.findall("Links/Link"), [])
+        logged = {t.get("identityName") for t in root.findall("ProvisioningTransaction")}
+        self.assertNotIn("morgan.lee", logged)
+
     def test_pages_load_nothing_from_other_sites(self) -> None:
         for page in SITE.rglob("*.html"):
             text = page.read_text(encoding="utf-8")

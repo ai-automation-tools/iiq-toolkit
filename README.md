@@ -50,7 +50,7 @@ yourself. Nothing is ever written back.
 
 ## 🧰 The tools
 
-Seven work today. Each comes with a fictional demo that plants the problem it catches; the guide
+Eight work today. Each comes with a fictional demo that plants the problem it catches; the guide
 has the export command, every option, and what the tool can't see.
 
 | Tool | Catches | Reads | Links |
@@ -62,8 +62,9 @@ has the export command, every option, and what the tool can't see.
 | `iiqt stuck-tasks` | Task results stuck in Pending that will cancel (or duplicate) the next scheduled run | Console export, SCIM 2.0 | [Guide](docs/tools/stuck-tasks.md) · [Source](iiq_toolkit/tools/stuck_tasks.py) · [Demo output](https://iiq-toolkit-demo.ai-automation-tools.dev/#tools) |
 | Aggregation freshness | Applications whose aggregation is stale, failing or finishing with warnings | Saved SCIM task results, in the browser | [Guide](docs/tools/aggregation-freshness.md) · [Source](site/tools/aggregation-freshness/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/aggregation-freshness/) |
 | Provisioning recovery | Failed, retrying and stuck provisioning grouped by cause, with leavers whose access may still be live first | Console export, in the browser | [Guide](docs/tools/provisioning-recovery.md) · [Source](site/tools/provisioning-recovery/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/provisioning-recovery/) |
+| Joiner readiness | Joiners starting this week who lack an account their roles call for, with the failure, work item or missing joiner event behind each gap | Console export, in the browser | [Guide](docs/tools/joiner-readiness.md) · [Source](site/tools/joiner-readiness/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/joiner-readiness/) |
 
-**Next up:** `joiner-readiness`, `sod-exceptions` and 14 more browser tools, reports and
+**Next up:** `sod-exceptions`, `workflow-case-xray` and 13 more browser tools, reports and
 integration designs, one at a time. The [roadmap](docs/ROADMAP.md) has the order.
 
 ## 🚀 Getting started

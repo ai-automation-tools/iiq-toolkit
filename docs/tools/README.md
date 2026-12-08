@@ -21,6 +21,7 @@
 | `iiqt mover-residue` | CLI | Console export | [mover-residue.md](mover-residue.md) |
 | `iiqt stuck-tasks` | CLI | Console export, SCIM 2.0 | [stuck-tasks.md](stuck-tasks.md) |
 | Aggregation freshness | Browser | Saved SCIM task results | [aggregation-freshness.md](aggregation-freshness.md) |
+| Provisioning recovery | Browser | Console export | [provisioning-recovery.md](provisioning-recovery.md) |
 
 ## Shared flags
 

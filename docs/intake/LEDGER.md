@@ -23,7 +23,7 @@ several; the owner decides), `skipped: <why>`.
 | `May_2026/iiq-cmdb-access-bridge_2026-05-11` | Integration | queued | `docs/integrations/cmdb-access-bridge.md` |
 | `May_2026/iiq-orphan-account-sweeper_2026-05-10` | Utility | ported | `iiqt orphans` |
 | `May_2026/iiq-privileged-entitlement-spread-report_2026-05-18` | Report | queued | `iiqt report privileged-spread` |
-| `May_2026/iiq-provisioning-recovery-console_2026-05-11` | App | queued | `site/tools/provisioning-recovery/` |
+| `May_2026/iiq-provisioning-recovery-console_2026-05-11` | App | ported | `site/tools/provisioning-recovery/` |
 | `June_2026/iiq-joiner-day1-readiness-tracker_2026-06-15` | App | queued | `site/tools/joiner-readiness/` |
 | `June_2026/iiq-leaver-sla-pagerduty_2026-06-06` | Integration | queued | `docs/integrations/leaver-sla-pagerduty.md` |
 | `June_2026/iiq-request-catalog-linter_2026-06-01` | Utility | ported | `iiqt catalog-lint` |

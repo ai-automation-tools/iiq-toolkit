@@ -21,18 +21,25 @@ All three must pass before a PR. CI runs them on Ubuntu and Windows, Python 3.10
    `run(args, out)`. Read input through `iiq_toolkit.sources`, report through `report.emit`.
    [`catalog_lint.py`](iiq_toolkit/tools/catalog_lint.py) is the pattern. Add it to `TOOLS` in
    [`iiq_toolkit/tools/__init__.py`](iiq_toolkit/tools/__init__.py).
-   A browser tool is a folder, `site/tools/<tool>/`, with no network calls after load.
-2. **A demo** in `iiq_toolkit/demo/`: a fictional export that plants the problem the tool
-   catches. Names are made up, addresses use `example.com`. Never a real export.
-3. **Tests** in `tests/test_<tool>.py`, with fixtures in `tests/fixtures/<tool>/`: one that fires
-   on the planted problem and one that stays quiet on a clean fixture. No live calls; record a
-   SCIM page instead.
+   A browser tool is one page, `site/tools/<tool>/index.html`, plain HTML, CSS and JS with no
+   network calls after load. It reads the user's `iiq console` export with `DOMParser`, refusing
+   entity declarations as the CLI does. Copy an existing page such as
+   [`provisioning-recovery`](site/tools/provisioning-recovery/index.html) for the shared shell.
+2. **A demo**: a fictional export that plants the problem the tool catches, in
+   `iiq_toolkit/demo/` for a CLI tool or inline in the page (`<script type="application/xml"
+   id="demo">`) for a browser tool. Names are made up, addresses use `example.com`. Never a
+   real export.
+3. **Tests**: a CLI tool gets `tests/test_<tool>.py`, with fixtures in `tests/fixtures/<tool>/`:
+   one that fires on the planted problem and one that stays quiet on a clean fixture. No live
+   calls; record a SCIM page instead. A browser tool gets a test in `tests/test_site.py` that
+   parses its inline demo and checks the planted problem is there (the repo has no JS runner).
 4. **A guide**, `docs/tools/<tool>.md`, and a row in the README tool table and the
    [guides index](docs/tools/README.md).
-5. **The demo hub**: a CLI tool gets a card in `site/index.html` and an entry in `DEMO_RUNS` in
-   `tests/test_site.py`; regenerate its output with
+5. **The demo hub**: every tool gets a card in `site/index.html`. A CLI tool also gets an entry
+   in `DEMO_RUNS` in `tests/test_site.py`; regenerate its output with
    `UPDATE_SITE=1 python -m unittest discover -s tests -p test_site.py`.
-6. **A changelog line** in [`docs/CHANGELOG.md`](docs/CHANGELOG.md).
+6. **A changelog line** in [`docs/CHANGELOG.md`](docs/CHANGELOG.md), and for a port, its
+   ledger row set to `ported` and its roadmap item ticked.
 
 ## Port an idea
 

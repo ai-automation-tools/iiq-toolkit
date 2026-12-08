@@ -22,6 +22,7 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 - Provisioning recovery, the second browser tool: opens a console export of provisioning transactions and lists every one that isn't `Success`, ranked leaver, past SLA, failed, retrying, pending, with a cause guessed from the failure message, a suggested next step, totals, filters and a CSV download. Read-only: the original idea's retry and abandon actions are dropped. The demo plants a connector outage and two leavers. *Next slices*
 
 **Docs**
+- Docs brought up to date with the five browser tools: CONTRIBUTING and the porting contract say how a browser tool is built and tested, the spec says browser tools read console exports, the roadmap's status note is current, and its open browser items say "export" instead of "JSON export".
 - `CONTRIBUTING.md`: how to run the checks, the six steps of adding a tool, the porting contract and the vendor rules. *Publish and promote*
 - The README is now a front page: one tool table with Guide, Source and Demo links per tool, a getting-started block and a *Where things live* map. Each tool's usage moved to its own guide in `docs/tools/`, with the shared flags and `.env` settings on the guides index. The demo links point at `iiq-toolkit-demo.ai-automation-tools.dev`.
 

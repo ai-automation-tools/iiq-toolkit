@@ -55,7 +55,8 @@ guess as product behavior.
   says what it flags, the export it needs, its options and what it can't see; the ledger row
   says `ported` with the tool's home.
 - A CLI tool's demo output is on the demo hub (a card plus a `DEMO_RUNS` entry in
-  `tests/test_site.py`).
+  `tests/test_site.py`). A browser tool has a hub card and a test in `tests/test_site.py` that
+  finds its planted problem in the page's inline demo export.
 - `tests/test_repo_hygiene.py` still passes.
 
 ---

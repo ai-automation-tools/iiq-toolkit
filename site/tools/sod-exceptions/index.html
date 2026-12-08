@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="build" content="__BUILD_SHA__">
+  <title>SoD exceptions · IIQ Toolkit</title>
+  <meta name="description" content="An exception register for IdentityIQ policy violations: lapsed and expiring allowed exceptions, exceptions with no end date, and violations left open for months. Reads a console export in your browser; nothing is uploaded." />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta name="theme-color" content="#060606" />
+  <script>
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('iiq-toolkit.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.classList.add(t);
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fafafa');
+    })();
+  </script>
+  <link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+      src: url("../../fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 800; font-display: swap;
+      src: url("../../fonts/jetbrains-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    :root {
+      color-scheme: dark;
+      --bg: #060606; --dots: rgba(255,255,255,.035);
+      --surface: rgba(24,24,27,.45); --surface-2: rgba(24,24,27,.8);
+      --field: rgba(24,24,27,.4); --hover-bg: rgba(24,24,27,.7);
+      --bar: rgba(6,6,6,.72); --bar-line: rgba(39,39,42,.7); --srcbar-bg: #0a0a0b;
+      --switch-bg: rgba(39,39,42,.6); --thumb: #27272a; --row-head: #0b0b0d;
+      --line: rgba(63,63,70,.45); --line-2: rgba(63,63,70,.8); --line-hover: #52525b; --rule: rgba(39,39,42,.6);
+      --fg: #f4f4f5; --fg-2: #d4d4d8; --fg-3: #a1a1aa; --fg-4: #7e7e87; --fg-5: #52525b;
+      --accent: #facc15; --accent-hover: #fde047; --accent-ink: #1a1300;
+      --ok: #34d399; --warn: #fbbf24; --bad: #f87171;
+      --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      --r-lg: 12px; --r-md: 8px; --r-sm: 6px;
+      --ease: cubic-bezier(.2,.7,.2,1);
+      --srcbar-h: 34px; --topbar-h: 56px;
+    }
+    html.light {
+      color-scheme: light;
+      --bg: #fafafa; --dots: rgba(0,0,0,.05);
+      --surface: rgba(255,255,255,.75); --surface-2: #fff;
+      --field: #fff; --hover-bg: #f4f4f5;
+      --bar: rgba(250,250,250,.8); --bar-line: #e4e4e7; --srcbar-bg: #f4f4f5;
+      --switch-bg: rgba(228,228,231,.6); --thumb: #d4d4d8; --row-head: #fff;
+      --line: #e4e4e7; --line-2: #d4d4d8; --line-hover: #a1a1aa; --rule: #e4e4e7;
+      --fg: #09090b; --fg-2: #27272a; --fg-3: #52525b; --fg-4: #63636b; --fg-5: #76767f;
+      --accent: #a16207; --accent-hover: #854d0e; --accent-ink: #fff;
+      --ok: #047857; --warn: #b45309; --bad: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: var(--thumb) transparent; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(var(--dots) 1.2px, transparent 0); background-size: 24px 24px; background-attachment: fixed;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    .skip { position: absolute; left: -9999px; top: 12px; z-index: 80; padding: 6px 12px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-size: 14px; font-weight: 600; }
+    .skip:focus { left: 16px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
+    .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-4); }
+    .eyebrow b { color: var(--accent); font-weight: 500; }
+
+    .src-bar { display: flex; align-items: center; gap: 16px; height: var(--srcbar-h); padding: 0 16px; background: var(--srcbar-bg); border-bottom: 1px solid var(--bar-line); font-size: 12px; }
+    .src-note { margin: 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--fg-4); }
+    .src-note strong { font-weight: 600; color: var(--accent); }
+    .src-link { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px; color: var(--fg-3); font-weight: 500; transition: color .15s; }
+    .src-link:hover { color: var(--fg); }
+
+    .topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; height: var(--topbar-h); background: var(--bar); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--bar-line); }
+    .topbar .wrap { height: 100%; display: flex; align-items: center; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; letter-spacing: -.01em; }
+    .brand img { width: 24px; height: 24px; flex: none; }
+    .crumb { color: var(--fg-4); font-size: 13.5px; }
+    .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+    .theme-sw { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 12px; background: var(--switch-bg); flex: none; }
+    .theme-sw button { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 24px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--fg-4); cursor: pointer; transition: color .15s, background-color .15s; }
+    .theme-sw button:hover { color: var(--fg); }
+    .theme-sw button[aria-pressed="true"] { background: var(--bg); color: var(--fg); box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+    .theme-sw svg { width: 13px; height: 13px; }
+
+    main { padding-block: 40px 64px; }
+    h1 { margin: 12px 0 0; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; text-wrap: balance; }
+    .lede { margin: 12px 0 0; max-width: 70ch; color: var(--fg-3); }
+    .source { margin-top: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--fg-4); overflow-wrap: anywhere; }
+    .source b { color: var(--fg-2); font-weight: 500; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 20px; margin-top: 24px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+    .field { display: grid; gap: 4px; font-size: 12.5px; color: var(--fg-3); }
+    .field input[type=number] { width: 100px; height: 36px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: var(--r-md); background: var(--field); color: var(--fg); font: 14px var(--sans); }
+    .seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--r-md); background: var(--switch-bg); }
+    .seg button { height: 32px; padding: 0 12px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--fg-3); font: 500 13px var(--sans); cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: var(--bg); color: var(--fg); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: var(--r-md); font: 600 13.5px var(--sans); border: 1px solid var(--line-2); color: var(--fg-2); background: var(--field); cursor: pointer; transition: border-color .2s, background .2s; }
+    .btn:hover { border-color: var(--line-hover); background: var(--hover-bg); color: var(--fg); }
+    .btn-primary { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
+    .btn-primary:hover { background: var(--accent-hover); color: var(--accent-ink); }
+    .file-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+    .error { margin: 12px 0 0; color: var(--bad); font-size: 14px; }
+
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 12px; margin-top: 20px; }
+    .kpi { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+    .kpi .n { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+    .kpi .l { font-size: 12.5px; color: var(--fg-3); }
+    .kpi.bad .n { color: var(--bad); } .kpi.warn .n { color: var(--warn); } .kpi.ok .n { color: var(--ok); }
+
+    .table-wrapper { margin-top: 20px; overflow: auto; max-inline-size: 100%; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); container-type: inline-size; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+    caption { text-align: left; padding: 12px 16px; font-weight: 600; color: var(--fg-2); }
+    th, td { padding: 10px 16px; text-align: left; border-top: 1px solid var(--rule); vertical-align: top; }
+    thead th { font: 500 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-4); white-space: nowrap; }
+    tbody th { font-weight: 600; position: sticky; inset-inline-start: 0; background: var(--row-head); }
+    td.when { white-space: nowrap; font-family: var(--mono); font-size: 12.5px; color: var(--fg-3); }
+    td.note { color: var(--fg-3); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; font: 600 12px var(--mono); white-space: nowrap; border: 1px solid currentColor; }
+    .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .badge.bad { color: var(--bad); } .badge.warn { color: var(--warn); } .badge.ok { color: var(--ok); }
+    .empty { padding: 20px 16px; color: var(--fg-3); }
+
+    .how { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--rule); color: var(--fg-3); font-size: 14px; max-width: 80ch; }
+    .how h2 { margin: 0; font-size: 18px; color: var(--fg); letter-spacing: -.015em; }
+    .how pre { margin: 10px 0 0; padding: 12px; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); font: 12px/1.55 var(--mono); color: var(--fg-2); }
+    .how code { font-family: var(--mono); font-size: .92em; }
+    .fine { margin-top: 18px; font-size: 12px; color: var(--fg-4); }
+
+    .field select { height: 36px; min-width: 150px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: var(--r-md); background: var(--field); color: var(--fg); font: 14px var(--sans); }
+    .kpi .s { font-size: 12px; color: var(--fg-4); overflow-wrap: anywhere; }
+    .kpi .n.word { font-size: 18px; line-height: 1.5; overflow-wrap: anywhere; }
+    td.msg details { max-width: 46ch; }
+    td.msg summary { cursor: pointer; color: var(--fg-2); }
+    td.msg summary::marker { color: var(--fg-5); }
+    td.msg dl { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 13px; }
+    td.msg dt { color: var(--fg-4); font-family: var(--mono); font-size: 12px; }
+    td.msg dd { margin: 0; color: var(--fg-3); overflow-wrap: anywhere; }
+    td.msg .step { margin: 8px 0 0; color: var(--fg-2); font-size: 13px; }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--row-head); }
+    .cat { font-family: var(--mono); font-size: 12.5px; color: var(--fg-2); white-space: nowrap; }
+    @container (width < 640px) {
+      table, thead, tbody, tr, th, td, caption { display: block; }
+      thead { display: none; }
+      tbody tr { border-top: 1px solid var(--line); padding-block: 6px; }
+      th, td { border-top: 0; padding: 4px 16px; }
+      tbody th { position: static; background: transparent; padding-top: 10px; }
+      td::before { content: attr(data-label) ": "; color: var(--fg-4); font: 500 11.5px var(--mono); }
+    }
+    @media (max-width: 600px) {
+      .crumb { display: none; }
+      .theme-sw button { width: 36px; height: 32px; }
+      .field input[type=number], .field select { font-size: 16px; height: 40px; }
+      .seg button, .btn { height: 40px; }
+      .file-btns { margin-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="src-bar">
+  <p class="src-note"><strong>Demo</strong> &middot; runs in your browser on fictional data, nothing you load leaves the page.</p>
+  <a class="src-link" href="https://github.com/ai-automation-tools/iiq-toolkit" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    View source
+  </a>
+</div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../favicon.svg" alt="" width="24" height="24">IIQ Toolkit</a>
+    <span class="crumb">/ SoD exceptions</span>
+    <div class="topbar-right">
+      <div class="theme-sw" id="themeSw" role="group" aria-label="Theme">
+        <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+        <button type="button" data-theme="dark" aria-pressed="true" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main class="wrap" id="main">
+  <span class="eyebrow"><b>Browser tool</b> · read-only</span>
+  <h1>SoD exceptions</h1>
+  <p class="lede">Which policy violations are still open, and which allowed exceptions are about to run out? Every violation in the export goes into one register, ranked so that a <strong>lapsed exception</strong>, one expiring soon, an exception with no end date and a violation left open for months come first. The list of violations doesn't show these on its own.</p>
+  <p class="source" id="source"></p>
+
+  <div class="controls">
+    <label class="field">Expiring within (days)
+      <input type="number" id="soon" min="1" max="365" step="1" value="14" inputmode="numeric">
+    </label>
+    <label class="field">Policy
+      <select id="policy"><option value="">All policies</option></select>
+    </label>
+    <label class="field">Flag
+      <select id="flag"><option value="">All flags</option></select>
+    </label>
+    <div class="file-btns">
+      <button class="btn btn-primary" type="button" id="openBtn">Open your export…</button>
+      <input type="file" id="file" accept=".xml,application/xml,text/xml" hidden>
+      <button class="btn" type="button" id="csvBtn">Download CSV</button>
+      <button class="btn" type="button" id="demoBtn" hidden>Back to the demo</button>
+    </div>
+  </div>
+  <p class="error" id="error" role="alert" hidden></p>
+
+  <div class="kpis" id="kpis" aria-live="polite"></div>
+
+  <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap">
+    <table>
+      <caption id="cap">Exception register, most urgent first</caption>
+      <thead><tr><th scope="col">Identity</th><th scope="col">Flag</th><th scope="col">Policy</th><th scope="col">Status</th><th scope="col">Age</th><th scope="col">Exception ends</th><th scope="col">Details</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="how">
+    <h2>Use your own export</h2>
+    <p>Export the policy violations from <code>iiq console</code> on an IdentityIQ server, then open the file above. It's read in this tab; nothing is uploaded.</p>
+    <pre tabindex="0">&gt; export -clean violations.xml PolicyViolation</pre>
+    <p>Flags, most urgent first: <strong>lapsed</strong>, an allowed exception whose end date has passed (the violation should be open again after the next identity refresh; check that it is); <strong>expiring</strong>, an exception ending within the window above; <strong>open &gt; 90 days</strong>; <strong>no end date</strong>, an exception allowed with no expiry; <strong>open 30–90 days</strong>; <strong>delegated</strong>; then <strong>open</strong> and <strong>allowed</strong>. Remediated violations are counted but not listed. Your own file is judged against the current time; the demo against its own clock.</p>
+    <p>Assumed, not verified on every version: a violation names its identity in <code>IdentityRef</code> (or an <code>identityName</code> attribute) and its owner in <code>Owner</code>; it carries <code>policyName</code>, <code>constraintName</code>, <code>status</code> (<code>Open</code>, <code>Mitigated</code> for an allowed exception, <code>Delegated</code>, <code>Remediated</code>) and <code>created</code>; the exception's end date is an <code>allowedUntil</code> or <code>expiration</code> value and its comment a <code>comments</code> value, on the element or in its attributes; and a role conflict lists its roles in <code>leftBundles</code> and <code>rightBundles</code>.</p>
+    <p class="fine">Read-only: it changes nothing in IdentityIQ. Renew, revoke or remediate from IdentityIQ itself. What it can't see: compensating controls (IdentityIQ has no field for them), violations the last identity refresh hasn't found yet, and the history of an exception before its latest decision. Not affiliated with SailPoint; IdentityIQ is a trademark of its owner. The demo data is fictional.</p>
+  </div>
+</main>
+
+<script type="application/xml" id="demo"><sailpoint>
+  <PolicyViolation policyName="Finance SoD" constraintName="Accounts Payable Clerk vs Treasury Approver" status="Mitigated" created="2026-06-02T10:00:00Z" allowedUntil="2026-12-12" leftBundles="Accounts Payable Clerk" rightBundles="Treasury Approver"><IdentityRef><Reference class="Identity" name="riley.alvarez"/></IdentityRef><Owner><Reference class="Identity" name="finance.compliance"/></Owner><Attributes><Map><entry key="comments" value="Single approver in the regional office until the second hire starts."/></Map></Attributes></PolicyViolation>
+  <PolicyViolation policyName="Finance SoD" constraintName="Vendor Master Edit vs Payment Run" status="Mitigated" created="2026-05-14T08:30:00Z" allowedUntil="2026-11-30" leftBundles="Vendor Master Editor" rightBundles="Payment Run Operator"><IdentityRef><Reference class="Identity" name="lee.park"/></IdentityRef><Owner><Reference class="Identity" name="finance.compliance"/></Owner><Attributes><Map><entry key="comments" value="Covering for the payments lead during the ERP cutover."/></Map></Attributes></PolicyViolation>
+  <PolicyViolation policyName="Cloud SoD" constraintName="Code Deploy vs Production Admin" status="Open" created="2026-07-20T14:00:00Z" leftBundles="Release Engineer" rightBundles="Production Administrator"><IdentityRef><Reference class="Identity" name="sam.okafor"/></IdentityRef><Owner><Reference class="Identity" name="cloud.security"/></Owner></PolicyViolation>
+  <PolicyViolation policyName="HR SoD" constraintName="Payroll Admin vs HR Records Edit" status="Mitigated" created="2026-09-08T09:15:00Z" leftBundles="Payroll Administrator" rightBundles="HR Records Editor"><IdentityRef><Reference class="Identity" name="dana.kowalski"/></IdentityRef><Owner><Reference class="Identity" name="hr.compliance"/></Owner><Attributes><Map><entry key="comments" value="Small team; reviewed quarterly."/></Map></Attributes></PolicyViolation>
+  <PolicyViolation policyName="Cloud SoD" constraintName="Access Approver vs Cloud Account Owner" status="Delegated" created="2026-10-01T11:00:00Z" leftBundles="Access Approver" rightBundles="Cloud Account Owner"><IdentityRef><Reference class="Identity" name="casey.lin"/></IdentityRef><Owner><Reference class="Identity" name="security.reviewers"/></Owner></PolicyViolation>
+  <PolicyViolation policyName="Finance SoD" constraintName="Purchase Requester vs Purchase Approver" status="Open" created="2026-10-20T16:45:00Z" leftBundles="Purchase Requester" rightBundles="Purchase Approver"><IdentityRef><Reference class="Identity" name="jamie.chen"/></IdentityRef><Owner><Reference class="Identity" name="finance.compliance"/></Owner></PolicyViolation>
+  <PolicyViolation policyName="Finance SoD" constraintName="Accounts Payable Clerk vs Treasury Approver" status="Open" created="2026-11-28T07:20:00Z" leftBundles="Accounts Payable Clerk" rightBundles="Treasury Approver"><IdentityRef><Reference class="Identity" name="morgan.reyes"/></IdentityRef><Owner><Reference class="Identity" name="finance.compliance"/></Owner></PolicyViolation>
+  <PolicyViolation policyName="HR SoD" constraintName="Payroll Admin vs HR Records Edit" status="Mitigated" created="2026-08-11T13:00:00Z" allowedUntil="2027-03-31" leftBundles="Payroll Administrator" rightBundles="HR Records Editor"><IdentityRef><Reference class="Identity" name="priya.nair"/></IdentityRef><Owner><Reference class="Identity" name="hr.compliance"/></Owner><Attributes><Map><entry key="comments" value="Backup payroll processor; dual sign-off on every run."/></Map></Attributes></PolicyViolation>
+  <PolicyViolation policyName="Cloud SoD" constraintName="Code Deploy vs Production Admin" status="Remediated" created="2026-09-02T10:00:00Z" leftBundles="Release Engineer" rightBundles="Production Administrator"><IdentityRef><Reference class="Identity" name="taylor.brooks"/></IdentityRef><Owner><Reference class="Identity" name="cloud.security"/></Owner></PolicyViolation>
+</sailpoint></script>
+<script>
+  const THEME_KEY = 'iiq-toolkit.theme', THEME_DEFAULT = 'dark';
+  const themeBtns = document.querySelectorAll('#themeSw button');
+  function setTheme(t) {
+    const r = document.documentElement; r.classList.remove('light', 'dark'); r.classList.add(t);
+    themeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === t)));
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#fafafa' : '#060606');
+  }
+  setTheme(document.documentElement.classList.contains('light') ? 'light' : THEME_DEFAULT);
+  themeBtns.forEach(b => b.addEventListener('click', () => { setTheme(b.dataset.theme); try { localStorage.setItem(THEME_KEY, b.dataset.theme); } catch (e) {} }));
+
+  // --- the check -------------------------------------------------------------------------
+  const DEMO_NOW = Date.parse('2026-12-07T09:00:00Z');  // the demo's clock
+  const DAY = 864e5;
+  const FLAGS = ['lapsed', 'expiring', 'open > 90 days', 'no end date', 'open 30–90 days', 'delegated', 'open', 'allowed'];
+  const LEVEL = { lapsed: 'bad', expiring: 'warn', 'open > 90 days': 'bad', 'no end date': 'warn',
+    'open 30–90 days': 'warn', delegated: 'warn', open: 'ok', allowed: 'ok' };
+  const STEP = {
+    lapsed: 'The exception has ended. Confirm the next identity refresh reopened the violation, then renew it with a new end date or remove one side of the conflict.',
+    expiring: 'Ask the owner now whether to renew the exception or remediate before it lapses.',
+    'open > 90 days': 'Open for over three months. Remediate it, or allow it with a justification and an end date.',
+    'no end date': 'Allowed with no end date. Set one so the exception comes back for review.',
+    'open 30–90 days': 'Decide it before it ages into an audit finding: remediate, or allow with an end date.',
+    delegated: 'Waiting on the delegate. Chase them, or take the decision back.',
+    open: 'New. Decide it in the next review.',
+    allowed: 'Allowed until its end date. Nothing to do yet.',
+  };
+  // IdentityIQ calls an allowed exception "Mitigated"; accept "Allowed" too.
+  const STATUS = { open: 'Open', mitigated: 'Allowed', allowed: 'Allowed', delegated: 'Delegated', remediated: 'Remediated', complete: 'Remediated' };
+
+  const kids = (el, tag) => [...el.children].filter(c => c.tagName === tag);
+  const ref = (el, tag) => (kids(el, tag).flatMap(c => kids(c, 'Reference'))[0]?.getAttribute('name')) || '';
+  function attr(el, ...keys) {
+    for (const key of keys) {
+      if (el.hasAttribute(key)) return el.getAttribute(key);
+      for (const a of kids(el, 'Attributes')) for (const m of kids(a, 'Map')) for (const e of kids(m, 'entry'))
+        if (e.getAttribute('key') === key) return e.getAttribute('value') ?? e.textContent.trim();
+    }
+    return '';
+  }
+  const when = v => !v ? NaN : /^\d+$/.test(v) ? Number(v) : Date.parse(v);
+
+  // Read an `iiq console` export. Refuse any document that declares an entity, as the CLI does.
+  function parseExport(text) {
+    if (/<!ENTITY/i.test(text)) throw new Error('refusing an XML document that declares entities.');
+    const doc = new DOMParser().parseFromString(text, 'application/xml');
+    if (doc.querySelector('parsererror')) throw new Error('this is not valid XML.');
+    const els = [...doc.getElementsByTagName('PolicyViolation')];
+    if (!els.length) throw new Error('no PolicyViolation objects in it. Export them with iiq console (see below).');
+    return els.map(v => {
+      const raw = attr(v, 'status') || 'Open';
+      return {
+        identity: ref(v, 'IdentityRef') || ref(v, 'Identity') || attr(v, 'identityName') || '(no identity)',
+        owner: ref(v, 'Owner'),
+        policy: attr(v, 'policyName') || 'Unknown policy',
+        rule: attr(v, 'constraintName', 'name'),
+        status: STATUS[raw.toLowerCase()] || raw,
+        created: when(attr(v, 'created')),
+        until: when(attr(v, 'allowedUntil', 'expiration')),
+        comments: attr(v, 'comments'),
+        sideA: attr(v, 'leftBundles'), sideB: attr(v, 'rightBundles'),
+      };
+    });
+  }
+
+  function judge(v, now, soonDays) {
+    const age = Number.isNaN(v.created) ? null : (now - v.created) / DAY;
+    const left = Number.isNaN(v.until) ? null : (v.until - now) / DAY;
+    let flag;
+    if (v.status === 'Allowed') flag = left === null ? 'no end date' : left < 0 ? 'lapsed' : left <= soonDays ? 'expiring' : 'allowed';
+    else if (v.status === 'Delegated') flag = 'delegated';
+    else flag = age === null || age < 30 ? 'open' : age > 90 ? 'open > 90 days' : 'open 30–90 days';
+    return { ...v, age, left, flag, step: STEP[flag] };
+  }
+
+  const days = n => n === null ? '—' : `${Math.round(Math.abs(n))} day${Math.round(Math.abs(n)) === 1 ? '' : 's'}`;
+
+  // --- the page ---------------------------------------------------------------------------
+  const state = { data: [], now: DEMO_NOW, judged: [] };
+  const $ = id => document.getElementById(id);
+  const fmt = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  const dateOnly = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeZone: 'UTC' });
+
+  function cell(tag, text, cls, label) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    if (cls) el.className = cls;
+    if (label) el.dataset.label = label;
+    return el;
+  }
+
+  function fillSelect(id, values, allLabel) {
+    const sel = $(id), keep = sel.value;
+    sel.replaceChildren(new Option(allLabel, ''), ...values.map(v => new Option(v, v)));
+    sel.value = values.includes(keep) ? keep : '';
+  }
+
+  function render() {
+    const soonDays = Math.min(365, Math.max(1, Number($('soon').value) || 14));
+    const live = state.data.filter(v => v.status !== 'Remediated').map(v => judge(v, state.now, soonDays));
+    live.sort((a, b) => FLAGS.indexOf(a.flag) - FLAGS.indexOf(b.flag) || (a.left ?? 0) - (b.left ?? 0) || (b.age ?? 0) - (a.age ?? 0));
+    state.judged = live;
+
+    const count = f => live.filter(v => v.flag === f).length;
+    const open = live.filter(v => v.status === 'Open');
+    const oldest = open.reduce((m, v) => Math.max(m, v.age ?? 0), 0);
+    const kpis = [
+      ['Open', String(open.length), '', `${state.data.length - live.length} remediated, not listed`],
+      ['Allowed', String(live.filter(v => v.status === 'Allowed').length), '', 'exceptions in force or lapsed'],
+      ['Lapsed', String(count('lapsed')), count('lapsed') ? 'bad' : 'ok', 'end date passed'],
+      ['Expiring', String(count('expiring')), count('expiring') ? 'warn' : 'ok', `within ${soonDays} days`],
+      ['No end date', String(count('no end date')), count('no end date') ? 'warn' : 'ok', 'allowed indefinitely'],
+      ['Oldest open', open.length ? days(oldest) : '—', oldest > 90 ? 'bad' : oldest > 30 ? 'warn' : 'ok', ''],
+    ];
+    $('kpis').replaceChildren(...kpis.map(([l, n, c, s]) => {
+      const k = cell('div', '', 'kpi ' + c);
+      k.append(cell('div', n, 'n'), cell('div', l, 'l'));
+      if (s) k.append(cell('div', s, 's'));
+      return k;
+    }));
+
+    fillSelect('policy', [...new Set(live.map(v => v.policy))].sort(), 'All policies');
+    fillSelect('flag', FLAGS.filter(f => live.some(v => v.flag === f)), 'All flags');
+    const policy = $('policy').value, flag = $('flag').value;
+    const shown = live.filter(v => (!policy || v.policy === policy) && (!flag || v.flag === flag));
+
+    const body = $('rows');
+    if (!shown.length) {
+      const tr = document.createElement('tr');
+      const td = cell('td', live.length ? 'Nothing matches these filters.' : 'Every violation in the export is remediated.', 'empty');
+      td.colSpan = 7; tr.append(td); body.replaceChildren(tr); return;
+    }
+    body.replaceChildren(...shown.map(v => {
+      const tr = document.createElement('tr');
+      const th = cell('th', v.identity); th.scope = 'row';
+      const fl = cell('td', '', '', 'Flag'); fl.append(cell('span', v.flag, 'badge ' + LEVEL[v.flag]));
+      const ends = v.left === null ? (v.status === 'Allowed' ? 'never' : '—')
+        : `${dateOnly.format(v.until)} (${v.left < 0 ? days(v.left) + ' ago' : 'in ' + days(v.left)})`;
+      const det = document.createElement('details');
+      det.append(cell('summary', v.rule || '(no rule name)'));
+      const dl = document.createElement('dl');
+      [['Conflict', v.sideA || v.sideB ? `${v.sideA || '?'} vs ${v.sideB || '?'}` : '—'], ['Owner', v.owner || '—'],
+       ['Detected', Number.isNaN(v.created) ? 'unknown' : dateOnly.format(v.created)], ['Comment', v.comments || '—']]
+        .forEach(([k, val]) => dl.append(cell('dt', k), cell('dd', val)));
+      det.append(dl, cell('p', v.step, 'step'));
+      const msg = cell('td', '', 'msg', 'Details'); msg.append(det);
+      tr.append(th, fl, cell('td', v.policy, '', 'Policy'), cell('td', v.status, '', 'Status'),
+        cell('td', days(v.age), 'when', 'Age'), cell('td', ends, 'when', 'Exception ends'), msg);
+      return tr;
+    }));
+  }
+
+  function csv() {
+    const esc = v => { const s = String(v ?? ''); return /^[=+\-@\t\r]/.test(s) ? `"'${s.replace(/"/g, '""')}"` : `"${s.replace(/"/g, '""')}"`; };
+    const iso = t => Number.isNaN(t) ? '' : new Date(t).toISOString().slice(0, 10);
+    const head = ['flag', 'identity', 'policy', 'rule', 'status', 'detected', 'age_days', 'exception_ends', 'days_left', 'owner', 'conflict', 'comment', 'next_step'];
+    const lines = state.judged.map(v => [v.flag, v.identity, v.policy, v.rule, v.status, iso(v.created),
+      v.age === null ? '' : Math.round(v.age), iso(v.until), v.left === null ? '' : Math.round(v.left), v.owner,
+      v.sideA || v.sideB ? `${v.sideA} vs ${v.sideB}` : '', v.comments, v.step].map(esc).join(','));
+    const url = URL.createObjectURL(new Blob([[head.join(','), ...lines].join('\r\n') + '\r\n'], { type: 'text/csv' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'sod-exceptions.csv' });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+
+  function load(text, now, label, isDemo) {
+    const data = parseExport(text);  // throws on a file of the wrong shape
+    Object.assign(state, { data, now });
+    $('source').replaceChildren('Source: ', cell('b', label), ` · judged as of ${fmt.format(now)}`);
+    $('demoBtn').hidden = isDemo;
+    $('error').hidden = true;
+    $('policy').value = ''; $('flag').value = '';
+    render();
+  }
+
+  function loadDemo() {
+    load($('demo').textContent, DEMO_NOW, 'fictional demo estate', true);
+  }
+
+  $('file').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      load(await file.text(), Date.now(), file.name, false);
+    } catch (err) {
+      $('error').textContent = `Couldn't read ${file.name}: ${err.message}`;
+      $('error').hidden = false;
+    }
+    e.target.value = '';
+  });
+  $('openBtn').addEventListener('click', () => $('file').click());
+  $('demoBtn').addEventListener('click', loadDemo);
+  $('csvBtn').addEventListener('click', csv);
+  $('soon').addEventListener('input', render);
+  $('policy').addEventListener('change', render);
+  $('flag').addEventListener('change', render);
+  loadDemo();
+</script>
+</body>
+</html>

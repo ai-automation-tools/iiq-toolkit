@@ -50,7 +50,7 @@ yourself. Nothing is ever written back.
 
 ## 🧰 The tools
 
-Nine work today. Each comes with a fictional demo that plants the problem it catches; the guide
+Ten work today. Each comes with a fictional demo that plants the problem it catches; the guide
 has the export command, every option, and what the tool can't see.
 
 | Tool | Catches | Reads | Links |
@@ -64,8 +64,9 @@ has the export command, every option, and what the tool can't see.
 | Provisioning recovery | Failed, retrying and stuck provisioning grouped by cause, with leavers whose access may still be live first | Console export, in the browser | [Guide](docs/tools/provisioning-recovery.md) · [Source](site/tools/provisioning-recovery/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/provisioning-recovery/) |
 | Joiner readiness | Joiners starting this week who lack an account their roles call for, with the failure, work item or missing joiner event behind each gap | Console export, in the browser | [Guide](docs/tools/joiner-readiness.md) · [Source](site/tools/joiner-readiness/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/joiner-readiness/) |
 | SoD exceptions | Allowed policy exceptions that lapsed, expire soon or have no end date, and violations left open for months | Console export, in the browser | [Guide](docs/tools/sod-exceptions.md) · [Source](site/tools/sod-exceptions/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/sod-exceptions/) |
+| Workflow case x-ray | Workflow cases stalled with nobody to wait on, approvals overdue, and cases that ended in an error, each laid out by its steps | Console export, in the browser | [Guide](docs/tools/workflow-case-xray.md) · [Source](site/tools/workflow-case-xray/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/workflow-case-xray/) |
 
-**Next up:** `workflow-case-xray`, `request-status` and 12 more browser tools, reports and
+**Next up:** `request-status`, `role-overlap` and 11 more browser tools, reports and
 integration designs, one at a time. The [roadmap](docs/ROADMAP.md) has the order.
 
 ## 🚀 Getting started

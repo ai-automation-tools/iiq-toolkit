@@ -87,6 +87,21 @@ class SiteTest(unittest.TestCase):
         self.assertTrue(any(e < today for e in ends), "no lapsed exception in the demo")
         self.assertTrue(any(today <= e <= "2026-12-21" for e in ends), "no exception expiring soon")
 
+    def test_workflow_case_xray_demo_plants_a_stalled_case(self) -> None:
+        page = (SITE / "tools" / "workflow-case-xray" / "index.html").read_text(encoding="utf-8")
+        demo = re.search(r'<script type="application/xml" id="demo">(.*?)</script>', page, re.S)
+        self.assertIsNotNone(demo)
+        root = xmlexport.parse_bytes(demo[1].encode(), "demo")
+        waited_on = {w.find("WorkflowCaseRef/Reference").get("name")
+                     for w in root.findall("WorkItem")}
+        stalled = [c for c in root.findall("WorkflowCase")
+                   if c.get("complete") != "true" and c.get("name") not in waited_on
+                   and c.get("modified", "") < "2026-12-07T01:00:00Z"]
+        self.assertEqual([c.get("name") for c in stalled], ["Joiner avery.kim"])
+        failed = [c.get("name") for c in root.findall("WorkflowCase")
+                  if c.get("completionStatus") == "Error"]
+        self.assertEqual(failed, ["Leaver blake.ortiz"])
+
     def test_pages_load_nothing_from_other_sites(self) -> None:
         for page in SITE.rglob("*.html"):
             text = page.read_text(encoding="utf-8")

@@ -76,8 +76,31 @@ with the tool's home in the same PR.
 ## Done means
 
 The item's tool or doc exists, `Verify` passes, the README tool table (with its Guide, Source
-and Demo links), its guide in `docs/tools/` and the ledger row say so, the roadmap item is ticked with ` — done YYYY-MM-DD: <what landed>` and `docs/CHANGELOG.md`
+and Demo links), its guide page on the docs site and the ledger row say so, the roadmap item is ticked with ` — done YYYY-MM-DD: <what landed>` and `docs/CHANGELOG.md`
 has the matching line, all in one PR.
+
+## Docs site
+
+The user docs (one guide per tool, the shared flags and settings) live at
+`https://iiq-toolkit.ai-automation-tools.dev/docs/`, in the `iiq-toolkit-site` repo's `docs/` (clone:
+`..\iiq-toolkit-site`). Setup (install, `.env`) stays in the README. Never keep a guide in this repo.
+
+**A change needs a docs update when** a tool or browser page is added, or its behaviour, flags,
+rules, severities or output change; a bug the docs describe, work around or list as a limit is
+fixed; a setting, `.env` variable, command or flag is added, renamed or removed; or the
+security model changes. Refactors, tests and changes no user can notice need none.
+
+**Page map** (`docs/<page>.html`): `shared-options` the shared flags, REST settings and exit
+codes; `catalog-lint`, `orphans`, `role-integrity`, `mover-residue`, `stuck-tasks` one page per
+CLI tool; `aggregation-freshness`, `provisioning-recovery`, `joiner-readiness`, `sod-exceptions`,
+`workflow-case-xray` one page per browser tool. A new tool gets a page, a sidebar entry in every
+page, the pagers of its neighbours and a card on `docs/index.html` (the site's `AGENTS.md` has the
+rule).
+
+**How:** edit the HTML in a worktree of the site repo on a branch with exactly this PR's branch
+name, open the site PR, link the two PRs both ways; the org PR sweep merges the site PR first. Every
+PR body has a `Docs site:` line: the site PR's link, or `no change` and why. Links from the app, the
+README and the tool help to a guide point at the page, never a file in this repo.
 
 ## Won't
 

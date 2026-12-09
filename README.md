@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/tools/README.md"><strong>Tool guides »</strong></a>
+  <a href="https://iiq-toolkit.ai-automation-tools.dev/docs/"><strong>Tool guides »</strong></a>
 </p>
 
 <p align="center">
@@ -55,16 +55,16 @@ has the export command, every option, and what the tool can't see.
 
 | Tool | Catches | Reads | Links |
 |:---|:---|:---|:---|
-| `iiqt catalog-lint` | Requestable entitlements and roles with no description, cryptic names, missing or inactive owners, unclassified privileged entries, duplicates, entries nobody holds | Console export | [Guide](docs/tools/catalog-lint.md) · [Source](iiq_toolkit/tools/catalog_lint.py) · [Demo output](https://iiq-toolkit-demo.ai-automation-tools.dev/#tools) |
-| `iiqt orphans` | Active accounts on leavers, and accounts never correlated to an identity | Console export, SCIM 2.0 | [Guide](docs/tools/orphans.md) · [Source](iiq_toolkit/tools/orphans.py) · [Demo output](https://iiq-toolkit-demo.ai-automation-tools.dev/#tools) |
-| `iiqt role-integrity` | Roles whose profiles name entitlements that no longer exist, or inherit a role that is gone | Console export | [Guide](docs/tools/role-integrity.md) · [Source](iiq_toolkit/tools/role_integrity.py) · [Demo output](https://iiq-toolkit-demo.ai-automation-tools.dev/#tools) |
-| `iiqt mover-residue` | Access a mover kept from their old job that their new department's peers don't hold | Console export | [Guide](docs/tools/mover-residue.md) · [Source](iiq_toolkit/tools/mover_residue.py) · [Demo output](https://iiq-toolkit-demo.ai-automation-tools.dev/#tools) |
-| `iiqt stuck-tasks` | Task results stuck in Pending that will cancel (or duplicate) the next scheduled run | Console export, SCIM 2.0 | [Guide](docs/tools/stuck-tasks.md) · [Source](iiq_toolkit/tools/stuck_tasks.py) · [Demo output](https://iiq-toolkit-demo.ai-automation-tools.dev/#tools) |
-| Aggregation freshness | Applications whose aggregation is stale, failing or finishing with warnings | Saved SCIM task results, in the browser | [Guide](docs/tools/aggregation-freshness.md) · [Source](site/tools/aggregation-freshness/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/aggregation-freshness/) |
-| Provisioning recovery | Failed, retrying and stuck provisioning grouped by cause, with leavers whose access may still be live first | Console export, in the browser | [Guide](docs/tools/provisioning-recovery.md) · [Source](site/tools/provisioning-recovery/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/provisioning-recovery/) |
-| Joiner readiness | Joiners starting this week who lack an account their roles call for, with the failure, work item or missing joiner event behind each gap | Console export, in the browser | [Guide](docs/tools/joiner-readiness.md) · [Source](site/tools/joiner-readiness/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/joiner-readiness/) |
-| SoD exceptions | Allowed policy exceptions that lapsed, expire soon or have no end date, and violations left open for months | Console export, in the browser | [Guide](docs/tools/sod-exceptions.md) · [Source](site/tools/sod-exceptions/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/sod-exceptions/) |
-| Workflow case x-ray | Workflow cases stalled with nobody to wait on, approvals overdue, and cases that ended in an error, each laid out by its steps | Console export, in the browser | [Guide](docs/tools/workflow-case-xray.md) · [Source](site/tools/workflow-case-xray/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/workflow-case-xray/) |
+| `iiqt catalog-lint` | Requestable entitlements and roles with no description, cryptic names, missing or inactive owners, unclassified privileged entries, duplicates, entries nobody holds | Console export | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/catalog-lint.html) · [Source](iiq_toolkit/tools/catalog_lint.py) · [Demo output](https://iiq-toolkit-demo.ai-automation-tools.dev/#tools) |
+| `iiqt orphans` | Active accounts on leavers, and accounts never correlated to an identity | Console export, SCIM 2.0 | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/orphans.html) · [Source](iiq_toolkit/tools/orphans.py) · [Demo output](https://iiq-toolkit-demo.ai-automation-tools.dev/#tools) |
+| `iiqt role-integrity` | Roles whose profiles name entitlements that no longer exist, or inherit a role that is gone | Console export | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/role-integrity.html) · [Source](iiq_toolkit/tools/role_integrity.py) · [Demo output](https://iiq-toolkit-demo.ai-automation-tools.dev/#tools) |
+| `iiqt mover-residue` | Access a mover kept from their old job that their new department's peers don't hold | Console export | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/mover-residue.html) · [Source](iiq_toolkit/tools/mover_residue.py) · [Demo output](https://iiq-toolkit-demo.ai-automation-tools.dev/#tools) |
+| `iiqt stuck-tasks` | Task results stuck in Pending that will cancel (or duplicate) the next scheduled run | Console export, SCIM 2.0 | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/stuck-tasks.html) · [Source](iiq_toolkit/tools/stuck_tasks.py) · [Demo output](https://iiq-toolkit-demo.ai-automation-tools.dev/#tools) |
+| Aggregation freshness | Applications whose aggregation is stale, failing or finishing with warnings | Saved SCIM task results, in the browser | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/aggregation-freshness.html) · [Source](site/tools/aggregation-freshness/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/aggregation-freshness/) |
+| Provisioning recovery | Failed, retrying and stuck provisioning grouped by cause, with leavers whose access may still be live first | Console export, in the browser | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/provisioning-recovery.html) · [Source](site/tools/provisioning-recovery/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/provisioning-recovery/) |
+| Joiner readiness | Joiners starting this week who lack an account their roles call for, with the failure, work item or missing joiner event behind each gap | Console export, in the browser | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/joiner-readiness.html) · [Source](site/tools/joiner-readiness/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/joiner-readiness/) |
+| SoD exceptions | Allowed policy exceptions that lapsed, expire soon or have no end date, and violations left open for months | Console export, in the browser | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/sod-exceptions.html) · [Source](site/tools/sod-exceptions/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/sod-exceptions/) |
+| Workflow case x-ray | Workflow cases stalled with nobody to wait on, approvals overdue, and cases that ended in an error, each laid out by its steps | Console export, in the browser | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/workflow-case-xray.html) · [Source](site/tools/workflow-case-xray/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/workflow-case-xray/) |
 
 **Next up:** `request-status`, `role-overlap` and 11 more browser tools, reports and
 integration designs, one at a time. The [roadmap](docs/ROADMAP.md) has the order.
@@ -90,8 +90,8 @@ iiqt orphans --source rest                # SCIM 2.0, GET only; settings in .env
 ```
 
 Every CLI tool takes `--source demo|xml|rest`, `--json` or `--csv`, and `--fail-on` for its exit
-code: see [shared flags](docs/tools/README.md#shared-flags) and the
-[`--source rest` settings](docs/tools/README.md#settings-for---source-rest).
+code: see [shared flags](https://iiq-toolkit.ai-automation-tools.dev/docs/shared-options.html#flags) and the
+[`--source rest` settings](https://iiq-toolkit.ai-automation-tools.dev/docs/shared-options.html#settings-for---source-rest).
 
 ## 🗂️ Where things live
 

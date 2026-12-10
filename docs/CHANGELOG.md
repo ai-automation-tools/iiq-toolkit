@@ -22,6 +22,7 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 - Provisioning recovery, the second browser tool: opens a console export of provisioning transactions and lists every one that isn't `Success`, ranked leaver, past SLA, failed, retrying, pending, with a cause guessed from the failure message, a suggested next step, totals, filters and a CSV download. Read-only: the original idea's retry and abandon actions are dropped. The demo plants a connector outage and two leavers. *Next slices*
 
 **Docs**
+- The upstream worklist now records that IdentityIQ 9.0 documents OAuth 2.0 client-credentials API authentication next to HTTP Basic, and that Python 3.10 is end of life (roadmap item to raise the floor). *Next slices*
 - The user docs moved to `https://iiq-toolkit.ai-automation-tools.dev/docs/`: an intro, the shared options and one guide per tool, with a Docs link on the homepage. The repo's `docs/tools/` is gone, every link points at the pages, and `AGENTS.md` has a *Docs site* section with the page map. *Next slices*
 - Docs brought up to date with the five browser tools: CONTRIBUTING and the porting contract say how a browser tool is built and tested, the spec says browser tools read console exports, the roadmap's status note is current, and its open browser items say "export" instead of "JSON export".
 - `CONTRIBUTING.md`: how to run the checks, the six steps of adding a tool, the porting contract and the vendor rules. *Publish and promote*

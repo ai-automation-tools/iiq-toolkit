@@ -1,0 +1,104 @@
+{
+  "$comment": "Every tool in the toolkit, in the order the homepage shows them. The demo deploy publishes this file and the homepage draws its tool cards from it. docs is a page under the site's /docs/, demo a path on the demo host, source a path in this repo. tests/test_tools_manifest.py keeps it matched to the code and the README.",
+  "tools": [
+    {
+      "id": "catalog-lint",
+      "name": "iiqt catalog-lint",
+      "kind": "CLI",
+      "summary": "Requestable entitlements and roles with no description, cryptic names, missing or inactive owners, privileged entries with no classification, duplicate names, or entries nobody holds.",
+      "docs": "catalog-lint.html",
+      "demo": "#tools",
+      "source": "iiq_toolkit/tools/catalog_lint.py"
+    },
+    {
+      "id": "orphans",
+      "name": "iiqt orphans",
+      "kind": "CLI",
+      "summary": "Accounts still active on leavers, and accounts that never correlated to an identity.",
+      "docs": "orphans.html",
+      "demo": "#tools",
+      "source": "iiq_toolkit/tools/orphans.py"
+    },
+    {
+      "id": "role-integrity",
+      "name": "iiqt role-integrity",
+      "kind": "CLI",
+      "summary": "Roles whose profile constraints name entitlements that no longer exist, and roles that inherit a role that is gone.",
+      "docs": "role-integrity.html",
+      "demo": "#tools",
+      "source": "iiq_toolkit/tools/role_integrity.py"
+    },
+    {
+      "id": "mover-residue",
+      "name": "iiqt mover-residue",
+      "kind": "CLI",
+      "summary": "Access a mover kept from their old job that few peers in the new department hold. It prints a list for review and revokes nothing.",
+      "docs": "mover-residue.html",
+      "demo": "#tools",
+      "source": "iiq_toolkit/tools/mover_residue.py"
+    },
+    {
+      "id": "stuck-tasks",
+      "name": "iiqt stuck-tasks",
+      "kind": "CLI",
+      "summary": "Task results stuck in Pending that will cancel the next scheduled run when the task doesn't allow concurrency. It terminates nothing.",
+      "docs": "stuck-tasks.html",
+      "demo": "#tools",
+      "source": "iiq_toolkit/tools/stuck_tasks.py"
+    },
+    {
+      "id": "aggregation-freshness",
+      "name": "Aggregation freshness",
+      "kind": "Browser",
+      "summary": "Applications whose aggregation is stale, failing or finishing with warnings. Open a saved task-results response in the browser.",
+      "docs": "aggregation-freshness.html",
+      "demo": "tools/aggregation-freshness/",
+      "source": "site/tools/aggregation-freshness/index.html"
+    },
+    {
+      "id": "provisioning-recovery",
+      "name": "Provisioning recovery",
+      "kind": "Browser",
+      "summary": "Failed, retrying and stuck provisioning grouped by cause and ranked by age, with leavers whose access may still be live at the top.",
+      "docs": "provisioning-recovery.html",
+      "demo": "tools/provisioning-recovery/",
+      "source": "site/tools/provisioning-recovery/index.html"
+    },
+    {
+      "id": "joiner-readiness",
+      "name": "Joiner readiness",
+      "kind": "Browser",
+      "summary": "Joiners starting this week who lack an account their roles call for, with the failure, work item or missing joiner event behind each gap.",
+      "docs": "joiner-readiness.html",
+      "demo": "tools/joiner-readiness/",
+      "source": "site/tools/joiner-readiness/index.html"
+    },
+    {
+      "id": "sod-exceptions",
+      "name": "SoD exceptions",
+      "kind": "Browser",
+      "summary": "Allowed policy exceptions that lapsed, expire soon or have no end date, and violations left open for months.",
+      "docs": "sod-exceptions.html",
+      "demo": "tools/sod-exceptions/",
+      "source": "site/tools/sod-exceptions/index.html"
+    },
+    {
+      "id": "workflow-case-xray",
+      "name": "Workflow case x-ray",
+      "kind": "Browser",
+      "summary": "Workflow cases stalled with nobody to wait on, approvals overdue, and cases that ended in an error, each laid out by its steps.",
+      "docs": "workflow-case-xray.html",
+      "demo": "tools/workflow-case-xray/",
+      "source": "site/tools/workflow-case-xray/index.html"
+    },
+    {
+      "id": "request-status",
+      "name": "Request status decoder",
+      "kind": "Browser",
+      "summary": "Access requests decoded into done, in progress, false failure (verification timed out but the access is on the account) or needs escalation.",
+      "docs": "request-status.html",
+      "demo": "tools/request-status/",
+      "source": "site/tools/request-status/index.html"
+    }
+  ]
+}

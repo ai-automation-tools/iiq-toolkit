@@ -51,7 +51,7 @@ guess as product behavior.
 - `iiqt <tool> --source demo` (or the demo page) shows the planted problem on first run.
 - A test fires on the planted fixture and stays quiet on a clean one.
 - `--help` (CLI) or the page itself says what the tool checks and what it can't see.
-- The README tool table has its row, linking its guide, source and demo; its guide on the docs site (`docs/<tool>.html` in `iiq-toolkit-site`)
+- `tools.json` has its entry (the homepage's card comes from it), and the README tool table has its row, linking its guide, source and demo; its guide on the docs site (`docs/<tool>.html` in `iiq-toolkit-site`)
   says what it flags, the export it needs, its options and what it can't see; the ledger row
   says `ported` with the tool's home.
 - A CLI tool's demo output is on the demo hub (a card plus a `DEMO_RUNS` entry in

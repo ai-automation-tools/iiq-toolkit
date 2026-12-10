@@ -34,7 +34,8 @@ All three must pass before a PR. CI runs them on Ubuntu and Windows, Python 3.10
    calls; record a SCIM page instead. A browser tool gets a test in `tests/test_site.py` that
    parses its inline demo and checks the planted problem is there (the repo has no JS runner).
 4. **A guide**: a page in the `iiq-toolkit-site` repo (`docs/<tool>.html`, see the *Docs site* section of
-   `AGENTS.md`), and a row in the README tool table.
+   `AGENTS.md`), a row in the README tool table, and an entry in `tools.json`, which the
+   homepage draws its tool cards from (`tests/test_tools_manifest.py` checks all three).
 5. **The demo hub**: every tool gets a card in `site/index.html`. A CLI tool also gets an entry
    in `DEMO_RUNS` in `tests/test_site.py`; regenerate its output with
    `UPDATE_SITE=1 python -m unittest discover -s tests -p test_site.py`.

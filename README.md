@@ -65,8 +65,9 @@ has the export command, every option, and what the tool can't see.
 | Joiner readiness | Joiners starting this week who lack an account their roles call for, with the failure, work item or missing joiner event behind each gap | Console export, in the browser | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/joiner-readiness.html) · [Source](site/tools/joiner-readiness/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/joiner-readiness/) |
 | SoD exceptions | Allowed policy exceptions that lapsed, expire soon or have no end date, and violations left open for months | Console export, in the browser | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/sod-exceptions.html) · [Source](site/tools/sod-exceptions/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/sod-exceptions/) |
 | Workflow case x-ray | Workflow cases stalled with nobody to wait on, approvals overdue, and cases that ended in an error, each laid out by its steps | Console export, in the browser | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/workflow-case-xray.html) · [Source](site/tools/workflow-case-xray/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/workflow-case-xray/) |
+| Request status decoder | Access requests decoded into done, in progress, false failure (verification timed out but the access is on the account) or needs escalation | Console export, in the browser | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/request-status.html) · [Source](site/tools/request-status/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/request-status/) |
 
-**Next up:** `request-status`, `role-overlap` and 11 more browser tools, reports and
+**Next up:** `role-overlap` and 10 more browser tools, reports and
 integration designs, one at a time. The [roadmap](docs/ROADMAP.md) has the order.
 
 ## 🚀 Getting started

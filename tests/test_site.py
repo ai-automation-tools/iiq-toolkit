@@ -102,6 +102,26 @@ class SiteTest(unittest.TestCase):
                   if c.get("completionStatus") == "Error"]
         self.assertEqual(failed, ["Leaver blake.ortiz"])
 
+    def test_request_status_demo_plants_a_false_failure_and_a_real_one(self) -> None:
+        page = (SITE / "tools" / "request-status" / "index.html").read_text(encoding="utf-8")
+        demo = re.search(r'<script type="application/xml" id="demo">(.*?)</script>', page, re.S)
+        self.assertIsNotNone(demo)
+        root = xmlexport.parse_bytes(demo[1].encode(), "demo")
+        held = {}
+        for ident in root.findall("Identity"):
+            held[ident.get("name")] = {
+                v.get("value") or "".join(v.itertext()).strip()
+                for e in ident.iter("entry")
+                for v in ([e] if e.get("value") else e.iter("String"))}
+        terminated = [r for r in root.findall("IdentityRequest")
+                      if r.get("completionStatus") == "Completed Pending Verification"
+                      and r.get("executionStatus") == "Terminated"]
+        landed = [r.get("name") for r in terminated
+                  if r.find("IdentityRequestItem").get("value") in held[r.get("targetName")]]
+        missing = [r.get("name") for r in terminated if r.get("name") not in landed]
+        self.assertEqual(landed, ["0000001163"])
+        self.assertEqual(missing, ["0000001171"])
+
     def test_pages_load_nothing_from_other_sites(self) -> None:
         for page in SITE.rglob("*.html"):
             text = page.read_text(encoding="utf-8")

@@ -50,7 +50,7 @@ yourself. Nothing is ever written back.
 
 ## 🧰 The tools
 
-Ten work today. Each comes with a fictional demo that plants the problem it catches; the guide
+Each comes with a fictional demo that plants the problem it catches; the guide
 has the export command, every option, and what the tool can't see.
 
 | Tool | Catches | Reads | Links |
@@ -102,6 +102,7 @@ code: see [shared flags](https://iiq-toolkit.ai-automation-tools.dev/docs/shared
 | [`iiq_toolkit/sources/`](iiq_toolkit/sources/) | The shared input layer: demo, console-export and read-only SCIM sources |
 | [`iiq_toolkit/demo/`](iiq_toolkit/demo/) | The fictional exports each demo runs on |
 | [`site/`](site/) | The live demo: the hub and the browser tools under [`site/tools/`](site/tools/) |
+| [`tools.json`](tools.json) | Every tool, one entry each: the homepage draws its tool cards from it |
 | [`tests/`](tests/) | One test file per tool, fixtures in [`tests/fixtures/`](tests/fixtures/) |
 | [`docs/`](docs/README.md) | Tool guides, roadmap, changelog, porting contract, spec |
 

@@ -75,7 +75,8 @@ with the tool's home in the same PR.
 
 ## Done means
 
-The item's tool or doc exists, `Verify` passes, the README tool table (with its Guide, Source
+The item's tool or doc exists, `Verify` passes, its entry in `tools.json` (the homepage's tool
+cards come from it; `tests/test_tools_manifest.py` fails without it), the README tool table (with its Guide, Source
 and Demo links), its guide page on the docs site and the ledger row say so, the roadmap item is ticked with ` — done YYYY-MM-DD: <what landed>` and `docs/CHANGELOG.md`
 has the matching line, all in one PR.
 

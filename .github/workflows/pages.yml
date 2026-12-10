@@ -24,6 +24,7 @@ jobs:
       - name: Copy and stamp the site
         run: |
           cp -r site _site
+          cp tools.json _site/   # the homepage draws its tool cards from it
           find _site -name '*.html' -exec sed -i "s/__BUILD_SHA__/${GITHUB_SHA}/" {} +
           ! grep -rl "__BUILD_SHA__" _site
       - uses: actions/upload-pages-artifact@v3

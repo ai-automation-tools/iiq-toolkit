@@ -142,4 +142,8 @@ IdentityIQ documents for its customers. See [NOTICE.md](NOTICE.md).
 
 MIT. See [LICENSE](LICENSE).
 
+<p align="center">
+  <a href="https://iiq-toolkit.ai-automation-tools.dev/docs/">Docs</a> · <a href="docs/CHANGELOG.md">Changelog</a> · <a href="LICENSE">License</a>
+</p>
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>

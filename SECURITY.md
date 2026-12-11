@@ -6,7 +6,7 @@ anything back to IdentityIQ and without sending it anywhere, so we take reports 
 seriously.
 
 Run it only against IdentityIQ instances and exports you own or are authorized to review. The
-README's [Responsible use](README.md#responsible-use) section says what that means.
+README's [Responsible use](README.md#-responsible-use) section says what that means.
 
 ## Reporting a vulnerability
 

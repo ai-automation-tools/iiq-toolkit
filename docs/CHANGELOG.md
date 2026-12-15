@@ -18,6 +18,7 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 - Intake: 1 new idea folder(s) from the IAM Ideas library added to the ledger (`nhi-owner-succession`); 1 queued on the roadmap.
 
 **Added**
+- README *Related projects* links NHI Toolkit, the org's non-human-identity hub.
 - `iiqt cluster-map`: maps each service to the servers it runs on and flags servers whose heartbeat went stale, services with no live host (they run nowhere), services pinned to one server and host lists naming a server the export doesn't hold, from a console export of Server and ServiceDefinition objects. *Next slices*
 - `iiqt retention`: flags pruning settings in SystemConfiguration left at 0 or unset (that history is never removed) and those kept past `--max-days`, listing every setting with its value as a retention statement. It edits no configuration. *Next slices*
 - `iiqt partitioning`: flags account aggregations and identity refreshes averaging over `--hours` with partitioning off, naming the servers they ran on, from a console export of task definitions and results. It changes no task definition. *Next slices*

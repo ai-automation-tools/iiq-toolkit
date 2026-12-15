@@ -368,6 +368,128 @@ note: clear each stuck result from the Task Results page or the console after ch
         </details>
       </article>
       <article class="card">
+        <h3><code>iiqt cluster-map</code></h3>
+        <p>Which service runs on which server, from the servers&#x27; heartbeats. A service whose only host went quiet runs nowhere, and tasks or requests just stop being picked up; one pinned to a single server is one outage from the same.</p>
+        <div class="tags"><span class="tag on">CLI</span><span class="tag">console export</span></div>
+        <details class="more">
+          <summary>Demo output</summary>
+          <pre data-tool="cluster-map" tabindex="0">IIQ cluster map
+===============
+source: demo (fictional data)
+servers: 3
+live servers: 2
+services: 5
+as of: 2026-12-01 06:00 UTC
+findings: 4 (high 2, medium 1, low 1)
+note: iiq-app01 (live, heartbeat 1m ago): Task, Heartbeat, Request, FullText
+note: iiq-app02 (live, heartbeat 2m ago): Task, Heartbeat, Request
+note: iiq-app03 (stale, heartbeat 3.0h ago): Task, Heartbeat, ResourceEvent
+
+  service-down  1
+  stale-server  1
+  single-host   1
+  unknown-host  1
+
+[HIGH  ] service-down: ServiceDefinition &#x27;ResourceEvent&#x27; @ iiq-app03
+         No live host among iiq-app03: it runs nowhere.
+[HIGH  ] stale-server: Server &#x27;iiq-app03&#x27;
+         Not marked inactive, but last heartbeat 3.0h ago: it may be down.
+[MEDIUM] single-host: ServiceDefinition &#x27;FullText&#x27; @ iiq-app01
+         Only iiq-app01 runs it while 2 servers are live: losing that one server stops the service.
+[LOW   ] unknown-host: ServiceDefinition &#x27;Request&#x27; @ iiq-app09
+         Names a server the export doesn&#x27;t hold (renamed, removed, or not exported).
+</pre>
+        </details>
+      </article>
+      <article class="card">
+        <h3><code>iiqt retention</code></h3>
+        <p>Pruning settings left at zero or unset, so identity snapshots, task results or audit history are kept forever and the repository grows from go-live. Every setting is listed with its value, a retention statement you can hand to an auditor.</p>
+        <div class="tags"><span class="tag on">CLI</span><span class="tag">console export</span></div>
+        <details class="more">
+          <summary>Demo output</summary>
+          <pre data-tool="retention" tabindex="0">IIQ retention
+=============
+source: demo (fictional data)
+settings read: 8
+never pruned: 2
+findings: 3 (high 0, medium 2, low 1)
+note: identity snapshots (identitySnapshotMaxAge): 0, kept forever
+note: task results (taskResultMaxAge): 30 days
+note: certification archives (certificationArchiveMaxAge): 1825 days
+note: access requests (identityRequestMaxAge): 365 days
+note: syslog events (syslogMaxAge): 90 days
+note: provisioning transactions (provisioningTransactionLogMaxAge): 180 days
+note: audit events (auditMaxAge): not set, kept forever
+note: workItemArchiveMaxAge: 365 days
+note: pruning happens when the maintenance task runs; iiqt changed no configuration
+
+  never-pruned    2
+  long-retention  1
+
+[MEDIUM] never-pruned: Configuration &#x27;audit events&#x27; @ auditMaxAge
+         Not set: audit events are never pruned.
+[MEDIUM] never-pruned: Configuration &#x27;identity snapshots&#x27; @ identitySnapshotMaxAge
+         Set to 0: identity snapshots are never pruned.
+[LOW   ] long-retention: Configuration &#x27;certification archives&#x27; @ certificationArchiveMaxAge
+         Kept 1825 days, past the 1095-day threshold.
+</pre>
+        </details>
+      </article>
+      <article class="card">
+        <h3><code>iiqt partitioning</code></h3>
+        <p>Account aggregations and identity refreshes that average hours with partitioning off, so they run on one server however many the cluster has, and restart from the beginning if it is lost.</p>
+        <div class="tags"><span class="tag on">CLI</span><span class="tag">console export</span></div>
+        <details class="more">
+          <summary>Demo output</summary>
+          <pre data-tool="partitioning" tabindex="0">IIQ partitioning
+================
+source: demo (fictional data)
+aggregation and refresh definitions: 5
+partitioned: 1
+flagged: 2
+findings: 2 (high 1, medium 1, low 0)
+note: no average run length yet, not judged: Aggregate Ticketing
+note: try partitioning in a lower environment first and watch the target system and the database; iiqt changed no task definition
+
+  unpartitioned  2
+
+[HIGH  ] unpartitioned: TaskDefinition &#x27;Aggregate Legacy Mainframe&#x27; @ iiq-app03
+         An account aggregation averaging 5.0h with partitioning off: it runs on one server and restarts from the beginning if that server is lost.
+[MEDIUM] unpartitioned: TaskDefinition &#x27;Refresh Identity Cube&#x27; @ iiq-app01, iiq-app02
+         An identity refresh averaging 3.0h with partitioning off: it runs on one server and restarts from the beginning if that server is lost.
+</pre>
+        </details>
+      </article>
+      <article class="card">
+        <h3><code>iiqt owners</code></h3>
+        <p>Applications, roles, workgroups and policies with no owner or an inactive one, where reviews and approvals quietly route to nobody, plus active people whose manager has left.</p>
+        <div class="tags"><span class="tag on">CLI</span><span class="tag">console export</span></div>
+        <details class="more">
+          <summary>Demo output</summary>
+          <pre data-tool="owners" tabindex="0">IIQ owners
+==========
+source: demo (fictional data)
+objects checked: 7
+identities: 4
+workgroups: 1
+findings: 3 (high 1, medium 1, low 1)
+note: 1 owner or manager not in the export, not judged: alex.romero
+note: reassign each one in IdentityIQ after checking with its team; iiqt reassigned nothing
+
+  inactive-owner    1
+  no-owner          1
+  inactive-manager  1
+
+[HIGH  ] inactive-owner: Application &#x27;Finance ERP&#x27; @ jordan.price
+         Owned by &#x27;jordan.price&#x27;, who is inactive: its reviews and approvals route to a leaver.
+[MEDIUM] no-owner: Bundle &#x27;Treasury Analyst&#x27;
+         No owner: its reviews and approvals have nobody to go to.
+[LOW   ] inactive-manager: Identity &#x27;casey.nguyen&#x27; @ jordan.price
+         Active, but their manager &#x27;jordan.price&#x27; is inactive: manager reviews and approvals have no one.
+</pre>
+        </details>
+      </article>
+      <article class="card">
         <h3>Aggregation freshness</h3>
         <p>Applications whose account aggregation is stale, failing or finishing with warnings, from the task results IdentityIQ already keeps. The demo opens with one application that quietly stopped aggregating.</p>
         <div class="tags"><span class="tag on">Browser</span><span class="tag">SCIM task results</span></div>

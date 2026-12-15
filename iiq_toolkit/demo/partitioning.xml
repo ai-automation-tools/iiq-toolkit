@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!--
+  Fictional demo data for `iiqt partitioning`. Every name and host is made up. Shaped like an
+  `iiq console` export of TaskDefinition and TaskResult objects. Planted: the nightly identity
+  refresh averages three hours unpartitioned, and the legacy mainframe aggregation five.
+  Clean: the finance aggregation is long but partitioned, the directory delta is short, a
+  report is neither an aggregation nor a refresh, and the new ticketing aggregation has no
+  average yet.
+-->
+<sailpoint>
+  <TaskDefinition name="Refresh Identity Cube" type="Identity" runLengthAverage="10800"/>
+  <TaskDefinition name="Aggregate Legacy Mainframe" type="AccountAggregation" runLengthAverage="18000">
+    <Attributes><Map><entry key="enablePartitioning" value="false"/></Map></Attributes>
+  </TaskDefinition>
+  <TaskDefinition name="Aggregate Finance ERP (full)" type="AccountAggregation" runLengthAverage="16200">
+    <Attributes><Map><entry key="enablePartitioning" value="true"/></Map></Attributes>
+  </TaskDefinition>
+  <TaskDefinition name="Aggregate Directory (delta)" type="AccountAggregation" runLengthAverage="1080"/>
+  <TaskDefinition name="Aggregate Ticketing" type="AccountAggregation"/>
+  <TaskDefinition name="Access Review Export" type="Report" runLengthAverage="21600"/>
+  <TaskResult name="Refresh Identity Cube - 2026-11-30" host="iiq-app01"><Definition><Reference class="TaskDefinition" name="Refresh Identity Cube"/></Definition></TaskResult>
+  <TaskResult name="Refresh Identity Cube - 2026-11-29" host="iiq-app02"><Definition><Reference class="TaskDefinition" name="Refresh Identity Cube"/></Definition></TaskResult>
+  <TaskResult name="Aggregate Legacy Mainframe - 2026-11-30" host="iiq-app03"><Definition><Reference class="TaskDefinition" name="Aggregate Legacy Mainframe"/></Definition></TaskResult>
+</sailpoint>

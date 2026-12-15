@@ -47,6 +47,42 @@
       "source": "iiq_toolkit/tools/stuck_tasks.py"
     },
     {
+      "id": "cluster-map",
+      "name": "iiqt cluster-map",
+      "kind": "CLI",
+      "summary": "Which service runs on which server, flagging services pinned to one server, services whose only hosts stopped heartbeating, and stale servers.",
+      "docs": "cluster-map.html",
+      "demo": "#tools",
+      "source": "iiq_toolkit/tools/cluster_map.py"
+    },
+    {
+      "id": "retention",
+      "name": "iiqt retention",
+      "kind": "CLI",
+      "summary": "Pruning settings left at zero or unset, so identity snapshots, task results or audit history are never removed, with every setting listed as a retention statement.",
+      "docs": "retention.html",
+      "demo": "#tools",
+      "source": "iiq_toolkit/tools/retention.py"
+    },
+    {
+      "id": "partitioning",
+      "name": "iiqt partitioning",
+      "kind": "CLI",
+      "summary": "Account aggregations and identity refreshes that run for hours unpartitioned on a single server, and restart from scratch if it is lost.",
+      "docs": "partitioning.html",
+      "demo": "#tools",
+      "source": "iiq_toolkit/tools/partitioning.py"
+    },
+    {
+      "id": "owners",
+      "name": "iiqt owners",
+      "kind": "CLI",
+      "summary": "Applications, roles, workgroups and policies with no owner or an inactive one, and active people whose manager has left.",
+      "docs": "owners.html",
+      "demo": "#tools",
+      "source": "iiq_toolkit/tools/owners.py"
+    },
+    {
       "id": "aggregation-freshness",
       "name": "Aggregation freshness",
       "kind": "Browser",

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!--
+  Fictional demo data for `iiqt retention`. Shaped like an `iiq console` export of
+  Configuration objects. Planted: identity snapshot pruning is 0 and audit pruning isn't set,
+  so both are kept forever; certification archives are kept five years. Clean: the other
+  settings, and a work item archive setting read because its key ends in MaxAge.
+-->
+<sailpoint>
+  <Configuration name="ConnectorRegistry"/>
+  <Configuration name="SystemConfiguration">
+    <Attributes>
+      <Map>
+        <entry key="identitySnapshotMaxAge" value="0"/>
+        <entry key="taskResultMaxAge" value="30"/>
+        <entry key="certificationArchiveMaxAge" value="1825"/>
+        <entry key="identityRequestMaxAge" value="365"/>
+        <entry key="syslogMaxAge" value="90"/>
+        <entry key="provisioningTransactionLogMaxAge" value="180"/>
+        <entry key="workItemArchiveMaxAge" value="365"/>
+        <entry key="defaultLanguage" value="en_US"/>
+      </Map>
+    </Attributes>
+  </Configuration>
+</sailpoint>

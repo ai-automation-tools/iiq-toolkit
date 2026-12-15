@@ -92,8 +92,8 @@ fixed; a setting, `.env` variable, command or flag is added, renamed or removed;
 security model changes. Refactors, tests and changes no user can notice need none.
 
 **Page map** (`docs/<page>.html`): `shared-options` the shared flags, REST settings and exit
-codes; `catalog-lint`, `orphans`, `role-integrity`, `mover-residue`, `stuck-tasks` one page per
-CLI tool; `aggregation-freshness`, `provisioning-recovery`, `joiner-readiness`, `sod-exceptions`,
+codes; `catalog-lint`, `orphans`, `role-integrity`, `mover-residue`, `stuck-tasks`, `cluster-map`,
+`retention`, `partitioning`, `owners` one page per CLI tool; `aggregation-freshness`, `provisioning-recovery`, `joiner-readiness`, `sod-exceptions`,
 `workflow-case-xray`, `request-status` one page per browser tool. A new tool gets a page, a sidebar entry in every
 page, the pagers of its neighbours and a card on `docs/index.html` (the site's `AGENTS.md` has the
 rule).

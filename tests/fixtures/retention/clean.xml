@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional and clean: every pruning setting has a max age within three years. -->
+<Configuration name="SystemConfiguration">
+  <Attributes>
+    <Map>
+      <entry key="identitySnapshotMaxAge" value="365"/>
+      <entry key="taskResultMaxAge" value="30"/>
+      <entry key="certificationArchiveMaxAge" value="1095"/>
+      <entry key="identityRequestMaxAge" value="365"/>
+      <entry key="syslogMaxAge" value="90"/>
+      <entry key="provisioningTransactionLogMaxAge" value="180"/>
+      <entry key="auditMaxAge" value="730"/>
+    </Map>
+  </Attributes>
+</Configuration>

@@ -23,6 +23,10 @@ DEMO_RUNS = {
     "role-integrity": ["role-integrity", "--fail-on", "never"],
     "mover-residue": ["mover-residue", "--fail-on", "never"],
     "stuck-tasks": ["stuck-tasks", "--fail-on", "never"],
+    "cluster-map": ["cluster-map", "--fail-on", "never"],
+    "retention": ["retention", "--fail-on", "never"],
+    "partitioning": ["partitioning", "--fail-on", "never"],
+    "owners": ["owners", "--fail-on", "never"],
 }
 PRE = re.compile(r'(<pre data-tool="([a-z-]+)" tabindex="0">)(.*?)(</pre>)', re.S)
 ALLOWED_HOSTS = {"github.com", "ai-automation-tools.dev"}

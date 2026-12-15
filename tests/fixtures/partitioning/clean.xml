@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional and clean: the long refresh is partitioned and the aggregation is short. -->
+<sailpoint>
+  <TaskDefinition name="Refresh Identities" type="Identity" runLengthAverage="14400">
+    <Attributes><Map><entry key="enablePartitioning" value="true"/></Map></Attributes>
+  </TaskDefinition>
+  <TaskDefinition name="Aggregate Badge System" type="AccountAggregation" runLengthAverage="900"/>
+</sailpoint>

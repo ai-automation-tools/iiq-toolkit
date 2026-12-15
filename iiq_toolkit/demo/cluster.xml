@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!--
+  Fictional demo data for `iiqt cluster-map`, judged as of 2026-12-01 06:00 UTC. Every name
+  and host is made up. Shaped like an `iiq console` export of Server and ServiceDefinition
+  objects. Planted: iiq-app03 stopped heartbeating three hours ago and is the only host of
+  the resource event service, so that service runs nowhere; full-text indexing is pinned to
+  iiq-app01; the request service names iiq-app09, which isn't in the export. Clean: task
+  scheduling and the heartbeat service run on every server.
+-->
+<sailpoint>
+  <Server name="iiq-app01" heartbeat="2026-12-01T05:59:00Z"/>
+  <Server name="iiq-app02" heartbeat="2026-12-01T05:58:30Z"/>
+  <Server name="iiq-app03" heartbeat="2026-12-01T03:00:00Z"/>
+  <ServiceDefinition name="Task" hosts="global"/>
+  <ServiceDefinition name="Heartbeat"/>
+  <ServiceDefinition name="Request" hosts="iiq-app01,iiq-app02,iiq-app09"/>
+  <ServiceDefinition name="FullText" hosts="iiq-app01"/>
+  <ServiceDefinition name="ResourceEvent" hosts="iiq-app03"/>
+</sailpoint>

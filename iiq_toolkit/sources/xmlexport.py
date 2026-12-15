@@ -8,6 +8,7 @@ A genuine export never declares one.
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree.ElementTree import Element, TreeBuilder
 from xml.parsers import expat
@@ -82,3 +83,17 @@ def classifications(el: Element) -> list[str]:
 
 def is_true(value: str | None) -> bool:
     return (value or "").strip().lower() == "true"
+
+
+def parse_time(value: str | None) -> datetime | None:
+    """An export date, as epoch milliseconds or ISO 8601; naive times are UTC."""
+    text = (value or "").strip()
+    if not text:
+        return None
+    if text.isdigit():
+        return datetime.fromtimestamp(int(text) / 1000, tz=timezone.utc)
+    try:
+        moment = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)

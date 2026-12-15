@@ -126,6 +126,12 @@ Want to add a tool? [CONTRIBUTING.md](CONTRIBUTING.md) has the steps.
 
 ## 🔗 Related projects
 
+**From the same org:** [NHI Toolkit](https://github.com/ai-automation-tools/nhi-toolkit) covers
+the non-human side: a read-only hub that syncs service accounts, keys and agent identities from
+SailPoint Identity Security Cloud and other sources, with analyzers on top. IIQ Toolkit audits
+IdentityIQ itself; use NHI Toolkit for the machine identities your governance platform doesn't
+classify or own.
+
 These run *inside* IdentityIQ as plugins or libraries; IIQ Toolkit runs outside it. If you'd
 rather install something in the product, start here
 ([how we compared them](docs/reports/2026-12-prior-art-check.md)):

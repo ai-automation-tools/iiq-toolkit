@@ -15,6 +15,8 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 
 ## Unreleased
 
+- Intake: 1 new idea folder(s) from the IAM Ideas library added to the ledger (`nhi-owner-succession`); 1 queued on the roadmap.
+
 **Added**
 - `tools.json`, one entry per tool. The demo deploy publishes it and the homepage draws its tool cards and count from it, so a new tool reaches the homepage with its PR. `tests/test_tools_manifest.py` fails when a tool in the code, a browser page or a README row is missing from it.
 - Request status decoder, the sixth browser tool: opens a console export of access requests and identities and decodes each one into done, in progress, false failure (verification timed out but the access is on the person's account, so no action) or needs escalation, with a sentence for the help desk, the raw statuses, a configurable verification window, search, filters and a CSV download. The idea's simulated "confirmed on target" flag is worked out from the identity's accounts instead; the export attribute names are assumed, not verified. *Next slices*

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional and clean: every object has an active owner, and every manager is active. -->
+<sailpoint>
+  <Identity name="pat.kim" email="pat.kim@example.com"/>
+  <Identity name="lee.ortiz" email="lee.ortiz@example.com"><Manager><Reference class="Identity" name="pat.kim"/></Manager></Identity>
+  <Identity name="HR Approvers" workgroup="true"><Owner><Reference class="Identity" name="pat.kim"/></Owner></Identity>
+  <Application name="HR Portal"><Owner><Reference class="Identity" name="HR Approvers"/></Owner></Application>
+  <Bundle name="HR Generalist" type="business"><Owner><Reference class="Identity" name="lee.ortiz"/></Owner></Bundle>
+  <Policy name="HR SoD"><Owner><Reference class="Identity" name="pat.kim"/></Owner></Policy>
+</sailpoint>

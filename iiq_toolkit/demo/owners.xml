@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!--
+  Fictional demo data for `iiqt owners`. Every name is made up. Shaped like an `iiq console`
+  export of Identity (with workgroups), Application, Bundle and Policy objects. Planted: the
+  Finance ERP application is owned by jordan.price, who left; the Treasury Analyst role has no
+  owner; casey.nguyen still reports to jordan.price. Clean: the ticketing application is owned
+  by a workgroup, the disabled legacy role is skipped, and the badge policy's owner isn't in
+  the export, so it is noted rather than judged.
+-->
+<sailpoint>
+  <Identity name="morgan.lee" email="morgan.lee@example.com"/>
+  <Identity name="jordan.price" email="jordan.price@example.com" inactive="true"/>
+  <Identity name="casey.nguyen" email="casey.nguyen@example.com"><Manager><Reference class="Identity" name="jordan.price"/></Manager></Identity>
+  <Identity name="sam.patel" email="sam.patel@example.com"><Manager><Reference class="Identity" name="morgan.lee"/></Manager></Identity>
+  <Identity name="Service Desk Admins" workgroup="true"><Owner><Reference class="Identity" name="morgan.lee"/></Owner></Identity>
+  <Application name="Finance ERP"><Owner><Reference class="Identity" name="jordan.price"/></Owner></Application>
+  <Application name="Ticketing"><Owner><Reference class="Identity" name="Service Desk Admins"/></Owner></Application>
+  <Bundle name="Treasury Analyst" type="business"/>
+  <Bundle name="Legacy Reports" type="it" disabled="true"/>
+  <Bundle name="Payroll Clerk" type="business"><Owner><Reference class="Identity" name="morgan.lee"/></Owner></Bundle>
+  <Policy name="Finance SoD"><Owner><Reference class="Identity" name="morgan.lee"/></Owner></Policy>
+  <Policy name="Badge Access"><Owner><Reference class="Identity" name="alex.romero"/></Owner></Policy>
+</sailpoint>

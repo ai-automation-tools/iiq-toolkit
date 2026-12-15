@@ -72,7 +72,7 @@ def configure(parser: argparse.ArgumentParser) -> None:
         help="a next launch within H hours makes a blocking result high (default 24)",
     )
     parser.add_argument(
-        "--as-of", type=_instant, default=None, metavar="YYYY-MM-DD[THH:MM]",
+        "--as-of", type=sources.instant, default=None, metavar="YYYY-MM-DD[THH:MM]",
         help="the moment to judge against, UTC unless an offset is given (default: now)",
     )
 
@@ -159,7 +159,7 @@ def from_exports(roots: list[Element]) -> tuple[list[Running], dict[str, Definit
     schedules: list[tuple[str, datetime]] = []
     for root in roots:
         for el in xmlexport.objects(root, "TaskResult"):
-            launched = _parse_time(el.get("launched"))
+            launched = xmlexport.parse_time(el.get("launched"))
             if launched is None or el.get("completed"):
                 continue
             running.append(Running(
@@ -179,7 +179,8 @@ def from_exports(roots: list[Element]) -> tuple[list[Running], dict[str, Definit
         for el in xmlexport.objects(root, "TaskSchedule"):
             args = {e.get("key", ""): e.get("value", "")
                     for e in el.findall("Arguments/Map/entry")}
-            target, nxt = args.get("TaskSchedule.definition"), _parse_time(el.get("nextExecution"))
+            target = args.get("TaskSchedule.definition")
+            nxt = xmlexport.parse_time(el.get("nextExecution"))
             if target and nxt:
                 schedules.append((target, nxt))
     for target, nxt in schedules:
@@ -197,7 +198,7 @@ def from_exports(roots: list[Element]) -> tuple[list[Running], dict[str, Definit
 def from_scim(resources: Any) -> tuple[list[Running], dict[str, Definition]]:
     running = []
     for r in resources:
-        launched = _parse_time(r.get("launched"))
+        launched = xmlexport.parse_time(r.get("launched"))
         if launched is None or r.get("completed"):
             continue
         running.append(Running(r.get("name", ""), r.get("taskDefinition", ""),
@@ -206,19 +207,6 @@ def from_scim(resources: Any) -> tuple[list[Running], dict[str, Definition]]:
 
 
 # --- helpers ----------------------------------------------------------------------------
-
-
-def _parse_time(value: str | None) -> datetime | None:
-    text = (value or "").strip()
-    if not text:
-        return None
-    if text.isdigit():
-        return datetime.fromtimestamp(int(text) / 1000, tz=timezone.utc)
-    try:
-        moment = datetime.fromisoformat(text.replace("Z", "+00:00"))
-    except ValueError:
-        return None
-    return moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)
 
 
 def _seconds(value: str | None) -> float:
@@ -235,11 +223,4 @@ def _hours(span: timedelta) -> str:
 
 def _stamp(moment: datetime) -> str:
     return moment.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-
-
-def _instant(text: str) -> datetime:
-    moment = _parse_time(text)
-    if moment is None or text.strip().isdigit():
-        raise argparse.ArgumentTypeError(f"not a date or date-time: {text!r}")
-    return moment
 

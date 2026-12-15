@@ -12,13 +12,14 @@ Three sources:
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 from pathlib import Path
 from xml.etree.ElementTree import Element
 
 from iiq_toolkit.errors import InputError
 from iiq_toolkit.sources import xmlexport
 
-__all__ = ["DEMO_DIR", "InputError", "add_source_args", "xml_roots"]
+__all__ = ["DEMO_DIR", "InputError", "add_source_args", "instant", "xml_roots"]
 
 DEMO_DIR = Path(__file__).resolve().parent.parent / "demo"
 
@@ -51,3 +52,11 @@ def xml_roots(args: argparse.Namespace, demo_file: str) -> list[Element]:
     else:
         raise InputError("--source xml needs at least one --input FILE")
     return [xmlexport.parse(p) for p in paths]
+
+
+def instant(text: str) -> datetime:
+    """argparse type for --as-of: a date or date-time, UTC unless an offset is given."""
+    moment = xmlexport.parse_time(text)
+    if moment is None or text.strip().isdigit():
+        raise argparse.ArgumentTypeError(f"not a date or date-time: {text!r}")
+    return moment

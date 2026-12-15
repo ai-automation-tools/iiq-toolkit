@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional and clean: two live servers (epoch-millisecond heartbeats), a decommissioned
+     one marked inactive that no service names, and every service on both live servers. -->
+<sailpoint>
+  <Server name="node-a" heartbeat="1796104740000"/>
+  <Server name="node-b" heartbeat="1796104680000"/>
+  <Server name="node-old" heartbeat="1730000000000" inactive="true"/>
+  <ServiceDefinition name="Task" hosts="global"/>
+  <ServiceDefinition name="Request" hosts="node-a, node-b"/>
+</sailpoint>

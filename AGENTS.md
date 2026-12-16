@@ -1,15 +1,8 @@
 # AGENTS.md: IIQ Toolkit
 
-The one agent doc for this repo; Claude Code, Codex and Antigravity all read it. Never add a
-`CLAUDE.md`.
-
-## What it is
-
-Read-only audit and troubleshooting tools for SailPoint IdentityIQ, gathered in one repo: CLI
-tools (`iiqt <tool>`), browser tools in the demo (`site/tools/<name>/`), Markdown reports
-(`iiqt report <name>`), and integration reference designs (`docs/integrations/`). Each tool is a
-port of an idea from the IAM Ideas library; [`docs/intake/LEDGER.md`](docs/intake/LEDGER.md)
-maps every idea to its home. Spec: [`docs/product/spec.md`](docs/product/spec.md).
+Read-only audit and troubleshooting tools for SailPoint IdentityIQ. Spec:
+[`docs/product/spec.md`](docs/product/spec.md); idea-to-tool ledger:
+[`docs/intake/LEDGER.md`](docs/intake/LEDGER.md). This is the one agent doc; don't add a `CLAUDE.md`.
 
 ## Stack
 
@@ -44,12 +37,10 @@ All three must pass before a PR.
   `report.emit`. `catalog_lint.py` is the pattern.
 - **Outputs**: a text summary by default, `--json` and `--csv` on request, `--fail-on
   <severity>` for the exit code (0 clean, 1 over threshold, 2 bad input or config).
-- **Settings** live in a gitignored `.env` at the repo root, names in `.env.example`; the real
-  environment wins. Credentials never come from a flag or a committed file, and never appear
-  in output, logs or errors. Never mention Windows user environment variables or `setx`.
+- **Credentials** come from the gitignored `.env` (names in `.env.example`), never from a flag
+  or a committed file, and never appear in output, logs or errors.
 - **Fixtures are fictional**: `example.com` addresses, made-up names and application names.
   Never a real export.
-- Logging through `logging`, not `print()`, except a tool's own report output.
 
 ## Vendor safety
 
@@ -91,12 +82,9 @@ rules, severities or output change; a bug the docs describe, work around or list
 fixed; a setting, `.env` variable, command or flag is added, renamed or removed; or the
 security model changes. Refactors, tests and changes no user can notice need none.
 
-**Page map** (`docs/<page>.html`): `shared-options` the shared flags, REST settings and exit
-codes; `catalog-lint`, `orphans`, `role-integrity`, `mover-residue`, `stuck-tasks`, `cluster-map`,
-`retention`, `partitioning`, `owners` one page per CLI tool; `aggregation-freshness`, `provisioning-recovery`, `joiner-readiness`, `sod-exceptions`,
-`workflow-case-xray`, `request-status` one page per browser tool. A new tool gets a page, a sidebar entry in every
-page, the pagers of its neighbours and a card on `docs/index.html` (the site's `AGENTS.md` has the
-rule).
+**Pages:** one per tool, `docs/<tool-name>.html`; the shared flags, REST settings and exit codes
+are on `shared-options.html`. A new tool gets a page, a sidebar entry in every page, the pagers of
+its neighbours and a card on `docs/index.html` (the site's `AGENTS.md` has the rule).
 
 **How:** edit the HTML in a worktree of the site repo on a branch with exactly this PR's branch
 name, open the site PR, link the two PRs both ways; the org PR sweep merges the site PR first. Every

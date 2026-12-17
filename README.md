@@ -30,7 +30,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+">
   <img src="https://img.shields.io/badge/dependencies-none-6B7280?style=flat-square" alt="Dependencies: none">
   <img src="https://img.shields.io/badge/writes_to_IdentityIQ-zero-6B7280?style=flat-square" alt="Writes to IdentityIQ: zero">
 </p>
@@ -76,7 +76,7 @@ integration designs, one at a time. The [roadmap](docs/ROADMAP.md) has the order
 
 ## 🚀 Getting started
 
-Python 3.10 or later. No dependencies.
+Python 3.11 or later. No dependencies.
 
 ```bash
 git clone https://github.com/ai-automation-tools/iiq-toolkit.git

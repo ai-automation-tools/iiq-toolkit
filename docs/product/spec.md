@@ -27,7 +27,7 @@ One repo with three kinds of tools, all read-only:
 
 | Kind | Where | Runs as |
 |:---|:---|:---|
-| **CLI tools** | `iiq_toolkit/` | `iiqt <tool>`, Python 3.10+, standard library only |
+| **CLI tools** | `iiq_toolkit/` | `iiqt <tool>`, Python 3.11+, standard library only |
 | **Browser tools** | `site/tools/<name>/` | static pages in the demo, opening a console export (or a saved SCIM response) in the browser |
 | **Reports** | `iiqt report <name>` | Markdown reports rendered from an export |
 

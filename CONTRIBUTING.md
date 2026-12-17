@@ -5,7 +5,7 @@ design, and a change that writes to IdentityIQ won't be merged.
 
 ## Set up and test
 
-Python 3.10 or later, standard library only. From a clone:
+Python 3.11 or later, standard library only. From a clone:
 
 ```bash
 python -m ruff check .                       # lint (pip install ruff once)
@@ -13,7 +13,7 @@ python -m unittest discover -s tests -v      # tests
 python -m iiq_toolkit --version              # smoke test
 ```
 
-All three must pass before a PR. CI runs them on Ubuntu and Windows, Python 3.10 and 3.13.
+All three must pass before a PR. CI runs them on Ubuntu and Windows, Python 3.11 and 3.13.
 
 ## Add a tool
 

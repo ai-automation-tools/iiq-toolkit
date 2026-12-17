@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass, field
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from typing import TextIO
 
 from iiq_toolkit import report, sources
@@ -162,7 +162,7 @@ def _attr(attrs: dict, name: str) -> str:
 def _date(value: str | None) -> date | None:
     text = (value or "").strip()
     if text.isdigit() and len(text) >= 10:
-        return datetime.fromtimestamp(int(text) / 1000, timezone.utc).date()
+        return datetime.fromtimestamp(int(text) / 1000, UTC).date()
     try:
         return date.fromisoformat(text[:10])
     except ValueError:

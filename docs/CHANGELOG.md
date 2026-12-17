@@ -15,6 +15,8 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 
 ## Unreleased
 
+**Changed**
+- Docs sweep: fixed the `SECURITY.md` link to the README's Responsible use section, added a centred footer to `README.md` and linked `docs/UPSTREAMS.md` from `docs/README.md`.
 - Intake: 1 new idea folder(s) from the IAM Ideas library added to the ledger (`nhi-owner-succession`); 1 queued on the roadmap.
 
 **Added**

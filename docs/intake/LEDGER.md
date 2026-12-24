@@ -46,6 +46,7 @@ several; the owner decides), `skipped: <why>`.
 | `November_2026/revocation-residue-verifier_2026-11-19` | Web App | skipped: vendor-neutral (Entra ID first; IdentityIQ only as a record source) | - |
 | `December_2026/agent-trifecta-breaker_2026-12-05` | App | review | - |
 | `December_2026/nhi-owner-succession_2026-12-10` | App | review | - |
+| `December_2026/keyless-ci-cutover_2026-12-19` | App | skipped: vendor-neutral (GitHub, AWS IAM, Entra ID) | - |
 
 ---
 

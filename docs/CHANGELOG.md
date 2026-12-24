@@ -15,6 +15,8 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 
 ## Unreleased
 
+- Intake: 1 new idea folder(s) from the IAM Ideas library added to the ledger (`keyless-ci-cutover`); 0 queued on the roadmap.
+
 **Changed**
 - The minimum Python is now 3.11 (3.10 reached end of life 2026-10-01): `requires-python`, ruff's `target-version`, the CI matrix (3.11 and 3.13), the README badge and install line, and the docs that name the floor. *Next slices*
 - Docs sweep: fixed the `SECURITY.md` link to the README's Responsible use section, added a centred footer to `README.md` and linked `docs/UPSTREAMS.md` from `docs/README.md`.

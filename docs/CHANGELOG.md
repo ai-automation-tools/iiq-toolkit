@@ -15,6 +15,7 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 
 ## Unreleased
 
+- Role overlap browser tool: mined role candidates checked against existing roles (duplicate, extend, create or noise). _Next slices_
 - Intake: 1 new idea folder(s) from the IAM Ideas library added to the ledger (`keyless-ci-cutover`); 0 queued on the roadmap.
 
 **Changed**

@@ -4,6 +4,7 @@ Regenerate the hub's demo output after changing a tool:
     UPDATE_SITE=1 python -m unittest discover -s tests -p test_site.py
 """
 
+import csv
 import html
 import io
 import os
@@ -125,6 +126,21 @@ class SiteTest(unittest.TestCase):
         missing = [r.get("name") for r in terminated if r.get("name") not in landed]
         self.assertEqual(landed, ["0000001163"])
         self.assertEqual(missing, ["0000001171"])
+
+    def test_role_overlap_demo_plants_a_duplicate_and_a_near_miss(self) -> None:
+        page = (SITE / "tools" / "role-overlap" / "index.html").read_text(encoding="utf-8")
+        demo = re.search(r'<script type="application/xml" id="demo">(.*?)</script>', page, re.S)
+        table = re.search(r'<script type="text/csv" id="demoCandidates">(.*?)</script>', page, re.S)
+        self.assertIsNotNone(demo)
+        self.assertIsNotNone(table)
+        root = xmlexport.parse_bytes(demo[1].encode(), "demo")
+        roles = {b.get("name"): {s.text for s in b.iter("String")} for b in root.findall("Bundle")}
+        groups: dict[str, set[str]] = {}
+        for row in csv.DictReader(table[1].strip().splitlines()):
+            groups.setdefault(row["candidate"], set()).add(row["value"])
+        clerk = roles["AP Clerk"]
+        self.assertEqual(groups["Group 1"], clerk)
+        self.assertEqual(groups["Group 2"] - clerk, {"AP_PAY_POST"})
 
     def test_pages_load_nothing_from_other_sites(self) -> None:
         for page in SITE.rglob("*.html"):

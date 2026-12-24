@@ -25,7 +25,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any, TextIO
 from xml.etree.ElementTree import Element
 
@@ -37,7 +37,7 @@ from iiq_toolkit.sources import rest, xmlexport
 NAME = "stuck-tasks"
 HELP = "flag task results stuck in Pending that will cancel or duplicate the next scheduled run"
 DEMO_FILE = "tasks.xml"
-DEMO_AS_OF = datetime(2026, 12, 1, 6, 0, tzinfo=timezone.utc)  # the demo's dates are fixed
+DEMO_AS_OF = datetime(2026, 12, 1, 6, 0, tzinfo=UTC)  # the demo's dates are fixed
 
 
 @dataclass
@@ -89,7 +89,7 @@ def run(args: argparse.Namespace, out: TextIO) -> int:
                      f"against --max-hours ({args.max_hours:g}) and ranked medium")
     else:
         running, definitions = from_exports(sources.xml_roots(args, DEMO_FILE))
-    as_of = args.as_of or (DEMO_AS_OF if args.source == "demo" else datetime.now(timezone.utc))
+    as_of = args.as_of or (DEMO_AS_OF if args.source == "demo" else datetime.now(UTC))
     findings = check(running, definitions, as_of, args.multiplier,
                      timedelta(hours=args.max_hours), timedelta(hours=args.lookahead_hours))
     missing = sorted({r.definition for r in running} - set(definitions))
@@ -222,5 +222,5 @@ def _hours(span: timedelta) -> str:
 
 
 def _stamp(moment: datetime) -> str:
-    return moment.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    return moment.astimezone(UTC).strftime("%Y-%m-%d %H:%M UTC")
 

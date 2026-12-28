@@ -18,6 +18,7 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 - Intake: 1 new idea folder(s) from the IAM Ideas library added to the ledger (`keyless-ci-cutover`); 0 queued on the roadmap.
 
 **Changed**
+- CI and Pages actions moved to their current majors (`checkout@v7`, `setup-python@v7`, `upload-pages-artifact@v5`, `deploy-pages@v5`): GitHub removed Node 20, which the old versions target, from its runners. Upstream check 2026-12-24.
 - Docs sweep: fixed the `SECURITY.md` link to the README's Responsible use section, added a centred footer to `README.md` and linked `docs/UPSTREAMS.md` from `docs/README.md`.
 - Intake: 1 new idea folder(s) from the IAM Ideas library added to the ledger (`nhi-owner-succession`); 1 queued on the roadmap.
 

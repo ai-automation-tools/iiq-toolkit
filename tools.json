@@ -135,6 +135,15 @@
       "docs": "request-status.html",
       "demo": "tools/request-status/",
       "source": "site/tools/request-status/index.html"
+    },
+    {
+      "id": "role-overlap",
+      "name": "Role overlap",
+      "kind": "Browser",
+      "summary": "Mined role candidates checked against the roles you already have: duplicate, extend, create or too small to matter, with the entitlement difference.",
+      "docs": "role-overlap.html",
+      "demo": "tools/role-overlap/",
+      "source": "site/tools/role-overlap/index.html"
     }
   ]
 }

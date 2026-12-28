@@ -39,7 +39,7 @@ several; the owner decides), `skipped: <why>`.
 | `August_2026/iiq-request-status-decoder_2026-08-31` | App | ported | `site/tools/request-status/` |
 | `August_2026/iiq-workflow-case-xray_2026-08-03` | App | ported | `site/tools/workflow-case-xray/` |
 | `August_2026/iiq-zombie-task-guard_2026-08-17` | Utility | ported | `iiqt stuck-tasks` |
-| `September_2026/iiq-role-mining-overlap-triage_2026-09-05` | App | queued | `site/tools/role-overlap/` |
+| `September_2026/iiq-role-mining-overlap-triage_2026-09-05` | App | ported | `site/tools/role-overlap/` |
 | `October_2026/iiq-rule-reference-graph_2026-10-05` | App | queued | `site/tools/rule-graph/` |
 | `November_2026/elevation-window-auditor_2026-11-05` | Web App | skipped: vendor-neutral (PIM / JIT access) | - |
 | `November_2026/scope-drift-trimmer_2026-11-05` | Web App | skipped: vendor-neutral; became its own repo, ai-automation-tools/scope-drift-trimmer | - |

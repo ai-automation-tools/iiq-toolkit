@@ -30,7 +30,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+">
   <img src="https://img.shields.io/badge/dependencies-none-6B7280?style=flat-square" alt="Dependencies: none">
   <img src="https://img.shields.io/badge/writes_to_IdentityIQ-zero-6B7280?style=flat-square" alt="Writes to IdentityIQ: zero">
 </p>
@@ -70,13 +70,14 @@ has the export command, every option, and what the tool can't see.
 | SoD exceptions | Allowed policy exceptions that lapsed, expire soon or have no end date, and violations left open for months | Console export, in the browser | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/sod-exceptions.html) · [Source](site/tools/sod-exceptions/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/sod-exceptions/) |
 | Workflow case x-ray | Workflow cases stalled with nobody to wait on, approvals overdue, and cases that ended in an error, each laid out by its steps | Console export, in the browser | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/workflow-case-xray.html) · [Source](site/tools/workflow-case-xray/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/workflow-case-xray/) |
 | Request status decoder | Access requests decoded into done, in progress, false failure (verification timed out but the access is on the account) or needs escalation | Console export, in the browser | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/request-status.html) · [Source](site/tools/request-status/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/request-status/) |
+| Role overlap | Mined role candidates checked against the roles you already have: duplicate, extend, create or too small to matter, with the entitlement difference | Console export and a candidate CSV, in the browser | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/role-overlap.html) · [Source](site/tools/role-overlap/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/role-overlap/) |
 
-**Next up:** `role-overlap` and 10 more browser tools, reports and
+**Next up:** `rule-graph` and 9 more browser tools, reports and
 integration designs, one at a time. The [roadmap](docs/ROADMAP.md) has the order.
 
 ## 🚀 Getting started
 
-Python 3.10 or later. No dependencies.
+Python 3.11 or later. No dependencies.
 
 ```bash
 git clone https://github.com/ai-automation-tools/iiq-toolkit.git

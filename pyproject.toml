@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Read-only audit and troubleshooting tools for SailPoint IdentityIQ, from one CLI and one browser demo."
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = []
 classifiers = [
   "Programming Language :: Python :: 3",
@@ -34,7 +34,7 @@ iiq_toolkit = ["demo/*.xml"]
 version = { attr = "iiq_toolkit.__version__" }
 
 [tool.ruff]
-target-version = "py310"
+target-version = "py311"
 line-length = 100
 
 [tool.ruff.lint]

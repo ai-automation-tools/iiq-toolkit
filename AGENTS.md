@@ -6,7 +6,7 @@ Read-only audit and troubleshooting tools for SailPoint IdentityIQ. Spec:
 
 ## Stack
 
-- Python 3.10+, **standard library only**. Flat layout: the package is `iiq_toolkit/` at the
+- Python 3.11+, **standard library only**. Flat layout: the package is `iiq_toolkit/` at the
   root, so `python -m iiq_toolkit` and the tests run from a clean checkout with no install.
 - Tests: `unittest`, in `tests/test_*.py`, fixtures in `tests/fixtures/<tool>/`. No pytest.
 - Lint: `ruff` (config in `pyproject.toml`).

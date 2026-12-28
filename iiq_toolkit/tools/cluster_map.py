@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import TextIO
 from xml.etree.ElementTree import Element
 
@@ -34,7 +34,7 @@ from iiq_toolkit.sources import xmlexport
 NAME = "cluster-map"
 HELP = "map services to servers and flag services pinned to one host or running nowhere"
 DEMO_FILE = "cluster.xml"
-DEMO_AS_OF = datetime(2026, 12, 1, 6, 0, tzinfo=timezone.utc)  # the demo's dates are fixed
+DEMO_AS_OF = datetime(2026, 12, 1, 6, 0, tzinfo=UTC)  # the demo's dates are fixed
 EVERY_HOST = {"", "global"}  # assumed: no host list, or "global", means every server
 
 
@@ -70,7 +70,7 @@ def run(args: argparse.Namespace, out: TextIO) -> int:
     servers, services = from_exports(sources.xml_roots(args, DEMO_FILE))
     if not servers:
         raise InputError("no Server objects in the export")
-    as_of = args.as_of or (DEMO_AS_OF if args.source == "demo" else datetime.now(timezone.utc))
+    as_of = args.as_of or (DEMO_AS_OF if args.source == "demo" else datetime.now(UTC))
     stale = timedelta(minutes=args.stale_minutes)
     live = {s.name for s in servers.values() if is_live(s, as_of, stale)}
     findings = check(servers, services, live, as_of)

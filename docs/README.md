@@ -17,6 +17,7 @@
 | [**ROADMAP.md**](ROADMAP.md) | Every gate before release, then the ports after it, in order |
 | [**CHANGELOG.md**](CHANGELOG.md) | What changed, newest first |
 | [**UPSTREAMS.md**](UPSTREAMS.md) | What the code assumes about IdentityIQ, Python, ruff and GitHub Actions, and where to check each |
+| [**integrations/**](integrations/README.md) | Reference designs for CMDB, PagerDuty, GRC, CyberArk and Slack |
 | [**porting.md**](porting.md) | How an idea becomes a tool here: what comes over, what never does, when it's done |
 | [**product/**](product/README.md) | The spec (with the **Won't** list) and the build plan |
 | [**intake/**](intake/README.md) | How new ideas are queued, and the ledger of every idea seen |

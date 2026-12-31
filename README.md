@@ -72,8 +72,21 @@ has the export command, every option, and what the tool can't see.
 | Request status decoder | Access requests decoded into done, in progress, false failure (verification timed out but the access is on the account) or needs escalation | Console export, in the browser | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/request-status.html) · [Source](site/tools/request-status/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/request-status/) |
 | Role overlap | Mined role candidates checked against the roles you already have: duplicate, extend, create or too small to matter, with the entitlement difference | Console export and a candidate CSV, in the browser | [Guide](https://iiq-toolkit.ai-automation-tools.dev/docs/role-overlap.html) · [Source](site/tools/role-overlap/index.html) · [Open it](https://iiq-toolkit-demo.ai-automation-tools.dev/tools/role-overlap/) |
 
-**Next up:** `rule-graph` and 9 more browser tools, reports and
-integration designs, one at a time. The [roadmap](docs/ROADMAP.md) has the order.
+**Next up:** `rule-graph` and five reports, one at a time. The [roadmap](docs/ROADMAP.md) has the
+order.
+
+## 🔌 Integration designs
+
+Reference designs, not shipped code, for passing what IdentityIQ knows to other tools without
+writing to IdentityIQ. Each says what it assumes and hasn't verified.
+
+| Design | What it does |
+|:---|:---|
+| [CMDB access bridge](docs/integrations/cmdb-access-bridge.md) | Puts who has access on each ServiceNow configuration item |
+| [Leaver SLA to PagerDuty](docs/integrations/leaver-sla-pagerduty.md) | Pages when a leaver's account is still active past the deadline |
+| [Certification evidence to GRC](docs/integrations/cert-grc-evidence-bridge.md) | Files a finished campaign and its decisions as evidence |
+| [CyberArk Safe access](docs/integrations/cyberark-safe-access-bridge.md) | Lists the people behind each Safe, groups expanded |
+| [Stuck provisioning to Slack](docs/integrations/provisioning-pending-sentinel.md) | Reports pending and failed provisioning to a channel |
 
 ## 🚀 Getting started
 
